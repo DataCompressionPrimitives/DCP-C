@@ -9,7 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  linux:
+    name: Linux package and docs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,16 +27,69 @@ jobs:
           ./build/dcp_basic
       - name: Build documentation
         run: doxygen Doxyfile
-      - name: Stage install and package
+      - name: Stage install and verify -ldcp consumer
         run: |
           cmake --install build --prefix stage
-          tar -czf "DCP-C-${GITHUB_REF_NAME}.tar.gz" -C stage .
+          test -f stage/lib/libdcp.a
+          cc -std=c89 -pedantic-errors -Wall -Wextra -Istage/include \
+            examples/consumer/consumer.c -Lstage/lib -ldcp -o consumer
+          ./consumer
+      - name: Package Linux archive and docs
+        run: |
+          tar -czf "DCP-C-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" -C stage .
           tar -czf "DCP-C-${GITHUB_REF_NAME}-docs.tar.gz" -C docs/html .
-          sha256sum "DCP-C-${GITHUB_REF_NAME}.tar.gz" "DCP-C-${GITHUB_REF_NAME}-docs.tar.gz" > checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: |
+            DCP-C-${{ github.ref_name }}-linux-x86_64.tar.gz
+            DCP-C-${{ github.ref_name }}-docs.tar.gz
+
+  windows:
+    name: Windows package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
+      - name: Build and test
+        run: |
+          cmake --build build --config Release --parallel
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Stage install and verify DCP.LIB consumer
+        shell: pwsh
+        run: |
+          cmake --install build --prefix stage --config Release
+          if (-not (Test-Path stage\lib\DCP.LIB)) {
+            Get-ChildItem stage\lib
+            throw "DCP.LIB was not installed"
+          }
+          cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH="$PWD/stage" -DCMAKE_BUILD_TYPE=Release
+          cmake --build consumer-build --config Release
+          $consumer = Get-ChildItem consumer-build -Recurse -Filter consumer.exe | Select-Object -First 1
+          if (-not $consumer) { throw "consumer.exe was not built" }
+          & $consumer.FullName
+          Compress-Archive -Path stage\* -DestinationPath "DCP-C-${{ github.ref_name }}-windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: DCP-C-${{ github.ref_name }}-windows-x64.zip
+
+  publish:
+    name: Publish release
+    runs-on: ubuntu-latest
+    needs: [linux, windows]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum * > checksums.txt
+          cat checksums.txt
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            DCP-C-${{ github.ref_name }}.tar.gz
-            DCP-C-${{ github.ref_name }}-docs.tar.gz
-            checksums.txt
+          files: dist/*

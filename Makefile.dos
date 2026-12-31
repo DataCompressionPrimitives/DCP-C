@@ -6,10 +6,10 @@ LDFLAGS = -bt=dos -ml -zq
 
 LIB_OBJECTS = status.obj allocator.obj version.obj byte_array.obj stream.obj bit_input.obj bit_output.obj metrics.obj integer_util.obj boolean.obj unsigned_integer.obj integer.obj unary_integer.obj elias_gamma.obj elias_delta.obj elias_omega.obj golomb.obj gamma_golomb.obj rice.obj exponential_golomb.obj adaptive_rice.obj base128_varint.obj
 
-all: dcp.lib
+all: DCP.LIB
 
-dcp.lib: $(LIB_OBJECTS)
-	wlib -q -n dcp.lib $(LIB_OBJECTS)
+DCP.LIB: $(LIB_OBJECTS)
+	wlib -q -n DCP.LIB $(LIB_OBJECTS)
 
 status.obj: src/status.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
@@ -77,10 +77,10 @@ adaptive_rice.obj: src/primitives/adaptive_rice.c
 base128_varint.obj: src/primitives/base128_varint.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-test.exe: tests/test_main.c dcp.lib
-	$(CC) $(CFLAGS) tests/test_main.c dcp.lib -fo=test.exe
+test.exe: tests/test_main.c DCP.LIB
+	$(CC) $(CFLAGS) tests/test_main.c DCP.LIB -fo=test.exe
 
 clean:
 	del *.obj
-	del *.lib
+	del DCP.LIB
 	del *.exe

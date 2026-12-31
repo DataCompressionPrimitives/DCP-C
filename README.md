@@ -62,6 +62,36 @@ make test
 make example
 ```
 
+## Consuming the library
+
+Installed packages use the canonical static archive names:
+
+- Unix and MinGW: `lib/libdcp.a`; link with `-ldcp`.
+- Windows MSVC and DOS/OpenWatcom: `lib/DCP.LIB` (8.3 name).
+
+Install from source and link the consumer example:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+cmake --install build --prefix /your/prefix
+
+cc -I/your/prefix/include -std=c89 -pedantic -Wall -Wextra \
+   examples/consumer/consumer.c -L/your/prefix/lib -ldcp -o consumer
+./consumer
+```
+
+Or use the installed CMake package:
+
+```bash
+cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH=/your/prefix
+cmake --build consumer-build
+./consumer-build/consumer
+```
+
+The `make` build also supports `make install PREFIX=/your/prefix`; see
+[examples/consumer/README.md](examples/consumer/README.md) for Windows and DOS linking details.
+
 ## Documentation
 
 | Resource | Link |

@@ -12,3 +12,8 @@ docs/html/
 coverage.info
 coverage-html/
 fuzz/corpus/
+stage*/
+consumer-build/
+examples/consumer/consumer
+examples/consumer/consumer.exe
+*.zip

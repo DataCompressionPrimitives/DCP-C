@@ -1,0 +1,12 @@
+# Open Watcom DOS consumer example; link against the installed DCP.LIB.
+CC = wcl
+CFLAGS = -bt=dos -ml -zq -w4 -I../include
+LIB = ../lib/DCP.LIB
+
+all: consumer.exe
+
+consumer.exe: consumer.c
+	$(CC) $(CFLAGS) consumer.c $(LIB) -fe=consumer.exe
+
+clean:
+	del consumer.exe

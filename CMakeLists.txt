@@ -71,6 +71,12 @@ endif()
 add_library(dcp ${DCP_SOURCES})
 add_library(DCP::dcp ALIAS dcp)
 
+if(WIN32 AND NOT MINGW)
+    set_target_properties(dcp PROPERTIES OUTPUT_NAME "DCP" PREFIX "" SUFFIX ".LIB")
+else()
+    set_target_properties(dcp PROPERTIES OUTPUT_NAME "dcp")
+endif()
+
 target_include_directories(dcp
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

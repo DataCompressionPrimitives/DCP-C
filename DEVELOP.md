@@ -425,11 +425,12 @@ All documentation updates happen in the same commit as the code change.
 `.github/workflows/release.yml` is tag-driven (`v*.*.*`):
 
 - Runs the full test suite and strict C89 check
-- Builds and packages the library, headers, CMake package, pkg-config file and source tarball
+- Builds and packages the library, headers, CMake package and pkg-config file
+- Verifies the installed archive name (`libdcp.a` on Unix/MinGW, `DCP.LIB` on Windows/DOS)
+  and compiles the `-ldcp` consumer example against the staged install
 - Generates Doxygen HTML documentation
-- Creates a GitHub Release with source/docs archives and checksums
+- Creates a GitHub Release with Linux/Windows archives, docs archive and checksums
 - Publishes the documentation site to GitHub Pages
-- Optionally publishes a CMake package artifact when package hosting is configured
 
 ## Branching and release workflow
 

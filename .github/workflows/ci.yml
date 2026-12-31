@@ -36,6 +36,41 @@ jobs:
       - name: Example
         run: ./build/dcp_basic
 
+  install-consumer:
+    name: Installed package consumer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pkg-config
+        run: sudo apt-get update && sudo apt-get install -y pkg-config
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDCP_STRICT_C89=ON
+          cmake --build build --parallel
+      - name: Install and test -ldcp consumer
+        run: |
+          cmake --install build --prefix "$PWD/stage"
+          test -f stage/lib/libdcp.a
+          cc -std=c89 -pedantic-errors -Wall -Wextra -Istage/include \
+            examples/consumer/consumer.c -Lstage/lib -ldcp -o consumer
+          ./consumer
+      - name: Test make consumer
+        run: |
+          make -C examples/consumer PREFIX="$PWD/stage" clean consumer
+          ./examples/consumer/consumer
+      - name: Test CMake package consumer
+        run: |
+          cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH="$PWD/stage"
+          cmake --build consumer-build --parallel
+          ./consumer-build/consumer
+      - name: Test pkg-config consumer
+        run: |
+          export PKG_CONFIG_PATH="$PWD/stage/lib/pkgconfig"
+          pkg-config --cflags --libs dcp
+          cc -std=c89 -pedantic-errors -Wall -Wextra $(pkg-config --cflags dcp) \
+            examples/consumer/consumer.c $(pkg-config --libs dcp) -o consumer-pkg
+          ./consumer-pkg
+
   musl:
     name: Linux (musl)
     runs-on: ubuntu-latest
@@ -77,6 +112,19 @@ jobs:
         run: cmake --build build --config Release --parallel
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Install and test DCP.LIB consumer
+        shell: pwsh
+        run: |
+          cmake --install build --prefix stage --config Release
+          if (-not (Test-Path stage\lib\DCP.LIB)) {
+            Get-ChildItem stage\lib
+            throw "DCP.LIB was not installed"
+          }
+          cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH="$PWD/stage" -DCMAKE_BUILD_TYPE=Release
+          cmake --build consumer-build --config Release
+          $consumer = Get-ChildItem consumer-build -Recurse -Filter consumer.exe | Select-Object -First 1
+          if (-not $consumer) { throw "consumer.exe was not built" }
+          & $consumer.FullName
 
   windows-mingw:
     name: Windows (MinGW)
