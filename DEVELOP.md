@@ -418,6 +418,7 @@ All documentation updates happen in the same commit as the code change.
 
 - Strict C89 builds with GCC and Clang (`-std=c89 -pedantic-errors -Wall -Wextra -Werror`)
 - musl libc build with `musl-gcc`
+- Linux cross-architecture compile/link for x86, aarch64, arm, ppc64le, riscv32 and riscv64
 - macOS Clang build
 - Windows MSVC and MinGW/MSYS2 builds
 - AddressSanitizer + UndefinedBehaviorSanitizer job
@@ -438,8 +439,8 @@ All documentation updates happen in the same commit as the code change.
 - Generates Doxygen HTML documentation and embeds it as `docs/` in every platform archive
 - Ships `README.md`, `DEVELOP.md`, `IMPLEMENTATIONS.md`, `CHANGELOG.md`, `LICENSE.md` and examples
   at the root of every distribution folder
-- Creates versioned archives `dcp-vX.Y.Z-<os>-<arch>` for Linux x86_64, macOS universal,
-  Windows x64/x86/arm64 and DOS x86, plus checksums
+- Creates versioned archives `dcp-vX.Y.Z-<os>-<arch>` for Linux x86_64/x86/aarch64/arm/ppc64le/riscv32/riscv64,
+  macOS universal, Windows x64/x86/arm64 and DOS x86, plus checksums
 - Publishes the documentation site to GitHub Pages
 
 ## Branching and release workflow
