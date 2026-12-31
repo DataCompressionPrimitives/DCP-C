@@ -12,7 +12,7 @@ consistent bit-stream API, variable-length integer codes, and compression codecs
 This repository contains the portability layer, bit-stream I/O, fixed-width and variable-length
 integer primitives, tests, examples, documentation, fuzzing hooks and CI. Codec families are being
 ported incrementally. See
-[implementation status](https://datacompressionprimitives.github.io/DCP-C/implementations.html)
+[implementation status](https://datacompressionprimitives.github.io/DCP-C/md_IMPLEMENTATIONS.html)
 for the current list.
 
 ## Quick start
@@ -118,8 +118,8 @@ Release archives are named `dcp-v0.1.0-<os>-<arch>` for Linux x86_64, macOS univ
 | Resource | Link |
 |---|---|
 | Documentation home | [DCP-C documentation](https://datacompressionprimitives.github.io/DCP-C/) |
-| Developer guide | [Developing DCP-C](https://datacompressionprimitives.github.io/DCP-C/develop.html) |
-| Implementation status | [Implementation status](https://datacompressionprimitives.github.io/DCP-C/implementations.html) |
+| Developer guide | [Developing DCP-C](https://datacompressionprimitives.github.io/DCP-C/md_DEVELOP.html) |
+| Implementation status | [Implementation status](https://datacompressionprimitives.github.io/DCP-C/md_IMPLEMENTATIONS.html) |
 | License | [MIT license](https://datacompressionprimitives.github.io/DCP-C/license.html) |
 
 ## License
