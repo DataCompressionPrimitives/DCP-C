@@ -43,9 +43,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Zig
         run: |
-          curl -L -o zig.tar.xz https://ziglang.org/download/0.14.1/zig-linux-x86_64-0.14.1.tar.xz
+          curl -L -o zig.tar.xz https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz
           tar -xJf zig.tar.xz
-          echo "$PWD/zig-linux-x86_64-0.14.1" >> "$GITHUB_PATH"
+          echo "$PWD/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
       - name: Build all Linux architectures
         run: |
           set -e
