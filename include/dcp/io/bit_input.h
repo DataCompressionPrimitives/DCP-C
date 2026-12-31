@@ -12,6 +12,7 @@ typedef dcpSize (*DCP_ReadBytesFn)(void *userData, dcpU8 *destination, dcpSize c
 
 DCP_API DCP_Status DCP_BitInputReadBit(DCP_BitInput *input, dcpU8 *bit);
 DCP_API DCP_Status DCP_BitInputReadBits(DCP_BitInput *input, dcpU32 count, dcpU32 *value);
+DCP_API DCP_Status DCP_BitInputReadBits64(DCP_BitInput *input, dcpU32 count, dcpU64 *value);
 DCP_API DCP_Status DCP_BitInputReadByte(DCP_BitInput *input, dcpU8 *value);
 DCP_API DCP_Status DCP_BitInputReadBytes(DCP_BitInput *input, dcpU8 *destination, dcpSize length);
 DCP_API DCP_Status DCP_BitInputAlignToByte(DCP_BitInput *input);

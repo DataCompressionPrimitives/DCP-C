@@ -83,6 +83,32 @@ DCP_Status DCP_BitInputReadBits(DCP_BitInput *input, dcpU32 count, dcpU32 *value
     return DCP_OK;
 }
 
+DCP_Status DCP_BitInputReadBits64(DCP_BitInput *input, dcpU32 count, dcpU64 *value)
+{
+    dcpU64 result;
+    dcpU32 index;
+    dcpU8 bit;
+    DCP_Status status;
+
+    if (input == DCP_NULL || value == DCP_NULL || count > 64)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+
+    result = 0;
+    for (index = 0; index < count; index++)
+    {
+        status = DCP_BitInputReadBit(input, &bit);
+        if (status != DCP_OK)
+        {
+            return status;
+        }
+        result = (result << 1) | (dcpU64)bit;
+    }
+    *value = result;
+    return DCP_OK;
+}
+
 DCP_Status DCP_BitInputReadByte(DCP_BitInput *input, dcpU8 *value)
 {
     dcpU32 result;

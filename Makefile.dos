@@ -1,10 +1,10 @@
 # Open Watcom 16-bit DOS large-model build (run from a Watcom environment).
 # Example: wmake -f Makefile.dos
 CC = wcl
-CFLAGS = -bt=dos -ml -zq -w4 -Iinclude
+CFLAGS = -bt=dos -ml -zq -w4 -Iinclude -Isrc
 LDFLAGS = -bt=dos -ml -zq
 
-LIB_OBJECTS = status.obj allocator.obj version.obj byte_array.obj stream.obj bit_input.obj bit_output.obj metrics.obj
+LIB_OBJECTS = status.obj allocator.obj version.obj byte_array.obj stream.obj bit_input.obj bit_output.obj metrics.obj integer_util.obj boolean.obj unsigned_integer.obj integer.obj unary_integer.obj elias_gamma.obj elias_delta.obj elias_omega.obj golomb.obj gamma_golomb.obj rice.obj exponential_golomb.obj adaptive_rice.obj base128_varint.obj
 
 all: dcp.lib
 
@@ -33,6 +33,48 @@ bit_output.obj: src/io/bit_output.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 metrics.obj: src/io/metrics.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+integer_util.obj: src/util/integer_util.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+boolean.obj: src/primitives/boolean.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+unsigned_integer.obj: src/primitives/unsigned_integer.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+integer.obj: src/primitives/integer.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+unary_integer.obj: src/primitives/unary_integer.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+elias_gamma.obj: src/primitives/elias_gamma.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+elias_delta.obj: src/primitives/elias_delta.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+elias_omega.obj: src/primitives/elias_omega.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+golomb.obj: src/primitives/golomb.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+gamma_golomb.obj: src/primitives/gamma_golomb.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+rice.obj: src/primitives/rice.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+exponential_golomb.obj: src/primitives/exponential_golomb.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+adaptive_rice.obj: src/primitives/adaptive_rice.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+base128_varint.obj: src/primitives/base128_varint.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 test.exe: tests/test_main.c dcp.lib

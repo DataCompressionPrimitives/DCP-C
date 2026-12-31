@@ -105,6 +105,7 @@ DCP-C/
 |   |-- CMakeLists.txt
 |   `-- fixtures/                  # shared golden vectors
 |-- fuzz/                          # libFuzzer harnesses
+|-- tools/                         # C developer tools (coverage checker)
 |-- examples/
 |-- docs/
 |-- .github/workflows/
@@ -353,13 +354,16 @@ Definition of done for a new primitive/codec:
 cmake -B build-cov -DCMAKE_BUILD_TYPE=Debug -DDCP_ENABLE_COVERAGE=ON
 cmake --build build-cov
 ctest --test-dir build-cov --output-on-failure
-lcov --capture --directory build-cov --output-file coverage.info
-lcov --remove coverage.info '/usr/*' --output-file coverage.info
+lcov --capture --directory build-cov --output-file coverage.info --rc lcov_branch_coverage=1
+lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_branch_coverage=1
+./build-cov/dcp_coverage_check coverage.info --line 80 --branch 70
 genhtml coverage.info --output-directory coverage-html
 ```
 
 CI uploads the HTML report. The initial floor is 80% line and 70% branch coverage for library
 sources; the floor is ratcheted upward as the surface grows and CI fails if coverage regresses.
+The coverage checker is the C tool `tools/coverage_check.c`; project tooling does not depend on
+Python so the repository can bootstrap itself with a C compiler and CMake.
 Coverage is a regression guard, not a reason to add meaningless tests.
 
 ## Fuzzing and security testing

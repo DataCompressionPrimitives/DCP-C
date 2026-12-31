@@ -12,6 +12,7 @@ typedef dcpSize (*DCP_WriteBytesFn)(void *userData, const dcpU8 *source, dcpSize
 
 DCP_API DCP_Status DCP_BitOutputWriteBit(DCP_BitOutput *output, dcpU8 bit);
 DCP_API DCP_Status DCP_BitOutputWriteBits(DCP_BitOutput *output, dcpU32 count, dcpU32 value);
+DCP_API DCP_Status DCP_BitOutputWriteBits64(DCP_BitOutput *output, dcpU32 count, dcpU64 value);
 DCP_API DCP_Status DCP_BitOutputWriteByte(DCP_BitOutput *output, dcpU8 value);
 DCP_API DCP_Status DCP_BitOutputWriteBytes(DCP_BitOutput *output, const dcpU8 *source,
                                            dcpSize length);

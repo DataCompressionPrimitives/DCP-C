@@ -61,6 +61,7 @@ typedef signed long dcpI64;
 #define DCP_TRUE ((dcpBool)1)
 #define DCP_FALSE ((dcpBool)0)
 #define DCP_NULL 0
+#define DCP_U64_MAX ((dcpU64) ~(dcpU64)0)
 
 #if defined(__cplusplus)
 #define DCP_INLINE inline

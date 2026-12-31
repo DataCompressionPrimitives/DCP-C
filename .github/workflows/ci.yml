@@ -131,7 +131,7 @@ jobs:
         run: |
           lcov --capture --directory build --output-file coverage.info --rc lcov_branch_coverage=1
           lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_branch_coverage=1
-          python3 scripts/check_coverage.py coverage.info --line 80 --branch 70
+          ./build/dcp_coverage_check coverage.info --line 80 --branch 70
 
   fuzz:
     name: libFuzzer
@@ -174,11 +174,19 @@ jobs:
           target: "dos"
       - name: Build 16-bit DOS test executable
         run: |
-          wcl -bt=dos -ml -zq -w4 -Iinclude -fe=dcp_tests_dos.exe \
+          wcl -bt=dos -ml -zq -w4 -Iinclude -Isrc -fe=dcp_tests_dos.exe \
             tests/test_main.c \
             src/status.c src/allocator.c src/version.c \
             src/io/byte_array.c src/io/stream.c src/io/bit_input.c \
-            src/io/bit_output.c src/io/metrics.c
+            src/io/bit_output.c src/io/metrics.c \
+            src/util/integer_util.c \
+            src/primitives/boolean.c src/primitives/unsigned_integer.c \
+            src/primitives/integer.c src/primitives/unary_integer.c \
+            src/primitives/elias_gamma.c src/primitives/elias_delta.c \
+            src/primitives/elias_omega.c src/primitives/golomb.c \
+            src/primitives/gamma_golomb.c src/primitives/rice.c \
+            src/primitives/exponential_golomb.c src/primitives/adaptive_rice.c \
+            src/primitives/base128_varint.c
           test -f dcp_tests_dos.exe
 
   dos-djgpp:
@@ -193,11 +201,19 @@ jobs:
           echo "$HOME/djgpp/bin" >> "$GITHUB_PATH"
       - name: Build DOS test executable
         run: |
-          i586-pc-msdosdjgpp-gcc -std=c89 -pedantic-errors -Wall -Wextra -Werror -Iinclude \
+          i586-pc-msdosdjgpp-gcc -std=c89 -pedantic-errors -Wall -Wextra -Werror -Iinclude -Isrc \
             tests/test_main.c \
             src/status.c src/allocator.c src/version.c \
             src/io/byte_array.c src/io/stream.c src/io/bit_input.c \
             src/io/bit_output.c src/io/metrics.c \
+            src/util/integer_util.c \
+            src/primitives/boolean.c src/primitives/unsigned_integer.c \
+            src/primitives/integer.c src/primitives/unary_integer.c \
+            src/primitives/elias_gamma.c src/primitives/elias_delta.c \
+            src/primitives/elias_omega.c src/primitives/golomb.c \
+            src/primitives/gamma_golomb.c src/primitives/rice.c \
+            src/primitives/exponential_golomb.c src/primitives/adaptive_rice.c \
+            src/primitives/base128_varint.c \
             -o dcp_tests_dos.exe
           test -f dcp_tests_dos.exe
 

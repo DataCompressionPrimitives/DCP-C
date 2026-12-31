@@ -96,6 +96,26 @@ DCP_Status DCP_BitOutputWriteBits(DCP_BitOutput *output, dcpU32 count, dcpU32 va
     return DCP_OK;
 }
 
+DCP_Status DCP_BitOutputWriteBits64(DCP_BitOutput *output, dcpU32 count, dcpU64 value)
+{
+    dcpU32 index;
+    DCP_Status status;
+
+    if (output == DCP_NULL || count > 64)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+    for (index = count; index > 0; index--)
+    {
+        status = DCP_BitOutputWriteBit(output, (dcpU8)((value >> (index - 1)) & (dcpU64)1));
+        if (status != DCP_OK)
+        {
+            return status;
+        }
+    }
+    return DCP_OK;
+}
+
 DCP_Status DCP_BitOutputWriteByte(DCP_BitOutput *output, dcpU8 value)
 {
     dcpU32 index;

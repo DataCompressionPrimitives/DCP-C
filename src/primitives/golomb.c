@@ -1,0 +1,89 @@
+#include "dcp/primitives/golomb.h"
+
+#include "dcp/primitives/unary_integer.h"
+#include "internal/integer_util.h"
+
+DCP_Status DCP_GolombIntegerRead(DCP_BitInput *input, dcpU64 parameter, dcpU64 *value)
+{
+    dcpU32 quotient;
+    dcpU64 remainder;
+    DCP_Status status;
+
+    if (value == DCP_NULL || parameter == 0)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+    status = DCP_UnaryIntegerRead(input, &quotient);
+    if (status != DCP_OK)
+    {
+        return status;
+    }
+    if (parameter == 1)
+    {
+        *value = (dcpU64)quotient;
+        return DCP_OK;
+    }
+    status = dcpGolombReadTruncatedBinary(input, parameter, &remainder);
+    if (status != DCP_OK)
+    {
+        return status;
+    }
+    return dcpGolombCombine((dcpU64)quotient, parameter, remainder, value);
+}
+
+DCP_Status DCP_GolombIntegerWrite(DCP_BitOutput *output, dcpU64 parameter, dcpU64 value)
+{
+    dcpU64 quotient;
+    dcpU64 remainder;
+    DCP_Status status;
+
+    if (parameter == 0)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+    quotient = value / parameter;
+    if (quotient > DCP_UNARY_INTEGER_MAXIMUM_REASONABLE_VALUE)
+    {
+        return DCP_ERROR_OVERFLOW;
+    }
+    status = DCP_UnaryIntegerWrite(output, (dcpU32)quotient);
+    if (status != DCP_OK)
+    {
+        return status;
+    }
+    if (parameter == 1)
+    {
+        return DCP_OK;
+    }
+    remainder = value % parameter;
+    return dcpGolombWriteTruncatedBinary(output, remainder, parameter);
+}
+
+DCP_Status DCP_GolombIntegerSize(dcpU64 value, dcpU64 parameter, dcpU32 *sizeInBits)
+{
+    dcpU64 quotient;
+    dcpU64 remainder;
+    dcpU32 bitCount;
+    dcpU64 threshold;
+    dcpU64 totalBits;
+
+    if (sizeInBits == DCP_NULL || parameter == 0)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+    quotient = value / parameter;
+    totalBits = quotient + 1;
+    if (parameter > 1)
+    {
+        remainder = value % parameter;
+        bitCount = dcpGolombCeilLog2(parameter);
+        threshold = dcpGolombThreshold(bitCount, parameter);
+        totalBits += remainder < threshold ? bitCount - 1 : bitCount;
+    }
+    if (totalBits > (dcpU64) ~(dcpU32)0)
+    {
+        return DCP_ERROR_OVERFLOW;
+    }
+    *sizeInBits = (dcpU32)totalBits;
+    return DCP_OK;
+}

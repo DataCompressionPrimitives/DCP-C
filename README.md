@@ -9,9 +9,9 @@ consistent bit-stream API, variable-length integer codes, and compression codecs
 
 ## Status
 
-This repository currently contains the portability layer, status and allocator APIs, and the first
-bit-stream implementation with tests, examples, documentation, fuzzing hooks and CI. Primitive and
-codec families are being ported incrementally. See
+This repository contains the portability layer, bit-stream I/O, fixed-width and variable-length
+integer primitives, tests, examples, documentation, fuzzing hooks and CI. Codec families are being
+ported incrementally. See
 [implementation status](https://datacompressionprimitives.github.io/DCP-C/implementations.html)
 for the current list.
 

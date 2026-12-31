@@ -1,0 +1,42 @@
+#ifndef DCP_UTIL_ZIGZAG_H
+#define DCP_UTIL_ZIGZAG_H
+
+#include "../dcp_types.h"
+
+DCP_BEGIN_EXTERN_C
+
+DCP_HOST_DEVICE DCP_INLINE dcpU32 DCP_ZigZagEncode32(dcpI32 value)
+{
+    dcpU32 bits;
+    dcpU32 mask;
+    bits = (dcpU32)value;
+    mask = value < 0 ? (dcpU32) ~(dcpU32)0 : (dcpU32)0;
+    return (bits << 1) ^ mask;
+}
+
+DCP_HOST_DEVICE DCP_INLINE dcpI32 DCP_ZigZagDecode32(dcpU32 value)
+{
+    dcpU32 mask;
+    mask = (dcpU32)0 - (value & (dcpU32)1);
+    return (dcpI32)((value >> 1) ^ mask);
+}
+
+DCP_HOST_DEVICE DCP_INLINE dcpU64 DCP_ZigZagEncode64(dcpI64 value)
+{
+    dcpU64 bits;
+    dcpU64 mask;
+    bits = (dcpU64)value;
+    mask = value < 0 ? ~(dcpU64)0 : (dcpU64)0;
+    return (bits << 1) ^ mask;
+}
+
+DCP_HOST_DEVICE DCP_INLINE dcpI64 DCP_ZigZagDecode64(dcpU64 value)
+{
+    dcpU64 mask;
+    mask = (dcpU64)0 - (value & (dcpU64)1);
+    return (dcpI64)((value >> 1) ^ mask);
+}
+
+DCP_END_EXTERN_C
+
+#endif

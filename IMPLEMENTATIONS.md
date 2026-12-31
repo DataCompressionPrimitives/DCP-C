@@ -14,17 +14,19 @@ the DCP reference surface and queued for the next porting phases.
 | Bit output (byte-array and callback) | Done | `dcp/io/bit_output.h`, `dcp/io/stream.h` |
 | Bit-stream metrics | Done | `dcp/io/metrics.h` |
 | Bit utility helpers | Done | `dcp/util/bit_util.h` |
+| ZigZag 32/64-bit mappings | Done | `dcp/util/zigzag.h` |
 
 ## Integer primitives
 
 | Primitive | Status |
 |---|---|
-| UnsignedInteger / Integer / DcpBoolean | Planned |
-| Base128Varint | Planned |
-| UnaryInteger | Planned |
-| EliasGamma / EliasDelta / EliasOmega | Planned |
-| Golomb / GammaGolomb / Rice / AdaptiveRice | Planned |
-| ExponentialGolomb / Fibonacci / EvenRodeh / Levenstein | Planned |
+| UnsignedInteger / Integer / Boolean | Done |
+| Base128Varint (unsigned and signed/ZigZag) | Done |
+| UnaryInteger | Done |
+| EliasGamma / EliasDelta / EliasOmega | Done |
+| Golomb / GammaGolomb / Rice / AdaptiveRice | Done |
+| ExponentialGolomb | Done |
+| Fibonacci / EvenRodeh / Levenstein | Planned |
 | Comma / Taboo / Escape / StartStop / BoldiVigna | Planned |
 | BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Planned |
 
@@ -45,6 +47,7 @@ the DCP reference surface and queued for the next porting phases.
 |---|---|
 | CTest unit tests | Done |
 | Strict C89 CI | Done |
+| C coverage checker | Done |
 | Sanitizer CI | Done |
 | Coverage CI | Done |
 | libFuzzer harness | Done |

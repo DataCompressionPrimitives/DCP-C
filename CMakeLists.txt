@@ -26,6 +26,20 @@ set(DCP_SOURCES
     src/io/bit_input.c
     src/io/bit_output.c
     src/io/metrics.c
+    src/util/integer_util.c
+    src/primitives/boolean.c
+    src/primitives/unsigned_integer.c
+    src/primitives/integer.c
+    src/primitives/unary_integer.c
+    src/primitives/elias_gamma.c
+    src/primitives/elias_delta.c
+    src/primitives/elias_omega.c
+    src/primitives/golomb.c
+    src/primitives/gamma_golomb.c
+    src/primitives/rice.c
+    src/primitives/exponential_golomb.c
+    src/primitives/adaptive_rice.c
+    src/primitives/base128_varint.c
 )
 
 if(DCP_STRICT_C89)
@@ -61,6 +75,8 @@ target_include_directories(dcp
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 function(dcp_set_warnings target)
@@ -73,12 +89,20 @@ endfunction()
 
 dcp_set_warnings(dcp)
 
+add_executable(dcp_coverage_check tools/coverage_check.c)
+dcp_set_warnings(dcp_coverage_check)
+
 if(DCP_BUILD_TESTS)
     enable_testing()
     add_executable(dcp_tests tests/test_main.c)
     target_link_libraries(dcp_tests PRIVATE DCP::dcp)
     dcp_set_warnings(dcp_tests)
     add_test(NAME dcp_tests COMMAND dcp_tests)
+
+    add_executable(dcp_primitive_tests tests/test_primitives.c)
+    target_link_libraries(dcp_primitive_tests PRIVATE DCP::dcp)
+    dcp_set_warnings(dcp_primitive_tests)
+    add_test(NAME dcp_primitive_tests COMMAND dcp_primitive_tests)
 endif()
 
 if(DCP_BUILD_EXAMPLES)
