@@ -4,7 +4,7 @@ CC = wcl
 CFLAGS = -bt=dos -ml -zq -w4 -Iinclude -Isrc
 LDFLAGS = -bt=dos -ml -zq
 
-LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj fib.obj evenrode.obj leven.obj comma.obj taboo.obj escape.obj startstp.obj boldi.obj rle.obj mtf.obj sdelta.obj delta.obj biguint.obj bigint.obj bigdec.obj decimal.obj huffman.obj shanfan.obj canon.obj tunstall.obj bwt.obj lz.obj lzw.obj bpe.obj vops.obj array.obj iarray.obj sarray.obj xform.obj chain.obj graph.obj for.obj bss.obj alp.obj fsst.obj roaring.obj crc.obj sha.obj
+LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj fib.obj evenrode.obj leven.obj comma.obj taboo.obj escape.obj startstp.obj boldi.obj rle.obj mtf.obj sdelta.obj delta.obj biguint.obj bigint.obj bigdec.obj decimal.obj huffman.obj shanfan.obj canon.obj tunstall.obj bwt.obj lz.obj lzw.obj bpe.obj vops.obj array.obj iarray.obj sarray.obj xform.obj chain.obj graph.obj for.obj bss.obj alp.obj fsst.obj roaring.obj crc.obj sha.obj arith.obj range.obj ans.obj ians.obj tans.obj ahuff.obj snappy.obj zstd.obj brotli.obj dcb.obj dcz.obj dict.obj symbol.obj symtab.obj symmult.obj symiter.obj symseq.obj trie.obj strie.obj map.obj obj.obj text.obj dcpmath.obj fft.obj dct.obj dwt.obj mdct.obj hadam.obj rsel.obj wave.obj cquery.obj
 
 all: DCP.LIB
 
@@ -189,6 +189,99 @@ crc.obj: src/util/crc.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 sha.obj: src/util/sha.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+arith.obj: src/codes/arith.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+range.obj: src/codes/range.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+ans.obj: src/codes/ans.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+ians.obj: src/codes/ians.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+tans.obj: src/codes/tans.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+ahuff.obj: src/codes/ahuff.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+snappy.obj: src/codes/snappy.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+zstd.obj: src/codes/zstd.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+brotli.obj: src/codes/brotli.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+dcb.obj: src/codes/dcb.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+dcz.obj: src/codes/dcz.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+dict.obj: src/codes/dict.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+symbol.obj: src/sym/symbol.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+symtab.obj: src/sym/symtab.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+symmult.obj: src/sym/symmult.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+symiter.obj: src/sym/symiter.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+symseq.obj: src/sym/symseq.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+trie.obj: src/sym/trie.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+strie.obj: src/sym/strie.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+map.obj: src/obj/map.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+obj.obj: src/obj/obj.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+text.obj: src/obj/text.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+dcpmath.obj: src/sig/dcpmath.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+fft.obj: src/sig/fft.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+dct.obj: src/sig/dct.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+dwt.obj: src/sig/dwt.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+mdct.obj: src/sig/mdct.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+hadam.obj: src/sig/hadam.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+rsel.obj: src/succ/rsel.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+wave.obj: src/succ/wave.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+cquery.obj: src/succ/cquery.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 test.exe: tests/main.c DCP.LIB

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.4.0 LANGUAGES C)
+project(DCP-C VERSION 0.5.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -78,6 +78,37 @@ set(DCP_SOURCES
     src/codes/roaring.c
     src/util/crc.c
     src/util/sha.c
+    src/codes/arith.c
+    src/codes/range.c
+    src/codes/ans.c
+    src/codes/ians.c
+    src/codes/tans.c
+    src/codes/ahuff.c
+    src/codes/snappy.c
+    src/codes/zstd.c
+    src/codes/brotli.c
+    src/codes/dcb.c
+    src/codes/dcz.c
+    src/codes/dict.c
+    src/sym/symbol.c
+    src/sym/symtab.c
+    src/sym/symmult.c
+    src/sym/symiter.c
+    src/sym/symseq.c
+    src/sym/trie.c
+    src/sym/strie.c
+    src/obj/map.c
+    src/obj/obj.c
+    src/obj/text.c
+    src/sig/dcpmath.c
+    src/sig/fft.c
+    src/sig/dct.c
+    src/sig/dwt.c
+    src/sig/mdct.c
+    src/sig/hadam.c
+    src/succ/rsel.c
+    src/succ/wave.c
+    src/succ/cquery.c
 )
 
 if(DCP_STRICT_C89)
@@ -182,6 +213,27 @@ if(DCP_BUILD_TESTS)
     target_link_libraries(coltests PRIVATE DCP::dcp)
     dcp_set_warnings(coltests)
     add_test(NAME coltests COMMAND coltests)
+
+    add_executable(arithtests tests/arith.c)
+    target_link_libraries(arithtests PRIVATE DCP::dcp)
+    dcp_set_warnings(arithtests)
+    add_test(NAME arithtests COMMAND arithtests)
+
+    add_executable(dict2tests tests/dict2.c)
+    target_link_libraries(dict2tests PRIVATE DCP::dcp)
+    dcp_set_warnings(dict2tests)
+    add_test(NAME dict2tests COMMAND dict2tests)
+
+    add_executable(symtests tests/sym.c)
+    target_link_libraries(symtests PRIVATE DCP::dcp)
+    dcp_set_warnings(symtests)
+    add_test(NAME symtests COMMAND symtests)
+
+    add_executable(sigtests tests/sig.c)
+    target_link_libraries(sigtests PRIVATE DCP::dcp)
+    dcp_set_warnings(sigtests)
+    add_test(NAME sigtests COMMAND sigtests)
+
 
 endif()
 

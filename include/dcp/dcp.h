@@ -62,11 +62,41 @@
 #include "codes/roaring.h"
 #include "util/crc.h"
 #include "util/sha.h"
+#include "codes/arith.h"
+#include "codes/range.h"
+#include "codes/ans.h"
+#include "codes/ians.h"
+#include "codes/tans.h"
+#include "codes/ahuff.h"
+#include "codes/dict.h"
+#include "codes/snappy.h"
+#include "codes/zstd.h"
+#include "codes/brotli.h"
+#include "codes/dcb.h"
+#include "codes/dcz.h"
+#include "sym/symbol.h"
+#include "sym/symtab.h"
+#include "sym/symmult.h"
+#include "sym/symiter.h"
+#include "sym/symseq.h"
+#include "sym/trie.h"
+#include "sym/strie.h"
+#include "obj/map.h"
+#include "obj/obj.h"
+#include "obj/text.h"
+#include "sig/fft.h"
+#include "sig/dct.h"
+#include "sig/dwt.h"
+#include "sig/mdct.h"
+#include "sig/hadam.h"
+#include "succ/rsel.h"
+#include "succ/wave.h"
+#include "succ/cquery.h"
 
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 4
+#define DCP_VERSION_MINOR 5
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.4.0"
+#define DCP_VERSION_STRING "0.5.0"
 
 DCP_BEGIN_EXTERN_C
 

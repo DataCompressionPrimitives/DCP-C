@@ -67,7 +67,38 @@ LIB_SOURCES = \
 	src/codes/fsst.c \
 	src/codes/roaring.c \
 	src/util/crc.c \
-	src/util/sha.c
+	src/util/sha.c \
+	src/codes/arith.c \
+	src/codes/range.c \
+	src/codes/ans.c \
+	src/codes/ians.c \
+	src/codes/tans.c \
+	src/codes/ahuff.c \
+	src/codes/snappy.c \
+	src/codes/zstd.c \
+	src/codes/brotli.c \
+	src/codes/dcb.c \
+	src/codes/dcz.c \
+	src/codes/dict.c \
+	src/sym/symbol.c \
+	src/sym/symtab.c \
+	src/sym/symmult.c \
+	src/sym/symiter.c \
+	src/sym/symseq.c \
+	src/sym/trie.c \
+	src/sym/strie.c \
+	src/obj/map.c \
+	src/obj/obj.c \
+	src/obj/text.c \
+	src/sig/dcpmath.c \
+	src/sig/fft.c \
+	src/sig/dct.c \
+	src/sig/dwt.c \
+	src/sig/mdct.c \
+	src/sig/hadam.c \
+	src/succ/rsel.c \
+	src/succ/wave.c \
+	src/succ/cquery.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 

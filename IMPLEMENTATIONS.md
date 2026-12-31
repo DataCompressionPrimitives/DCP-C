@@ -37,13 +37,14 @@ the DCP reference surface and queued for the next porting phases.
 | RLE, MTF, Delta, Stream Delta | Done |
 | Huffman, Canonical Huffman, Shannon-Fano, Tunstall | Done |
 | BWT, LZ77, LZW, BPE | Done |
-| Snappy, Zstandard subset, Brotli-style LZ77 | Planned |
-| Arithmetic, Range, ANS, tANS, Adaptive Huffman | Planned |
+| Snappy, Zstandard subset, Brotli-style LZ77, DCB/DCZ shared dictionary | Done |
+| Arithmetic, Range, ANS, interleaved ANS, tANS, Adaptive Huffman | Done |
 | PPM, N-gram, ACB, CABAC, DMC, CTW | Planned |
 | Arrays (Array, IndexedArray, SparseArray) and transform composition | Done |
-| Tries, symbol tables, MapSerDe, ObjectSerDe | Planned |
+| Tries, symbol tables, MapSerDe, ObjectSerDe, TextCodec | Done |
 | Frame-of-Reference, ByteStreamSplit, ALP, FSST, RoaringBitmap, CRC, SHA-256 | Done |
-| Signal, succinct, specialized, graphics, video, audio, radio, lossy | Planned |
+| FFT, DCT, DWT, MDCT, Hadamard, rank/select, wavelet tree, compressed queries | Done |
+| Specialized, graphics, video, audio, radio, lossy | Planned |
 
 ## Tooling
 

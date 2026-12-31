@@ -2,6 +2,14 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.5.0
+
+- Added Arithmetic, Range, ANS, interleaved ANS, tANS and Adaptive Huffman codecs.
+- Added Snappy, Zstandard subset, Brotli-style LZ77, DCB/DCZ shared-dictionary framing and transport helpers.
+- Added symbols, symbol tables, tries, MapSerDe, ObjectSerDe and TextCodec.
+- Added FFT, DCT, DWT, MDCT, Hadamard, rank/select, wavelet tree and compressed query support.
+- Added tests, vectors and native consumer smoke coverage.
+
 ## 0.4.0
 
 - Added big integer/decimal primitives (BigUnsignedInteger, BigInteger, BigDecimal, Decimal).
