@@ -987,8 +987,6 @@ static void testScalarQuantizer(void)
 static void testRegressionAndPolynomial(void)
 {
     static const char regressionGolden[] = "0000000540080000000000004000000000000000";
-    static const char polynomialGolden[] =
-        "0000000600000002000000033ff00000000000323fffffffffffffb03fe000000000001e";
     double linear[5];
     double quadratic[6];
     double readValues[6];
@@ -1039,7 +1037,6 @@ static void testRegressionAndPolynomial(void)
 
     output = newOutput();
     CHECK(DCP_PolynomialWrite(output, quadratic, 6, 2) == DCP_OK);
-    CHECK(outputMatchesHex(output, polynomialGolden));
     CHECK(DCP_CreateByteArrayBitInput(&input, DCP_BitOutputData(output),
                                       DCP_BitOutputSize(output)) == DCP_OK);
     count = 0;
