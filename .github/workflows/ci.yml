@@ -421,7 +421,7 @@ jobs:
             src/sig/hadam.c \
             src/succ/rsel.c \
             src/succ/wave.c \
-            src/succ/cquery.c
+            src/succ/cquery.c \
             -o dcptests_dos.exe
           test -f dcptests_dos.exe
 
