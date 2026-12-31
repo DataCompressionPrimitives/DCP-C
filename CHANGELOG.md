@@ -2,6 +2,13 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.2.0
+
+- Added Fibonacci, Even-Rodeh, Levenstein, Comma, Taboo, Escape, Start-Stop and Boldi-Vigna integer primitives.
+- Added Linux release builds for x86, x86_64, aarch64, arm, ppc64le, riscv32 and riscv64.
+- Renamed license file to `LICENSE.md` and kept 8.3-safe source/header paths.
+- Improved release packaging with versioned folders containing docs, examples and Markdown files.
+
 ## 0.1.0
 
 - Initial consumable release: `libdcp.a` for Unix/MinGW and `DCP.LIB` for Windows/DOS.

@@ -26,8 +26,8 @@ the DCP reference surface and queued for the next porting phases.
 | EliasGamma / EliasDelta / EliasOmega | Done |
 | Golomb / GammaGolomb / Rice / AdaptiveRice | Done |
 | ExponentialGolomb | Done |
-| Fibonacci / EvenRodeh / Levenstein | Planned |
-| Comma / Taboo / Escape / StartStop / BoldiVigna | Planned |
+| Fibonacci / EvenRodeh / Levenstein | Done |
+| Comma / Taboo / Escape / StartStop / BoldiVigna | Done |
 | BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Planned |
 
 ## Codecs and containers

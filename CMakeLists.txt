@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.1.0 LANGUAGES C)
+project(DCP-C VERSION 0.2.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -40,6 +40,14 @@ set(DCP_SOURCES
     src/prim/exp.c
     src/prim/adaptive.c
     src/prim/varint.c
+    src/prim/fib.c
+    src/prim/evenrode.c
+    src/prim/leven.c
+    src/prim/comma.c
+    src/prim/taboo.c
+    src/prim/escape.c
+    src/prim/startstp.c
+    src/prim/boldi.c
 )
 
 if(DCP_STRICT_C89)
@@ -109,6 +117,11 @@ if(DCP_BUILD_TESTS)
     target_link_libraries(primtests PRIVATE DCP::dcp)
     dcp_set_warnings(primtests)
     add_test(NAME primtests COMMAND primtests)
+
+    add_executable(moretests tests/more.c)
+    target_link_libraries(moretests PRIVATE DCP::dcp)
+    dcp_set_warnings(moretests)
+    add_test(NAME moretests COMMAND moretests)
 endif()
 
 if(DCP_BUILD_EXAMPLES)

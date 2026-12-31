@@ -24,11 +24,19 @@
 #include "prim/exp.h"
 #include "prim/adaptive.h"
 #include "prim/varint.h"
+#include "prim/fib.h"
+#include "prim/evenrode.h"
+#include "prim/leven.h"
+#include "prim/comma.h"
+#include "prim/taboo.h"
+#include "prim/escape.h"
+#include "prim/startstp.h"
+#include "prim/boldi.h"
 
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 1
+#define DCP_VERSION_MINOR 2
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.1.0"
+#define DCP_VERSION_STRING "0.2.0"
 
 DCP_BEGIN_EXTERN_C
 

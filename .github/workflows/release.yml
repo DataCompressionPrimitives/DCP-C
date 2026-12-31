@@ -68,12 +68,68 @@ jobs:
           cp -R stage/lib/. "$pkg/lib/"
           cp -R docs "$pkg/docs"
           cp -R examples "$pkg/examples"
-          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE "$pkg/"
+          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE.md "$pkg/"
           tar -czf "$pkg.tar.gz" "$pkg"
       - uses: actions/upload-artifact@v4
         with:
           name: release-linux
           path: dcp-${{ github.ref_name }}-linux-x86_64.tar.gz
+
+  linux-cross:
+    name: Linux cross-architecture packages
+    runs-on: ubuntu-latest
+    needs: docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs-html
+          path: docs
+      - name: Install Zig
+        run: |
+          curl -L -o zig.tar.xz https://ziglang.org/download/0.14.1/zig-linux-x86_64-0.14.1.tar.xz
+          tar -xJf zig.tar.xz
+          echo "$PWD/zig-linux-x86_64-0.14.1" >> "$GITHUB_PATH"
+      - name: Build cross libraries and package
+        run: |
+          set -e
+          for spec in \
+            "x86:x86-linux-gnu" \
+            "aarch64:aarch64-linux-gnu" \
+            "arm:arm-linux-gnueabihf" \
+            "ppc64le:powerpc64le-linux-gnu" \
+            "riscv32:riscv32-linux-gnu" \
+            "riscv64:riscv64-linux-gnu"
+          do
+            arch="${spec%%:*}"
+            target="${spec#*:}"
+            build_dir="build-linux-${arch}"
+            mkdir -p "${build_dir}"
+            for src in $(find src -name '*.c' | sort); do
+              obj="${build_dir}/$(basename "${src}" .c).o"
+              zig cc -target "${target}" -std=c89 -pedantic-errors -Wall -Wextra \
+                -Iinclude -Isrc -c "${src}" -o "${obj}"
+            done
+            zig ar rcs "${build_dir}/libdcp.a" "${build_dir}"/*.o
+            zig cc -target "${target}" -std=c89 -pedantic-errors -Wall -Wextra \
+              -Iinclude -c examples/consumer/consumer.c -o "${build_dir}/consumer.o"
+            zig cc -target "${target}" -std=c89 -pedantic-errors -Wall -Wextra \
+              -Iinclude examples/consumer/probe.c "${build_dir}/libdcp.a" -o "${build_dir}/probe"
+            test -s "${build_dir}/libdcp.a"
+            test -s "${build_dir}/probe"
+            pkg="dcp-${GITHUB_REF_NAME}-linux-${arch}"
+            mkdir -p "${pkg}/lib"
+            cp "${build_dir}/libdcp.a" "${pkg}/lib/libdcp.a"
+            cp -R include "${pkg}/include"
+            cp -R docs "${pkg}/docs"
+            cp -R examples "${pkg}/examples"
+            cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE.md "${pkg}/"
+            tar -czf "${pkg}.tar.gz" "${pkg}"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux-cross
+          path: dcp-${{ github.ref_name }}-linux-*.tar.gz
 
   macos:
     name: macOS universal package
@@ -110,7 +166,7 @@ jobs:
           cp -R stage/lib/. "$pkg/lib/"
           cp -R docs "$pkg/docs"
           cp -R examples "$pkg/examples"
-          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE "$pkg/"
+          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE.md "$pkg/"
           tar -czf "$pkg.tar.gz" "$pkg"
       - uses: actions/upload-artifact@v4
         with:
@@ -174,7 +230,7 @@ jobs:
           Copy-Item stage\lib\* "$pkg/lib" -Recurse
           Copy-Item docs "$pkg/docs" -Recurse
           Copy-Item examples "$pkg/examples" -Recurse
-          Copy-Item README.md,DEVELOP.md,IMPLEMENTATIONS.md,CHANGELOG.md,LICENSE "$pkg/"
+          Copy-Item README.md,DEVELOP.md,IMPLEMENTATIONS.md,CHANGELOG.md,LICENSE.md "$pkg/"
           Compress-Archive -Path $pkg -DestinationPath "$pkg.zip"
       - uses: actions/upload-artifact@v4
         with:
@@ -205,7 +261,7 @@ jobs:
           cp -R include "$pkg/include"
           cp -R docs "$pkg/docs"
           cp -R examples "$pkg/examples"
-          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE "$pkg/"
+          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE.md "$pkg/"
           zip -r "$pkg.zip" "$pkg"
       - uses: actions/upload-artifact@v4
         with:

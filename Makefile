@@ -29,7 +29,15 @@ LIB_SOURCES = \
 	src/prim/rice.c \
 	src/prim/exp.c \
 	src/prim/adaptive.c \
-	src/prim/varint.c
+	src/prim/varint.c \
+	src/prim/fib.c \
+	src/prim/evenrode.c \
+	src/prim/leven.c \
+	src/prim/comma.c \
+	src/prim/taboo.c \
+	src/prim/escape.c \
+	src/prim/startstp.c \
+	src/prim/boldi.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 

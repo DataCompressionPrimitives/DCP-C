@@ -4,7 +4,7 @@ CC = wcl
 CFLAGS = -bt=dos -ml -zq -w4 -Iinclude -Isrc
 LDFLAGS = -bt=dos -ml -zq
 
-LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj
+LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj fib.obj evenrode.obj leven.obj comma.obj taboo.obj escape.obj startstp.obj boldi.obj
 
 all: DCP.LIB
 
@@ -75,6 +75,30 @@ adaprice.obj: src/prim/adaptive.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 varint.obj: src/prim/varint.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+fib.obj: src/prim/fib.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+evenrode.obj: src/prim/evenrode.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+leven.obj: src/prim/leven.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+comma.obj: src/prim/comma.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+taboo.obj: src/prim/taboo.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+escape.obj: src/prim/escape.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+startstp.obj: src/prim/startstp.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+boldi.obj: src/prim/boldi.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 test.exe: tests/main.c DCP.LIB
