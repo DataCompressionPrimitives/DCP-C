@@ -384,5 +384,6 @@ jobs:
           done
           ar rcs build-lib/libdcp.a build-lib/*.o
           hipcc --version
-          hipcc -std=c++11 -Iinclude tests/hip.cpp build-lib/libdcp.a -o hip_smoke
+          hipcc -std=c++11 -Iinclude --offload-arch=gfx942 -c tests/hip.cpp -o hip_smoke.o
+          hipcc --offload-arch=gfx942 hip_smoke.o build-lib/libdcp.a -o hip_smoke
           ./hip_smoke
