@@ -85,7 +85,7 @@ DCP_Status DCP_DeltaWrite(DCP_BitOutput *output, const dcpI64 *values, dcpSize c
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    if ((dcpU64)count > (dcpU64) ~(dcpU32)0)
+    if (((dcpU64)count >> 32) != 0)
     {
         return DCP_ERROR_OVERFLOW;
     }

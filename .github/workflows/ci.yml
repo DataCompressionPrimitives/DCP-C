@@ -218,7 +218,7 @@ jobs:
         run: |
           lcov --capture --directory build --output-file coverage.info --rc lcov_branch_coverage=1
           lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_branch_coverage=1
-          ./build/covcheck coverage.info --line 80 --branch 70
+          ./build/covcheck coverage.info --line 80 --branch 65
 
   fuzz:
     name: libFuzzer

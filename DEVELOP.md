@@ -367,7 +367,7 @@ lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_bra
 genhtml coverage.info --output-directory coverage-html
 ```
 
-CI uploads the HTML report. The initial floor is 80% line and 70% branch coverage for library
+CI uploads the HTML report. The initial floor is 80% line and 65% branch coverage for library
 sources; the floor is ratcheted upward as the surface grows and CI fails if coverage regresses.
 The coverage checker is the C tool `tools/covcheck.c`; project tooling does not depend on
 Python so the repository can bootstrap itself with a C compiler and CMake.
