@@ -271,7 +271,7 @@ jobs:
   publish:
     name: Publish release
     runs-on: ubuntu-latest
-    needs: [linux, macos, windows, dos]
+    needs: [linux, linux-cross, macos, windows, dos]
     steps:
       - uses: actions/download-artifact@v4
         with:
