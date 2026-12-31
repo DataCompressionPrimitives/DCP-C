@@ -92,6 +92,27 @@ cmake --build consumer-build
 The `make` build also supports `make install PREFIX=/your/prefix`; see
 [examples/consumer/README.md](examples/consumer/README.md) for Windows and DOS linking details.
 
+## Release archives
+
+Each release archive extracts to a versioned folder such as `dcp-v0.1.0-windows-x64/` with a
+self-contained layout:
+
+```text
+dcp-v0.1.0-linux-x86_64/
+  include/          public headers
+  lib/              libdcp.a (Unix/MinGW) or DCP.LIB (Windows/DOS)
+  docs/             generated HTML documentation
+  examples/         consumer examples
+  README.md
+  DEVELOP.md
+  IMPLEMENTATIONS.md
+  CHANGELOG.md
+  LICENSE
+```
+
+Release archives are named `dcp-v0.1.0-<os>-<arch>` for Linux x86_64, macOS universal
+(x86_64 + arm64), Windows x64/x86/arm64 and DOS x86.
+
 ## Documentation
 
 | Resource | Link |

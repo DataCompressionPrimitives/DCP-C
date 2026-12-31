@@ -17,3 +17,5 @@ consumer-build/
 examples/consumer/consumer
 examples/consumer/consumer.exe
 *.zip
+dist/
+dcp-v*/

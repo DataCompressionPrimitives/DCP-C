@@ -428,8 +428,11 @@ All documentation updates happen in the same commit as the code change.
 - Builds and packages the library, headers, CMake package and pkg-config file
 - Verifies the installed archive name (`libdcp.a` on Unix/MinGW, `DCP.LIB` on Windows/DOS)
   and compiles the `-ldcp` consumer example against the staged install
-- Generates Doxygen HTML documentation
-- Creates a GitHub Release with Linux/Windows archives, docs archive and checksums
+- Generates Doxygen HTML documentation and embeds it as `docs/` in every platform archive
+- Ships `README.md`, `DEVELOP.md`, `IMPLEMENTATIONS.md`, `CHANGELOG.md`, `LICENSE` and examples
+  at the root of every distribution folder
+- Creates versioned archives `dcp-vX.Y.Z-<os>-<arch>` for Linux x86_64, macOS universal,
+  Windows x64/x86/arm64 and DOS x86, plus checksums
 - Publishes the documentation site to GitHub Pages
 
 ## Branching and release workflow

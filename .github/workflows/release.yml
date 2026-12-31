@@ -4,18 +4,44 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  linux:
-    name: Linux package and docs
+  docs:
+    name: Documentation package
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install documentation tools
+      - name: Install Doxygen
         run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+      - name: Build documentation
+        run: |
+          doxygen Doxyfile
+          cp docs/site/*.html docs/html/
+      - name: Package documentation
+        run: tar -czf "dcp-${GITHUB_REF_NAME}-docs.tar.gz" -C docs/html .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-docs
+          path: docs/html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-docs-tar
+          path: dcp-${{ github.ref_name }}-docs.tar.gz
+
+  linux:
+    name: Linux x86_64 package
+    runs-on: ubuntu-latest
+    needs: docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-docs
+          path: docs
       - name: Configure strict C89 build
         run: >-
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -25,38 +51,103 @@ jobs:
           cmake --build build --parallel
           ctest --test-dir build --output-on-failure
           ./build/dcp_basic
-      - name: Build documentation
-        run: doxygen Doxyfile
-      - name: Stage install and verify -ldcp consumer
+      - name: Stage and verify -ldcp consumer
         run: |
           cmake --install build --prefix stage
           test -f stage/lib/libdcp.a
           cc -std=c89 -pedantic-errors -Wall -Wextra -Istage/include \
             examples/consumer/consumer.c -Lstage/lib -ldcp -o consumer
           ./consumer
-      - name: Package Linux archive and docs
+      - name: Build distribution folder
         run: |
-          tar -czf "DCP-C-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" -C stage .
-          tar -czf "DCP-C-${GITHUB_REF_NAME}-docs.tar.gz" -C docs/html .
+          pkg="dcp-${GITHUB_REF_NAME}-linux-x86_64"
+          mkdir -p "$pkg/lib"
+          cp -R stage/include "$pkg/include"
+          cp -R stage/lib/. "$pkg/lib/"
+          cp -R docs "$pkg/docs"
+          cp -R examples "$pkg/examples"
+          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE "$pkg/"
+          tar -czf "$pkg.tar.gz" "$pkg"
       - uses: actions/upload-artifact@v4
         with:
           name: release-linux
-          path: |
-            DCP-C-${{ github.ref_name }}-linux-x86_64.tar.gz
-            DCP-C-${{ github.ref_name }}-docs.tar.gz
+          path: dcp-${{ github.ref_name }}-linux-x86_64.tar.gz
 
-  windows:
-    name: Windows package
-    runs-on: windows-latest
+  macos:
+    name: macOS universal package
+    runs-on: macos-latest
+    needs: docs
     steps:
       - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-docs
+          path: docs
+      - name: Configure universal build
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+          -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
       - name: Build and test
         run: |
-          cmake --build build --config Release --parallel
-          ctest --test-dir build -C Release --output-on-failure
-      - name: Stage install and verify DCP.LIB consumer
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+          ./build/dcp_basic
+      - name: Stage and verify consumer
+        run: |
+          cmake --install build --prefix stage
+          test -f stage/lib/libdcp.a
+          lipo -info stage/lib/libdcp.a
+          cc -Istage/include examples/consumer/consumer.c -Lstage/lib -ldcp -o consumer
+          ./consumer
+      - name: Build distribution folder
+        run: |
+          pkg="dcp-${GITHUB_REF_NAME}-macos-universal"
+          mkdir -p "$pkg/lib"
+          cp -R stage/include "$pkg/include"
+          cp -R stage/lib/. "$pkg/lib/"
+          cp -R docs "$pkg/docs"
+          cp -R examples "$pkg/examples"
+          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE "$pkg/"
+          tar -czf "$pkg.tar.gz" "$pkg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: dcp-${{ github.ref_name }}-macos-universal.tar.gz
+
+  windows:
+    name: Windows ${{ matrix.arch }} package
+    runs-on: windows-latest
+    needs: docs
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            cmake_arch: x64
+            run_consumer: true
+          - arch: x86
+            cmake_arch: Win32
+            run_consumer: true
+          - arch: arm64
+            cmake_arch: ARM64
+            run_consumer: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-docs
+          path: docs
+      - name: Configure
+        run: >-
+          cmake -S . -B build -A ${{ matrix.cmake_arch }} -DCMAKE_BUILD_TYPE=Release
+          -DDCP_BUILD_TESTS=${{ matrix.run_consumer }} -DDCP_BUILD_EXAMPLES=OFF
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        if: matrix.run_consumer
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Stage and verify DCP.LIB
         shell: pwsh
         run: |
           cmake --install build --prefix stage --config Release
@@ -64,21 +155,65 @@ jobs:
             Get-ChildItem stage\lib
             throw "DCP.LIB was not installed"
           }
-          cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH="$PWD/stage" -DCMAKE_BUILD_TYPE=Release
-          cmake --build consumer-build --config Release
-          $consumer = Get-ChildItem consumer-build -Recurse -Filter consumer.exe | Select-Object -First 1
-          if (-not $consumer) { throw "consumer.exe was not built" }
-          & $consumer.FullName
-          Compress-Archive -Path stage\* -DestinationPath "DCP-C-${{ github.ref_name }}-windows-x64.zip"
+          if ("${{ matrix.run_consumer }}" -eq "true") {
+            cmake -S examples/consumer -B consumer-build -A ${{ matrix.cmake_arch }} `
+              -DCMAKE_PREFIX_PATH="$PWD/stage" -DCMAKE_BUILD_TYPE=Release
+            cmake --build consumer-build --config Release
+            $consumer = Get-ChildItem consumer-build -Recurse -Filter consumer.exe | Select-Object -First 1
+            if (-not $consumer) { throw "consumer.exe was not built" }
+            & $consumer.FullName
+          }
+      - name: Build distribution folder
+        shell: pwsh
+        run: |
+          $pkg = "dcp-${{ github.ref_name }}-windows-${{ matrix.arch }}"
+          New-Item -ItemType Directory -Path "$pkg/lib" -Force | Out-Null
+          Copy-Item stage\include "$pkg/include" -Recurse
+          Copy-Item stage\lib\* "$pkg/lib" -Recurse
+          Copy-Item docs "$pkg/docs" -Recurse
+          Copy-Item examples "$pkg/examples" -Recurse
+          Copy-Item README.md,DEVELOP.md,IMPLEMENTATIONS.md,CHANGELOG.md,LICENSE "$pkg/"
+          Compress-Archive -Path $pkg -DestinationPath "$pkg.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: release-windows
-          path: DCP-C-${{ github.ref_name }}-windows-x64.zip
+          name: release-windows-${{ matrix.arch }}
+          path: dcp-${{ github.ref_name }}-windows-${{ matrix.arch }}.zip
+
+  dos:
+    name: DOS x86 package
+    runs-on: ubuntu-latest
+    needs: docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-docs
+          path: docs
+      - uses: open-watcom/setup-watcom@v1
+        with:
+          version: "2.0"
+          target: "dos"
+      - name: Build DCP.LIB and package
+        run: |
+          wmake -f Makefile.dos
+          test -f DCP.LIB
+          pkg="dcp-${GITHUB_REF_NAME}-dos-x86"
+          mkdir -p "$pkg/lib"
+          cp DCP.LIB "$pkg/lib/DCP.LIB"
+          cp -R include "$pkg/include"
+          cp -R docs "$pkg/docs"
+          cp -R examples "$pkg/examples"
+          cp README.md DEVELOP.md IMPLEMENTATIONS.md CHANGELOG.md LICENSE "$pkg/"
+          zip -r "$pkg.zip" "$pkg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-dos
+          path: dcp-${{ github.ref_name }}-dos-x86.zip
 
   publish:
     name: Publish release
     runs-on: ubuntu-latest
-    needs: [linux, windows]
+    needs: [linux, macos, windows, dos]
     steps:
       - uses: actions/download-artifact@v4
         with:
