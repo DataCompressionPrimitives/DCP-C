@@ -1,0 +1,14 @@
+build/
+build-*/
+docs/html/
+*.o
+*.obj
+*.lib
+*.a
+*.exe
+*.dll
+*.dylib
+*.so
+coverage.info
+coverage-html/
+fuzz/corpus/

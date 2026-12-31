@@ -1,0 +1,226 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure strict C89
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_C_COMPILER=${{ matrix.compiler }}
+          -DDCP_STRICT_C89=ON -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Example
+        run: ./build/dcp_basic
+
+  musl:
+    name: Linux (musl)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install musl toolchain
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - name: Configure
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_C_COMPILER=musl-gcc -DDCP_STRICT_C89=ON
+      - name: Build and test
+        run: |
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+  macos:
+    name: macOS (clang)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_C_COMPILER=clang -DDCP_STRICT_C89=ON
+      - name: Build and test
+        run: |
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+  windows-msvc:
+    name: Windows (MSVC)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+  windows-mingw:
+    name: Windows (MinGW)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-make
+      - name: Configure, build and test
+        shell: msys2 {0}
+        run: |
+          cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DDCP_STRICT_C89=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+  sanitizers:
+    name: ASan + UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_C_COMPILER=clang -DDCP_ENABLE_SANITIZERS=ON
+      - name: Build and test
+        run: |
+          cmake --build build --parallel
+          ASAN_OPTIONS=detect_leaks=1 ctest --test-dir build --output-on-failure
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install lcov
+        run: sudo apt-get update && sudo apt-get install -y lcov
+      - name: Configure
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_C_COMPILER=gcc -DDCP_ENABLE_COVERAGE=ON
+      - name: Build and test
+        run: |
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+      - name: Capture and enforce coverage
+        run: |
+          lcov --capture --directory build --output-file coverage.info --rc lcov_branch_coverage=1
+          lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_branch_coverage=1
+          python3 scripts/check_coverage.py coverage.info --line 80 --branch 70
+
+  fuzz:
+    name: libFuzzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_C_COMPILER=clang -DDCP_ENABLE_FUZZING=ON
+      - name: Build and run short fuzz pass
+        run: |
+          cmake --build build --parallel
+          ./build/fuzz_bit_input -max_total_time=10 -runs=10000
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+      - name: Build documentation
+        run: |
+          doxygen Doxyfile
+          cp docs/site/*.html docs/html/
+          test -f docs/html/index.html
+          test -f docs/html/develop.html
+          test -f docs/html/implementations.html
+          test -f docs/html/license.html
+
+  dos-watcom:
+    name: DOS (OpenWatcom)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: open-watcom/setup-watcom@v1
+        with:
+          version: "2.0"
+          target: "dos"
+      - name: Build 16-bit DOS test executable
+        run: |
+          wcl -bt=dos -ml -zq -w4 -Iinclude -fe=dcp_tests_dos.exe \
+            tests/test_main.c \
+            src/status.c src/allocator.c src/version.c \
+            src/io/byte_array.c src/io/stream.c src/io/bit_input.c \
+            src/io/bit_output.c src/io/metrics.c
+          test -f dcp_tests_dos.exe
+
+  dos-djgpp:
+    name: DOS (DJGPP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install DJGPP
+        run: |
+          curl -L -o djgpp.tar.bz2 https://github.com/andrewwutw/build-djgpp/releases/download/v3.4/djgpp-linux64-gcc1220.tar.bz2
+          tar xjf djgpp.tar.bz2 -C "$HOME"
+          echo "$HOME/djgpp/bin" >> "$GITHUB_PATH"
+      - name: Build DOS test executable
+        run: |
+          i586-pc-msdosdjgpp-gcc -std=c89 -pedantic-errors -Wall -Wextra -Werror -Iinclude \
+            tests/test_main.c \
+            src/status.c src/allocator.c src/version.c \
+            src/io/byte_array.c src/io/stream.c src/io/bit_input.c \
+            src/io/bit_output.c src/io/metrics.c \
+            -o dcp_tests_dos.exe
+          test -f dcp_tests_dos.exe
+
+  cuda:
+    name: CUDA compile smoke
+    runs-on: ubuntu-latest
+    container:
+      image: nvidia/cuda:12.4.1-devel-ubuntu22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile CUDA smoke
+        run: |
+          nvcc --version
+          nvcc -std=c++11 -Iinclude -c tests/cuda_smoke.cu -o cuda_smoke.o
+
+  hip:
+    name: HIP compile smoke
+    runs-on: ubuntu-latest
+    container:
+      image: rocm/dev-ubuntu-24.04:7.2.4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile HIP smoke
+        run: |
+          hipcc --version
+          hipcc -std=c++11 -Iinclude -x hip --offload-arch=gfx942 -c tests/hip_smoke.cpp -o hip_smoke.o

@@ -1,0 +1,44 @@
+# Open Watcom 16-bit DOS large-model build (run from a Watcom environment).
+# Example: wmake -f Makefile.dos
+CC = wcl
+CFLAGS = -bt=dos -ml -zq -w4 -Iinclude
+LDFLAGS = -bt=dos -ml -zq
+
+LIB_OBJECTS = status.obj allocator.obj version.obj byte_array.obj stream.obj bit_input.obj bit_output.obj metrics.obj
+
+all: dcp.lib
+
+dcp.lib: $(LIB_OBJECTS)
+	wlib -q -n dcp.lib $(LIB_OBJECTS)
+
+status.obj: src/status.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+allocator.obj: src/allocator.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+version.obj: src/version.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+byte_array.obj: src/io/byte_array.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+stream.obj: src/io/stream.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+bit_input.obj: src/io/bit_input.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+bit_output.obj: src/io/bit_output.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+metrics.obj: src/io/metrics.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+test.exe: tests/test_main.c dcp.lib
+	$(CC) $(CFLAGS) tests/test_main.c dcp.lib -fo=test.exe
+
+clean:
+	del *.obj
+	del *.lib
+	del *.exe
