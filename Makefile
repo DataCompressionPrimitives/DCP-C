@@ -25,7 +25,7 @@ LIB_SOURCES = \
 	src/prim/elias/delta.c \
 	src/prim/elias/omega.c \
 	src/prim/golomb.c \
-	src/prim/gamma.c \
+	src/prim/ggolomb.c \
 	src/prim/rice.c \
 	src/prim/exp.c \
 	src/prim/adaptive.c \

@@ -62,7 +62,7 @@ eomega.obj: src/prim/elias/omega.c
 golomb.obj: src/prim/golomb.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-ggolomb.obj: src/prim/gamma.c
+ggolomb.obj: src/prim/ggolomb.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 rice.obj: src/prim/rice.c

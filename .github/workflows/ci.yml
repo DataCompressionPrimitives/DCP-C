@@ -234,7 +234,7 @@ jobs:
             src/prim/integer.c src/prim/unary.c \
             src/prim/elias/gamma.c src/prim/elias/delta.c \
             src/prim/elias/omega.c src/prim/golomb.c \
-            src/prim/gamma.c src/prim/rice.c \
+            src/prim/ggolomb.c src/prim/rice.c \
             src/prim/exp.c src/prim/adaptive.c \
             src/prim/varint.c
           test -f dcptests_dos.exe
@@ -261,7 +261,7 @@ jobs:
             src/prim/integer.c src/prim/unary.c \
             src/prim/elias/gamma.c src/prim/elias/delta.c \
             src/prim/elias/omega.c src/prim/golomb.c \
-            src/prim/gamma.c src/prim/rice.c \
+            src/prim/ggolomb.c src/prim/rice.c \
             src/prim/exp.c src/prim/adaptive.c \
             src/prim/varint.c \
             -o dcptests_dos.exe
