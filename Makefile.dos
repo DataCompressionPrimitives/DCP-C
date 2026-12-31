@@ -4,7 +4,7 @@ CC = wcl
 CFLAGS = -bt=dos -ml -zq -w4 -Iinclude -Isrc
 LDFLAGS = -bt=dos -ml -zq
 
-LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj fib.obj evenrode.obj leven.obj comma.obj taboo.obj escape.obj startstp.obj boldi.obj
+LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj fib.obj evenrode.obj leven.obj comma.obj taboo.obj escape.obj startstp.obj boldi.obj rle.obj mtf.obj sdelta.obj delta.obj
 
 all: DCP.LIB
 
@@ -98,7 +98,7 @@ escape.obj: src/prim/escape.c
 startstp.obj: src/prim/startstp.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-boldi.obj: src/prim/boldi.c
+boldi.obj rle.obj mtf.obj sdelta.obj delta.obj: src/prim/boldi.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 test.exe: tests/main.c DCP.LIB

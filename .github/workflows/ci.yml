@@ -278,7 +278,8 @@ jobs:
             src/prim/varint.c \
             src/prim/fib.c src/prim/evenrode.c src/prim/leven.c \
             src/prim/comma.c src/prim/taboo.c src/prim/escape.c \
-            src/prim/startstp.c src/prim/boldi.c
+            src/prim/startstp.c src/prim/boldi.c \
+            src/codes/rle.c src/codes/mtf.c src/codes/sdelta.c src/codes/delta.c
           test -f dcptests_dos.exe
 
   dos-djgpp:
@@ -309,6 +310,7 @@ jobs:
             src/prim/fib.c src/prim/evenrode.c src/prim/leven.c \
             src/prim/comma.c src/prim/taboo.c src/prim/escape.c \
             src/prim/startstp.c src/prim/boldi.c \
+            src/codes/rle.c src/codes/mtf.c src/codes/sdelta.c src/codes/delta.c \
             -o dcptests_dos.exe
           test -f dcptests_dos.exe
 

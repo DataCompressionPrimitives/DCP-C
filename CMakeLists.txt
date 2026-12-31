@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.2.0 LANGUAGES C)
+project(DCP-C VERSION 0.3.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -48,6 +48,10 @@ set(DCP_SOURCES
     src/prim/escape.c
     src/prim/startstp.c
     src/prim/boldi.c
+    src/codes/rle.c
+    src/codes/mtf.c
+    src/codes/sdelta.c
+    src/codes/delta.c
 )
 
 if(DCP_STRICT_C89)
@@ -122,12 +126,21 @@ if(DCP_BUILD_TESTS)
     target_link_libraries(moretests PRIVATE DCP::dcp)
     dcp_set_warnings(moretests)
     add_test(NAME moretests COMMAND moretests)
+
+    add_executable(codetests tests/codes.c)
+    target_link_libraries(codetests PRIVATE DCP::dcp)
+    dcp_set_warnings(codetests)
+    add_test(NAME codetests COMMAND codetests)
 endif()
 
 if(DCP_BUILD_EXAMPLES)
     add_executable(dcpbasic examples/basic.c)
     target_link_libraries(dcpbasic PRIVATE DCP::dcp)
     dcp_set_warnings(dcpbasic)
+
+    add_executable(dcpcodecs examples/codecs.c)
+    target_link_libraries(dcpcodecs PRIVATE DCP::dcp)
+    dcp_set_warnings(dcpcodecs)
 endif()
 
 if(DCP_ENABLE_FUZZING)

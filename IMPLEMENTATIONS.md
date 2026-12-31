@@ -34,7 +34,8 @@ the DCP reference surface and queued for the next porting phases.
 
 | Family | Status |
 |---|---|
-| RLE, MTF, Delta, Huffman, Canonical Huffman, Shannon-Fano | Planned |
+| RLE, MTF, Delta, Stream Delta | Done |
+| Huffman, Canonical Huffman, Shannon-Fano | Planned |
 | BWT, LZ77, LZW, Snappy, Zstandard subset, Brotli-style LZ77 | Planned |
 | Arithmetic, Range, ANS, tANS, Adaptive Huffman, Tunstall | Planned |
 | PPM, N-gram, ACB, CABAC, DMC, CTW | Planned |

@@ -32,11 +32,15 @@
 #include "prim/escape.h"
 #include "prim/startstp.h"
 #include "prim/boldi.h"
+#include "codes/rle.h"
+#include "codes/mtf.h"
+#include "codes/sdelta.h"
+#include "codes/delta.h"
 
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 2
+#define DCP_VERSION_MINOR 3
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.2.0"
+#define DCP_VERSION_STRING "0.3.0"
 
 DCP_BEGIN_EXTERN_C
 

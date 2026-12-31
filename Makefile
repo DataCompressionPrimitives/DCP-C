@@ -37,7 +37,11 @@ LIB_SOURCES = \
 	src/prim/taboo.c \
 	src/prim/escape.c \
 	src/prim/startstp.c \
-	src/prim/boldi.c
+	src/prim/boldi.c \
+	src/codes/rle.c \
+	src/codes/mtf.c \
+	src/codes/sdelta.c \
+	src/codes/delta.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 

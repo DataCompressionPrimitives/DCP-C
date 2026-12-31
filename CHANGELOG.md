@@ -2,6 +2,11 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.3.0
+
+- Added Run-Length, Move-to-Front, Stream Delta and Delta codecs.
+- Added codec tests and updated implementation status.
+
 ## 0.2.0
 
 - Added Fibonacci, Even-Rodeh, Levenstein, Comma, Taboo, Escape, Start-Stop and Boldi-Vigna integer primitives.
