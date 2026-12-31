@@ -605,7 +605,7 @@ static void testMalformed(void)
     dcpExpectDecodeStatus(DCP_ArithmeticDecode, empty, 0, 1, DCP_ERROR_TRUNCATED_INPUT);
     dcpExpectDecodeStatus(DCP_ArithmeticDecode, empty, 1, 1, DCP_ERROR_TRUNCATED_INPUT);
     dcpExpectDecodeStatus(DCP_RangeDecode, empty, 0, 1, DCP_ERROR_TRUNCATED_INPUT);
-    dcpExpectDecodeStatus(DCP_RangeDecode, empty, 3, 1, DCP_ERROR_TRUNCATED_INPUT);
+    dcpExpectDecodeStatus(DCP_RangeDecode, empty, sizeof(empty), 1, DCP_ERROR_TRUNCATED_INPUT);
     dcpExpectDecodeStatus(DCP_AdaptiveHuffmanDecode, empty, 0, 1, DCP_ERROR_TRUNCATED_INPUT);
 
     dcpExpectDecodeStatus(DCP_AnsDecode, empty, 0, 1, DCP_ERROR_TRUNCATED_INPUT);

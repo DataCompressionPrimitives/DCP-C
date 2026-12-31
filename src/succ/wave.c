@@ -645,7 +645,7 @@ DCP_Status DCP_WaveletTreeWrite(DCP_BitOutput *output, const DCP_WaveletTree *tr
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    if ((dcpU64)tree->length > ((((dcpU64)1) << 32) - 1))
+    if (((dcpU64)tree->length >> 32) != 0)
     {
         return DCP_ERROR_OVERFLOW;
     }

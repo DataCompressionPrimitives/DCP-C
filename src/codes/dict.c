@@ -54,7 +54,7 @@ DCP_Status DCP_SharedDictionaryHintInit(DCP_SharedDictionaryHint *hint, const dc
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    if ((dcpU64)dictionaryLength > (dcpU64)DCP_I64_MAX)
+    if (((dcpU64)dictionaryLength >> 63) != 0)
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
@@ -84,7 +84,7 @@ DCP_Status DCP_SharedDictionaryHintInitCopy(DCP_SharedDictionaryHint *hint, cons
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    if ((dcpU64)dictionaryLength > (dcpU64)DCP_I64_MAX)
+    if (((dcpU64)dictionaryLength >> 63) != 0)
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }

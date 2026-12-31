@@ -364,7 +364,7 @@ DCP_Status DCP_RankSelectBitVectorWrite(DCP_BitOutput *output,
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    if ((dcpU64)vector->length > ((((dcpU64)1) << 32) - 1))
+    if (((dcpU64)vector->length >> 32) != 0)
     {
         return DCP_ERROR_OVERFLOW;
     }

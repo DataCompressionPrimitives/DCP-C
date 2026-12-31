@@ -55,7 +55,7 @@ DCP_Status DCP_ZstdEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSize in
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    if ((dcpU64)inputLength > DCP_ZSTD_MAX_CONTENT)
+    if (((dcpU64)inputLength >> 32) != 0)
     {
         return DCP_ERROR_OVERFLOW;
     }
