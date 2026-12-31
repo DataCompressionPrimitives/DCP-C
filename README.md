@@ -9,11 +9,20 @@ consistent bit-stream API, variable-length integer codes, and compression codecs
 
 ## Status
 
-This repository contains the portability layer, bit-stream I/O, fixed-width and variable-length
-integer primitives, initial byte codecs, tests, examples, documentation, fuzzing hooks and CI.
-Codec families are being ported incrementally. See
+DCP-C currently includes:
+
+- C89 portability layer, allocator/status APIs, byte-array/callback bit streams and metrics
+- Fixed-width, variable-length, big integer and decimal primitives
+- RLE, MTF, Delta, Stream Delta, Huffman, Canonical Huffman, Shannon-Fano, Tunstall, BWT, LZ77,
+  LZW and BPE codecs
+- Array, IndexedArray, SparseArray and transform composition primitives
+- Frame-of-Reference, ByteStreamSplit, ALP, FSST, RoaringBitmap, CRC and SHA-256
+- DOS 8.3-safe public/source paths and native C, Zig, Swift, CUDA and HIP consumer examples
+- Portable releases for Linux, macOS, Windows and DOS
+
+Remaining families are being ported incrementally. See
 [implementation status](https://datacompressionprimitives.github.io/DCP-C/md_IMPLEMENTATIONS.html)
-for the current list.
+for the exact list.
 
 ## Quick start
 
@@ -97,6 +106,36 @@ The `make` build also supports `make install PREFIX=/your/prefix`; see
 The installed C library can be called from other languages without wrappers. Smoke examples live in
 `examples/zig`, `examples/swift`, `tests/cuda.cu` and `tests/hip.cpp`; CUDA/HIP compile and link
 against `libdcp.a` while Zig and Swift import the public `dcp/dcp.h` facade.
+
+```bash
+# Zig
+zig build-exe examples/zig/main.zig -I/your/prefix/include -L/your/prefix/lib -ldcp -lc
+
+# Swift (macOS)
+swiftc -I examples/swift -I /your/prefix/include -L /your/prefix/lib -ldcp \
+  examples/swift/main.swift -o dcp-swift
+```
+
+## Tooling
+
+| Tool / check | Details |
+|---|---|
+| CMake + CTest | Release/debug builds and nine test suites |
+| Strict C89 | GCC and Clang with `-std=c89 -pedantic-errors -Wall -Wextra -Werror` |
+| musl | `musl-gcc` build |
+| Windows | MSVC and MinGW/MSYS2 builds |
+| macOS | Clang universal x86_64 + arm64 build |
+| Sanitizers | AddressSanitizer + UndefinedBehaviorSanitizer |
+| Coverage | C `covcheck` tool with line/branch floors |
+| Fuzzing | libFuzzer harness in `fuzz/fuzzbit.c` |
+| DOS | OpenWatcom 16-bit and DJGPP 32-bit compile checks, `DCP.LIB` |
+| Linux cross builds | Zig for x86, x86_64, aarch64, arm, ppc64le, riscv32, riscv64 |
+| GPU consumers | CUDA `nvcc` and HIP `hipcc` compile/link smokes |
+| Language consumers | Zig `@cImport` and Swift module-map smoke tests |
+| Documentation | Doxygen + GitHub Pages |
+
+Project tooling is C-based where practical (`tools/covcheck.c`) so the repository can bootstrap
+without Python.
 
 ## Release archives
 

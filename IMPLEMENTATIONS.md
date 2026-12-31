@@ -56,5 +56,9 @@ the DCP reference surface and queued for the next porting phases.
 | Coverage CI | Done |
 | libFuzzer harness | Done |
 | Doxygen and GitHub Pages | Done |
-| CUDA and HIP compile smoke tests | Done |
+| CUDA and HIP compile/link smoke tests | Done |
+| Zig @cImport native consumer | Done |
+| Swift module-map native consumer | Done |
+| Linux cross-architecture Zig builds | Done |
+| Versioned release archives with docs/examples | Done |
 | OpenWatcom and DJGPP cross-compile checks | Done |

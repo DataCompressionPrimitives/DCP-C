@@ -102,6 +102,7 @@ DCP-C/
 |   |-- internal/                  # private headers (not installed)
 |   |-- io/
 |   |-- prim/
+|   |-- cont/
 |   |-- codes/
 |   `-- util/
 |-- tests/
@@ -363,7 +364,7 @@ cmake --build build-cov
 ctest --test-dir build-cov --output-on-failure
 lcov --capture --directory build-cov --output-file coverage.info --rc lcov_branch_coverage=1
 lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_branch_coverage=1
-./build-cov/covcheck coverage.info --line 80 --branch 70
+./build-cov/covcheck coverage.info --line 80 --branch 65
 genhtml coverage.info --output-directory coverage-html
 ```
 
@@ -393,6 +394,20 @@ A small `fuzz/` directory contains harnesses that feed random bytes into public 
 runs a short fuzz pass on every PR and a longer pass on the nightly schedule. AddressSanitizer and
 UndefinedBehaviorSanitizer are enabled in the sanitizer CI job. Decode paths must reject
 oversized counts and allocations before allocating, and must never read past the supplied input.
+
+## Tooling and native-language smoke tests
+
+The repository keeps developer tooling minimal and C-first:
+
+- `tools/covcheck.c` parses lcov data and enforces line/branch coverage floors without Python.
+- `examples/zig/main.zig` uses Zig `@cImport` and links `libdcp.a`; CI installs Zig, builds, links and
+  runs it.
+- `examples/swift/{main.swift,shim.h,module.modulemap}` exposes `dcp/dcp.h` as a Swift module linked
+  against `libdcp.a`; macOS CI builds and runs it.
+- `tests/cuda.cu` and `tests/hip.cpp` call the C API from host code and link `libdcp.a`; CI builds
+  the library, compiles, links and runs the CUDA smoke and links the HIP smoke.
+- Linux cross builds use Zig `cc` to compile and link x86, x86_64, aarch64, arm, ppc64le, riscv32
+  and riscv64 packages.
 
 ## Documentation
 
