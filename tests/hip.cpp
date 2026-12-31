@@ -11,5 +11,10 @@ __global__ void dcpHipSmokeKernel(unsigned char *output)
 
 int main(void)
 {
-    return 0;
+    dcpU32 bits;
+    if (DCP_EliasGammaSize(42, &bits) != DCP_OK)
+    {
+        return 1;
+    }
+    return bits == 11 ? 0 : 1;
 }

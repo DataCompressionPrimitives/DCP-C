@@ -92,6 +92,12 @@ cmake --build consumer-build
 The `make` build also supports `make install PREFIX=/your/prefix`; see
 [examples/consumer/README.md](https://github.com/DataCompressionPrimitives/DCP-C/blob/main/examples/consumer/README.md) for Windows and DOS linking details.
 
+## Native language examples
+
+The installed C library can be called from other languages without wrappers. Smoke examples live in
+`examples/zig`, `examples/swift`, `tests/cuda.cu` and `tests/hip.cpp`; CUDA/HIP compile and link
+against `libdcp.a` while Zig and Swift import the public `dcp/dcp.h` facade.
+
 ## Release archives
 
 Each release archive extracts to a versioned folder such as `dcp-v0.3.0-windows-x64/` with a

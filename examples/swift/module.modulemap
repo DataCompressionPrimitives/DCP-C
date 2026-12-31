@@ -1,0 +1,5 @@
+module DCP {
+    header "shim.h"
+    link "dcp"
+    export *
+}

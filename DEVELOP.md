@@ -427,8 +427,10 @@ All documentation updates happen in the same commit as the code change.
 - `doxygen` docs build with accessible HTML entry pages
 - 16-bit DOS OpenWatcom cross-compile
 - 32-bit DOS DJGPP cross-compile
-- CUDA `nvcc` host/device compile smoke in the NVIDIA CUDA devel image
-- HIP `hipcc` host/device compile smoke in the ROCm devel image
+- CUDA `nvcc` host/device compile and link smoke in the NVIDIA CUDA devel image
+- HIP `hipcc` host/device compile and link smoke in the ROCm devel image
+- Zig `@cImport` native consumer linked against `libdcp.a`
+- Swift module-map native consumer linked against `libdcp.a`
 
 `.github/workflows/release.yml` is tag-driven (`v*.*.*`):
 

@@ -234,6 +234,41 @@ jobs:
           cmake --build build --parallel
           ./build/fuzzbit -max_total_time=10 -runs=10000
 
+  zig:
+    name: Zig native consumer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Zig
+        run: |
+          curl -L -o zig.tar.xz https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz
+          tar -xJf zig.tar.xz
+          echo "$PWD/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+      - name: Build and install DCP-C
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          cmake --install build --prefix "$PWD/stage"
+      - name: Build and run Zig consumer
+        run: |
+          zig build-exe examples/zig/main.zig -I"$PWD/stage/include" -L"$PWD/stage/lib" -ldcp -lc -O ReleaseSafe -femit-bin=dcp-zig
+          ./dcp-zig
+
+  swift:
+    name: Swift native consumer
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and install DCP-C
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          cmake --install build --prefix "$PWD/stage"
+      - name: Build and run Swift consumer
+        run: |
+          swiftc -I examples/swift -I stage/include -L stage/lib -ldcp examples/swift/main.swift -o dcp-swift
+          ./dcp-swift
+
   docs:
     name: Documentation
     runs-on: ubuntu-latest
@@ -321,10 +356,17 @@ jobs:
       image: nvidia/cuda:12.4.1-devel-ubuntu22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Compile CUDA smoke
+      - name: Build library and CUDA smoke
         run: |
+          mkdir -p build-lib
+          for src in $(find src -name '*.c' | sort); do
+            obj="build-lib/$(basename "$src" .c).o"
+            cc -std=c89 -pedantic-errors -Wall -Wextra -Iinclude -Isrc -c "$src" -o "$obj"
+          done
+          ar rcs build-lib/libdcp.a build-lib/*.o
           nvcc --version
-          nvcc -std=c++11 -Iinclude -c tests/cuda.cu -o cuda_smoke.o
+          nvcc -std=c++11 -Iinclude tests/cuda.cu build-lib/libdcp.a -o cuda_smoke
+          ./cuda_smoke
 
   hip:
     name: HIP compile smoke
@@ -333,7 +375,14 @@ jobs:
       image: rocm/dev-ubuntu-24.04:7.2.4
     steps:
       - uses: actions/checkout@v4
-      - name: Compile HIP smoke
+      - name: Build library and HIP smoke
         run: |
+          mkdir -p build-lib
+          for src in $(find src -name '*.c' | sort); do
+            obj="build-lib/$(basename "$src" .c).o"
+            cc -std=c89 -pedantic-errors -Wall -Wextra -Iinclude -Isrc -c "$src" -o "$obj"
+          done
+          ar rcs build-lib/libdcp.a build-lib/*.o
           hipcc --version
-          hipcc -std=c++11 -Iinclude -x hip --offload-arch=gfx942 -c tests/hip.cpp -o hip_smoke.o
+          hipcc -std=c++11 -Iinclude tests/hip.cpp build-lib/libdcp.a -o hip_smoke
+          ./hip_smoke
