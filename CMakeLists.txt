@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.5.0 LANGUAGES C)
+project(DCP-C VERSION 0.6.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -109,6 +109,81 @@ set(DCP_SOURCES
     src/succ/rsel.c
     src/succ/wave.c
     src/succ/cquery.c
+    src/codes/acb.c
+    src/codes/cabac.c
+    src/codes/ctw.c
+    src/codes/dmc.c
+    src/codes/ngram.c
+    src/codes/ppm.c
+    src/codes/token.c
+    src/spec/bgfind.c
+    src/spec/cdchunk.c
+    src/spec/colorfmt.c
+    src/spec/evquad.c
+    src/spec/keydec.c
+    src/spec/percwgt.c
+    src/spec/predflt.c
+    src/spec/rollhash.c
+    src/spec/shpbin.c
+    src/spec/symplec.c
+    src/spec/tscodec.c
+    src/spec/wavegen.c
+    src/iter/interlv.c
+    src/iter/slurm.c
+    src/iter/zziter.c
+    src/loss/banding.c
+    src/loss/bloomq.c
+    src/loss/cluster.c
+    src/loss/diffx.c
+    src/loss/dimsamp.c
+    src/loss/dynrange.c
+    src/loss/eigsamp.c
+    src/loss/exprng.c
+    src/loss/fractal.c
+    src/loss/groupq.c
+    src/loss/hll.c
+    src/loss/jlsketch.c
+    src/loss/kvdelta.c
+    src/loss/lossutil.c
+    src/loss/matryq.c
+    src/loss/orthblk.c
+    src/loss/periodw.c
+    src/loss/polyq.c
+    src/loss/regress.c
+    src/loss/scalarq.c
+    src/loss/topkdel.c
+    src/loss/ttpack.c
+    src/loss/vecq.c
+    src/gfx/bshape.c
+    src/gfx/gslod.c
+    src/gfx/meshpage.c
+    src/gfx/mmindex.c
+    src/gfx/morton3d.c
+    src/gfx/octnorm.c
+    src/gfx/octxform.c
+    src/gfx/psd.c
+    src/gfx/qspline.c
+    src/gfx/shprobe.c
+    src/gfx/splatt.c
+    src/gfx/stquat.c
+    src/gfx/stqxform.c
+    src/gfx/texblk.c
+    src/gfx/vtexmip.c
+    src/gfx/xordelta.c
+    src/media/aprs91.c
+    src/media/facrvq.c
+    src/media/flmgrn.c
+    src/media/ft8crc.c
+    src/media/ft8ldpc.c
+    src/media/laplent.c
+    src/media/lathyp.c
+    src/media/latmod.c
+    src/media/latres.c
+    src/media/lattmp.c
+    src/media/mathutil.c
+    src/media/semrvq.c
+    src/media/sinvoc.c
+    src/media/xorfnt.c
 )
 
 if(DCP_STRICT_C89)
@@ -233,6 +308,33 @@ if(DCP_BUILD_TESTS)
     target_link_libraries(sigtests PRIVATE DCP::dcp)
     dcp_set_warnings(sigtests)
     add_test(NAME sigtests COMMAND sigtests)
+
+    add_executable(ctxtests tests/ctx.c)
+    target_link_libraries(ctxtests PRIVATE DCP::dcp)
+    dcp_set_warnings(ctxtests)
+    add_test(NAME ctxtests COMMAND ctxtests)
+
+    add_executable(spectests tests/spec.c)
+    target_link_libraries(spectests PRIVATE DCP::dcp)
+    dcp_set_warnings(spectests)
+    add_test(NAME spectests COMMAND spectests)
+
+    add_executable(losstests tests/loss.c)
+    target_link_libraries(losstests PRIVATE DCP::dcp)
+    dcp_set_warnings(losstests)
+    add_test(NAME losstests COMMAND losstests)
+
+    add_executable(gfxtests tests/gfx.c)
+    target_link_libraries(gfxtests PRIVATE DCP::dcp)
+    dcp_set_warnings(gfxtests)
+    add_test(NAME gfxtests COMMAND gfxtests)
+
+    add_executable(mediatests tests/media.c)
+    target_link_libraries(mediatests PRIVATE DCP::dcp)
+    target_include_directories(mediatests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    dcp_set_warnings(mediatests)
+    add_test(NAME mediatests COMMAND mediatests)
+
 
 
 endif()

@@ -39,12 +39,13 @@ the DCP reference surface and queued for the next porting phases.
 | BWT, LZ77, LZW, BPE | Done |
 | Snappy, Zstandard subset, Brotli-style LZ77, DCB/DCZ shared dictionary | Done |
 | Arithmetic, Range, ANS, interleaved ANS, tANS, Adaptive Huffman | Done |
-| PPM, N-gram, ACB, CABAC, DMC, CTW | Planned |
+| PPM, N-gram, ACB, CABAC, DMC, CTW, token arithmetic | Done |
 | Arrays (Array, IndexedArray, SparseArray) and transform composition | Done |
 | Tries, symbol tables, MapSerDe, ObjectSerDe, TextCodec | Done |
 | Frame-of-Reference, ByteStreamSplit, ALP, FSST, RoaringBitmap, CRC, SHA-256 | Done |
 | FFT, DCT, DWT, MDCT, Hadamard, rank/select, wavelet tree, compressed queries | Done |
-| Specialized, graphics, video, audio, radio, lossy | Planned |
+| Specialized, graphics, audio, radio, lossy, latent/tensor families | Done |
+| Video prediction/filter primitives (Quadtree, IntraPredictor, MotionPredictor, LoopFilter) | Planned |
 
 ## Tooling
 

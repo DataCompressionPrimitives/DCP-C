@@ -2,6 +2,13 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.6.0
+
+- Added PPM, N-gram, ACB, CABAC, DMC, CTW and token arithmetic codecs.
+- Added specialized time-series, predictive/dedup, iterator, lossy/tensor, graphics and media/radio/latent primitives.
+- Added broad vector, tolerance, malformed-input and boundary tests.
+- Expanded CTest coverage to 18 suites.
+
 ## 0.5.0
 
 - Added Arithmetic, Range, ANS, interleaved ANS, tANS and Adaptive Huffman codecs.

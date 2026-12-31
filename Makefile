@@ -98,7 +98,82 @@ LIB_SOURCES = \
 	src/sig/hadam.c \
 	src/succ/rsel.c \
 	src/succ/wave.c \
-	src/succ/cquery.c
+	src/succ/cquery.c \
+	src/codes/acb.c \
+	src/codes/cabac.c \
+	src/codes/ctw.c \
+	src/codes/dmc.c \
+	src/codes/ngram.c \
+	src/codes/ppm.c \
+	src/codes/token.c \
+	src/spec/bgfind.c \
+	src/spec/cdchunk.c \
+	src/spec/colorfmt.c \
+	src/spec/evquad.c \
+	src/spec/keydec.c \
+	src/spec/percwgt.c \
+	src/spec/predflt.c \
+	src/spec/rollhash.c \
+	src/spec/shpbin.c \
+	src/spec/symplec.c \
+	src/spec/tscodec.c \
+	src/spec/wavegen.c \
+	src/iter/interlv.c \
+	src/iter/slurm.c \
+	src/iter/zziter.c \
+	src/loss/banding.c \
+	src/loss/bloomq.c \
+	src/loss/cluster.c \
+	src/loss/diffx.c \
+	src/loss/dimsamp.c \
+	src/loss/dynrange.c \
+	src/loss/eigsamp.c \
+	src/loss/exprng.c \
+	src/loss/fractal.c \
+	src/loss/groupq.c \
+	src/loss/hll.c \
+	src/loss/jlsketch.c \
+	src/loss/kvdelta.c \
+	src/loss/lossutil.c \
+	src/loss/matryq.c \
+	src/loss/orthblk.c \
+	src/loss/periodw.c \
+	src/loss/polyq.c \
+	src/loss/regress.c \
+	src/loss/scalarq.c \
+	src/loss/topkdel.c \
+	src/loss/ttpack.c \
+	src/loss/vecq.c \
+	src/gfx/bshape.c \
+	src/gfx/gslod.c \
+	src/gfx/meshpage.c \
+	src/gfx/mmindex.c \
+	src/gfx/morton3d.c \
+	src/gfx/octnorm.c \
+	src/gfx/octxform.c \
+	src/gfx/psd.c \
+	src/gfx/qspline.c \
+	src/gfx/shprobe.c \
+	src/gfx/splatt.c \
+	src/gfx/stquat.c \
+	src/gfx/stqxform.c \
+	src/gfx/texblk.c \
+	src/gfx/vtexmip.c \
+	src/gfx/xordelta.c \
+	src/media/aprs91.c \
+	src/media/facrvq.c \
+	src/media/flmgrn.c \
+	src/media/ft8crc.c \
+	src/media/ft8ldpc.c \
+	src/media/laplent.c \
+	src/media/lathyp.c \
+	src/media/latmod.c \
+	src/media/latres.c \
+	src/media/lattmp.c \
+	src/media/mathutil.c \
+	src/media/semrvq.c \
+	src/media/sinvoc.c \
+	src/media/xorfnt.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 
