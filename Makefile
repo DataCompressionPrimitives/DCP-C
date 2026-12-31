@@ -9,27 +9,27 @@ BUILD_DIR ?= build-make
 
 LIB_SOURCES = \
 	src/status.c \
-	src/allocator.c \
+	src/alloc.c \
 	src/version.c \
-	src/io/byte_array.c \
+	src/io/bytearr.c \
 	src/io/stream.c \
-	src/io/bit_input.c \
-	src/io/bit_output.c \
+	src/io/bitin.c \
+	src/io/bitout.c \
 	src/io/metrics.c \
-	src/util/integer_util.c \
-	src/primitives/boolean.c \
-	src/primitives/unsigned_integer.c \
-	src/primitives/integer.c \
-	src/primitives/unary_integer.c \
-	src/primitives/elias_gamma.c \
-	src/primitives/elias_delta.c \
-	src/primitives/elias_omega.c \
-	src/primitives/golomb.c \
-	src/primitives/gamma_golomb.c \
-	src/primitives/rice.c \
-	src/primitives/exponential_golomb.c \
-	src/primitives/adaptive_rice.c \
-	src/primitives/base128_varint.c
+	src/util/intutil.c \
+	src/prim/boolean.c \
+	src/prim/unsigned.c \
+	src/prim/integer.c \
+	src/prim/unary.c \
+	src/prim/elias/gamma.c \
+	src/prim/elias/delta.c \
+	src/prim/elias/omega.c \
+	src/prim/golomb.c \
+	src/prim/gamma.c \
+	src/prim/rice.c \
+	src/prim/exp.c \
+	src/prim/adaptive.c \
+	src/prim/varint.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 
@@ -46,26 +46,26 @@ $(BUILD_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-test: $(BUILD_DIR)/dcp_tests
-	./$(BUILD_DIR)/dcp_tests
+test: $(BUILD_DIR)/dcptests
+	./$(BUILD_DIR)/dcptests
 
-$(BUILD_DIR)/dcp_tests: tests/test_main.c $(BUILD_DIR)/libdcp.a
-	$(CC) $(CPPFLAGS) $(CFLAGS) tests/test_main.c $(BUILD_DIR)/libdcp.a -o $@
+$(BUILD_DIR)/dcptests: tests/main.c $(BUILD_DIR)/libdcp.a
+	$(CC) $(CPPFLAGS) $(CFLAGS) tests/main.c $(BUILD_DIR)/libdcp.a -o $@
 
-example: $(BUILD_DIR)/dcp_basic
-	./$(BUILD_DIR)/dcp_basic
+example: $(BUILD_DIR)/dcpbasic
+	./$(BUILD_DIR)/dcpbasic
 
-tools: $(BUILD_DIR)/dcp_coverage_check
+tools: $(BUILD_DIR)/covcheck
 
-$(BUILD_DIR)/dcp_coverage_check: tools/coverage_check.c
-	$(CC) $(CFLAGS) tools/coverage_check.c -o $@
+$(BUILD_DIR)/covcheck: tools/covcheck.c
+	$(CC) $(CFLAGS) tools/covcheck.c -o $@
 
-$(BUILD_DIR)/dcp_basic: examples/dcp_basic.c $(BUILD_DIR)/libdcp.a
-	$(CC) $(CPPFLAGS) $(CFLAGS) examples/dcp_basic.c $(BUILD_DIR)/libdcp.a -o $@
+$(BUILD_DIR)/dcpbasic: examples/basic.c $(BUILD_DIR)/libdcp.a
+	$(CC) $(CPPFLAGS) $(CFLAGS) examples/basic.c $(BUILD_DIR)/libdcp.a -o $@
 
 install: lib
 	install -d $(DESTDIR)$(PREFIX)/include/dcp/io $(DESTDIR)$(PREFIX)/include/dcp/util \
-		$(DESTDIR)$(PREFIX)/include/dcp/primitives $(DESTDIR)$(PREFIX)/lib
+		$(DESTDIR)$(PREFIX)/include/dcp/prim/elias $(DESTDIR)$(PREFIX)/lib
 	cp -R include/dcp/. $(DESTDIR)$(PREFIX)/include/dcp/
 	install -m 644 $(BUILD_DIR)/libdcp.a $(DESTDIR)$(PREFIX)/lib/libdcp.a
 

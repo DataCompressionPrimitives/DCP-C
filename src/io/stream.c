@@ -1,6 +1,6 @@
 #include "dcp/io/stream.h"
 
-#include "../internal/bit_io_internal.h"
+#include "../internal/bitio.h"
 
 DCP_Status DCP_CreateCallbackBitInput(DCP_BitInput **out, DCP_ReadBytesFn readFn, void *userData)
 {

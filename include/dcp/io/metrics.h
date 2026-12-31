@@ -1,8 +1,8 @@
 #ifndef DCP_IO_METRICS_H
 #define DCP_IO_METRICS_H
 
-#include "bit_input.h"
-#include "bit_output.h"
+#include "bitin.h"
+#include "bitout.h"
 
 DCP_BEGIN_EXTERN_C
 

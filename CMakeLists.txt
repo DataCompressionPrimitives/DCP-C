@@ -19,27 +19,27 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 set(DCP_SOURCES
     src/status.c
-    src/allocator.c
+    src/alloc.c
     src/version.c
-    src/io/byte_array.c
+    src/io/bytearr.c
     src/io/stream.c
-    src/io/bit_input.c
-    src/io/bit_output.c
+    src/io/bitin.c
+    src/io/bitout.c
     src/io/metrics.c
-    src/util/integer_util.c
-    src/primitives/boolean.c
-    src/primitives/unsigned_integer.c
-    src/primitives/integer.c
-    src/primitives/unary_integer.c
-    src/primitives/elias_gamma.c
-    src/primitives/elias_delta.c
-    src/primitives/elias_omega.c
-    src/primitives/golomb.c
-    src/primitives/gamma_golomb.c
-    src/primitives/rice.c
-    src/primitives/exponential_golomb.c
-    src/primitives/adaptive_rice.c
-    src/primitives/base128_varint.c
+    src/util/intutil.c
+    src/prim/boolean.c
+    src/prim/unsigned.c
+    src/prim/integer.c
+    src/prim/unary.c
+    src/prim/elias/gamma.c
+    src/prim/elias/delta.c
+    src/prim/elias/omega.c
+    src/prim/golomb.c
+    src/prim/gamma.c
+    src/prim/rice.c
+    src/prim/exp.c
+    src/prim/adaptive.c
+    src/prim/varint.c
 )
 
 if(DCP_STRICT_C89)
@@ -95,34 +95,34 @@ endfunction()
 
 dcp_set_warnings(dcp)
 
-add_executable(dcp_coverage_check tools/coverage_check.c)
-dcp_set_warnings(dcp_coverage_check)
+add_executable(covcheck tools/covcheck.c)
+dcp_set_warnings(covcheck)
 
 if(DCP_BUILD_TESTS)
     enable_testing()
-    add_executable(dcp_tests tests/test_main.c)
-    target_link_libraries(dcp_tests PRIVATE DCP::dcp)
-    dcp_set_warnings(dcp_tests)
-    add_test(NAME dcp_tests COMMAND dcp_tests)
+    add_executable(dcptests tests/main.c)
+    target_link_libraries(dcptests PRIVATE DCP::dcp)
+    dcp_set_warnings(dcptests)
+    add_test(NAME dcptests COMMAND dcptests)
 
-    add_executable(dcp_primitive_tests tests/test_primitives.c)
-    target_link_libraries(dcp_primitive_tests PRIVATE DCP::dcp)
-    dcp_set_warnings(dcp_primitive_tests)
-    add_test(NAME dcp_primitive_tests COMMAND dcp_primitive_tests)
+    add_executable(primtests tests/prim.c)
+    target_link_libraries(primtests PRIVATE DCP::dcp)
+    dcp_set_warnings(primtests)
+    add_test(NAME primtests COMMAND primtests)
 endif()
 
 if(DCP_BUILD_EXAMPLES)
-    add_executable(dcp_basic examples/dcp_basic.c)
-    target_link_libraries(dcp_basic PRIVATE DCP::dcp)
-    dcp_set_warnings(dcp_basic)
+    add_executable(dcpbasic examples/basic.c)
+    target_link_libraries(dcpbasic PRIVATE DCP::dcp)
+    dcp_set_warnings(dcpbasic)
 endif()
 
 if(DCP_ENABLE_FUZZING)
     if(CMAKE_C_COMPILER_ID MATCHES "Clang")
-        add_executable(fuzz_bit_input fuzz/fuzz_bit_input.c)
-        target_link_libraries(fuzz_bit_input PRIVATE DCP::dcp)
-        target_compile_options(fuzz_bit_input PRIVATE -fsanitize=fuzzer,address,undefined)
-        target_link_options(fuzz_bit_input PRIVATE -fsanitize=fuzzer,address,undefined)
+        add_executable(fuzzbit fuzz/fuzzbit.c)
+        target_link_libraries(fuzzbit PRIVATE DCP::dcp)
+        target_compile_options(fuzzbit PRIVATE -fsanitize=fuzzer,address,undefined)
+        target_link_options(fuzzbit PRIVATE -fsanitize=fuzzer,address,undefined)
     else()
         message(WARNING "DCP_ENABLE_FUZZING requires Clang with libFuzzer")
     endif()
@@ -130,7 +130,7 @@ endif()
 
 if(DCP_ENABLE_CUDA)
     enable_language(CUDA)
-    add_executable(dcp_cuda_smoke tests/cuda_smoke.cu)
+    add_executable(dcp_cuda_smoke tests/cuda.cu)
     target_include_directories(dcp_cuda_smoke PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     set_target_properties(dcp_cuda_smoke PROPERTIES CUDA_STANDARD 11 CUDA_STANDARD_REQUIRED ON)
 endif()

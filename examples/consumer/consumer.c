@@ -26,8 +26,8 @@ int main(void)
         return 1;
     }
 
-    status = DCP_CreateByteArrayBitInput(&input, DCP_BitOutputData(output),
-                                         DCP_BitOutputSize(output));
+    status =
+        DCP_CreateByteArrayBitInput(&input, DCP_BitOutputData(output), DCP_BitOutputSize(output));
     if (status != DCP_OK)
     {
         DCP_DestroyBitOutput(output);

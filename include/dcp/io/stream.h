@@ -1,9 +1,9 @@
 #ifndef DCP_IO_STREAM_H
 #define DCP_IO_STREAM_H
 
-#include "bit_input.h"
-#include "bit_output.h"
-#include "../dcp_allocator.h"
+#include "bitin.h"
+#include "bitout.h"
+#include "../alloc.h"
 
 DCP_BEGIN_EXTERN_C
 

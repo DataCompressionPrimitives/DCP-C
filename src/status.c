@@ -1,4 +1,4 @@
-#include "dcp/dcp_status.h"
+#include "dcp/status.h"
 
 const char *DCP_StatusString(DCP_Status status)
 {

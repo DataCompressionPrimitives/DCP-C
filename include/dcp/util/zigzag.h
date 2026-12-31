@@ -1,7 +1,7 @@
 #ifndef DCP_UTIL_ZIGZAG_H
 #define DCP_UTIL_ZIGZAG_H
 
-#include "../dcp_types.h"
+#include "../types.h"
 
 DCP_BEGIN_EXTERN_C
 

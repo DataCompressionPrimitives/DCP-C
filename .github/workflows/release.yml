@@ -21,6 +21,8 @@ jobs:
         run: |
           doxygen Doxyfile
           cp docs/site/*.html docs/html/
+          if [ -f docs/html/md_DEVELOP.html ]; then cp docs/html/md_DEVELOP.html docs/html/develop.html; else cp docs/html/md__d_e_v_e_l_o_p.html docs/html/develop.html; fi
+          if [ -f docs/html/md_IMPLEMENTATIONS.html ]; then cp docs/html/md_IMPLEMENTATIONS.html docs/html/implementations.html; else cp docs/html/md__i_m_p_l_e_m_e_n_t_a_t_i_o_n_s.html docs/html/implementations.html; fi
       - name: Package documentation
         run: tar -czf "dcp-${GITHUB_REF_NAME}-docs.tar.gz" -C docs/html .
       - uses: actions/upload-artifact@v4
@@ -50,7 +52,7 @@ jobs:
         run: |
           cmake --build build --parallel
           ctest --test-dir build --output-on-failure
-          ./build/dcp_basic
+          ./build/dcpbasic
       - name: Stage and verify -ldcp consumer
         run: |
           cmake --install build --prefix stage
@@ -92,7 +94,7 @@ jobs:
         run: |
           cmake --build build --parallel
           ctest --test-dir build --output-on-failure
-          ./build/dcp_basic
+          ./build/dcpbasic
       - name: Stage and verify consumer
         run: |
           cmake --install build --prefix stage

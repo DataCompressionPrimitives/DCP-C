@@ -7,13 +7,13 @@ the DCP reference surface and queued for the next porting phases.
 
 | Feature | Status | Header |
 |---|---|---|
-| Portability types and C89 macros | Done | `dcp/dcp_types.h` |
-| Status and status strings | Done | `dcp/dcp_status.h` |
-| Allocator hooks and default allocator | Done | `dcp/dcp_allocator.h` |
-| Bit input (byte-array and callback) | Done | `dcp/io/bit_input.h`, `dcp/io/stream.h` |
-| Bit output (byte-array and callback) | Done | `dcp/io/bit_output.h`, `dcp/io/stream.h` |
+| Portability types and C89 macros | Done | `dcp/types.h` |
+| Status and status strings | Done | `dcp/status.h` |
+| Allocator hooks and default allocator | Done | `dcp/alloc.h` |
+| Bit input (byte-array and callback) | Done | `dcp/io/bitin.h`, `dcp/io/stream.h` |
+| Bit output (byte-array and callback) | Done | `dcp/io/bitout.h`, `dcp/io/stream.h` |
 | Bit-stream metrics | Done | `dcp/io/metrics.h` |
-| Bit utility helpers | Done | `dcp/util/bit_util.h` |
+| Bit utility helpers | Done | `dcp/util/bitutil.h` |
 | ZigZag 32/64-bit mappings | Done | `dcp/util/zigzag.h` |
 
 ## Integer primitives

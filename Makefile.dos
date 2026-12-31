@@ -4,7 +4,7 @@ CC = wcl
 CFLAGS = -bt=dos -ml -zq -w4 -Iinclude -Isrc
 LDFLAGS = -bt=dos -ml -zq
 
-LIB_OBJECTS = status.obj allocator.obj version.obj byte_array.obj stream.obj bit_input.obj bit_output.obj metrics.obj integer_util.obj boolean.obj unsigned_integer.obj integer.obj unary_integer.obj elias_gamma.obj elias_delta.obj elias_omega.obj golomb.obj gamma_golomb.obj rice.obj exponential_golomb.obj adaptive_rice.obj base128_varint.obj
+LIB_OBJECTS = status.obj alloc.obj version.obj bytearr.obj stream.obj bitin.obj bitout.obj metrics.obj intutil.obj boolean.obj unsigned.obj integer.obj unary.obj egamma.obj edelta.obj eomega.obj golomb.obj ggolomb.obj rice.obj expgol.obj adaprice.obj varint.obj
 
 all: DCP.LIB
 
@@ -14,71 +14,71 @@ DCP.LIB: $(LIB_OBJECTS)
 status.obj: src/status.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-allocator.obj: src/allocator.c
+alloc.obj: src/alloc.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 version.obj: src/version.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-byte_array.obj: src/io/byte_array.c
+bytearr.obj: src/io/bytearr.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 stream.obj: src/io/stream.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-bit_input.obj: src/io/bit_input.c
+bitin.obj: src/io/bitin.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-bit_output.obj: src/io/bit_output.c
+bitout.obj: src/io/bitout.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 metrics.obj: src/io/metrics.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-integer_util.obj: src/util/integer_util.c
+intutil.obj: src/util/intutil.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-boolean.obj: src/primitives/boolean.c
+boolean.obj: src/prim/boolean.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-unsigned_integer.obj: src/primitives/unsigned_integer.c
+unsigned.obj: src/prim/unsigned.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-integer.obj: src/primitives/integer.c
+integer.obj: src/prim/integer.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-unary_integer.obj: src/primitives/unary_integer.c
+unary.obj: src/prim/unary.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-elias_gamma.obj: src/primitives/elias_gamma.c
+egamma.obj: src/prim/elias/gamma.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-elias_delta.obj: src/primitives/elias_delta.c
+edelta.obj: src/prim/elias/delta.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-elias_omega.obj: src/primitives/elias_omega.c
+eomega.obj: src/prim/elias/omega.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-golomb.obj: src/primitives/golomb.c
+golomb.obj: src/prim/golomb.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-gamma_golomb.obj: src/primitives/gamma_golomb.c
+ggolomb.obj: src/prim/gamma.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-rice.obj: src/primitives/rice.c
+rice.obj: src/prim/rice.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-exponential_golomb.obj: src/primitives/exponential_golomb.c
+expgol.obj: src/prim/exp.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-adaptive_rice.obj: src/primitives/adaptive_rice.c
+adaprice.obj: src/prim/adaptive.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-base128_varint.obj: src/primitives/base128_varint.c
+varint.obj: src/prim/varint.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
-test.exe: tests/test_main.c DCP.LIB
-	$(CC) $(CFLAGS) tests/test_main.c DCP.LIB -fo=test.exe
+test.exe: tests/main.c DCP.LIB
+	$(CC) $(CFLAGS) tests/main.c DCP.LIB -fo=test.exe
 
 clean:
 	del *.obj

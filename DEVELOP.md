@@ -50,26 +50,29 @@ DCP-C/
 |-- dcp.pc.in
 |-- include/dcp/                   # public headers (mirrors src/)
 |   |-- dcp.h                      # facade
-|   |-- dcp_types.h                # fixed-width, size, bool and portability types
-|   |-- dcp_status.h               # DCP_Status and error strings
-|   |-- dcp_allocator.h            # host allocator hooks
+|   |-- types.h                    # fixed-width, size, bool and portability types
+|   |-- status.h                   # DCP_Status and error strings
+|   |-- alloc.h                    # host allocator hooks
 |   |-- io/
-|   |   |-- bit_input.h
-|   |   |-- bit_output.h
-|   |   |-- byte_array.h
+|   |   |-- bitin.h
+|   |   |-- bitout.h
+|   |   |-- bytearr.h
 |   |   |-- stream.h
 |   |   `-- metrics.h
-|   |-- primitives/
+|   |-- prim/
 |   |   |-- integer.h
-|   |   |-- unsigned_integer.h
+|   |   |-- unsigned.h
 |   |   |-- boolean.h
-|   |   |-- base128_varint.h
-|   |   |-- elias_gamma.h
-|   |   |-- elias_delta.h
-|   |   |-- elias_omega.h
+|   |   |-- varint.h
+|   |   |-- elias/
+|   |   |   |-- gamma.h
+|   |   |   |-- delta.h
+|   |   |   `-- omega.h
 |   |   |-- golomb.h
+|   |   |-- gamma.h
 |   |   |-- rice.h
-|   |   |-- exponential_golomb.h
+|   |   |-- exp.h
+|   |   |-- adaptive.h
 |   |   `-- ...
 |   |-- codes/
 |   |   |-- golomb/
@@ -98,7 +101,7 @@ DCP-C/
 |-- src/
 |   |-- internal/                  # private headers (not installed)
 |   |-- io/
-|   |-- primitives/
+|   |-- prim/
 |   |-- codes/
 |   `-- util/
 |-- tests/
@@ -132,7 +135,7 @@ These rules are enforced in review and in the strict C89 CI job.
 - Include only freestanding-friendly headers in core code: `<stddef.h>`, `<limits.h>`,
   `<stdlib.h>` and `<string.h>` where the host runtime provides them. No `<stdio.h>`, `errno`,
   `unistd.h`, or platform socket/file APIs in the library core.
-- Public and internal fixed-width names come from `dcp_types.h`: `dcpU8`, `dcpU16`, `dcpU32`,
+- Public and internal fixed-width names come from `types.h`: `dcpU8`, `dcpU16`, `dcpU32`,
   `dcpU64`, `dcpI8`, `dcpI16`, `dcpI32`, `dcpI64`, `dcpSize`, `dcpBool`, `DCP_TRUE`,
   `DCP_FALSE`, `DCP_NULL`.
 - A byte is exactly 8 bits. If `CHAR_BIT != 8`, configuration must fail clearly rather than
@@ -154,12 +157,16 @@ These rules are enforced in review and in the strict C89 CI job.
   files stay ASCII so old compilers and DOS tools do not depend on a source charset.
 - Use `DCP_STATIC_ASSERT(name, expr)` for compile-time checks (a C89 typedef-array macro), not
   `_Static_assert`.
-- Use the portability macros in `dcp_types.h` for compiler-specific qualifiers:
+- Use the portability macros in `types.h` for compiler-specific qualifiers:
   `DCP_INLINE`, `DCP_RESTRICT`, `DCP_API`, `DCP_HOST_DEVICE`, `DCP_DEVICE`, `DCP_BUFFER_PTR` and
   `DCP_FAR`/`DCP_HUGE` where a 16-bit target requires them. Their fallback definitions are empty or
   plain `static` so the C89 build never depends on an extension.
 - Public headers are C++-compatible: explicit casts from `void *`, no C++ keywords as identifiers,
   and `DCP_BEGIN_EXTERN_C`/`DCP_END_EXTERN_C` guards.
+- **DOS 8.3 paths:** every public header and source path component must fit 8.3 (for example
+  `include/dcp/prim/elias/gamma.h` and `include/dcp/codes/golomb/delta.h`). Do not rely on LFN
+  support or short-name aliases such as `DCPT~1.H`; plain DOS 8.3 must be able to include the
+  headers and build the source tree.
 
 ### CUDA and device-code rules
 
@@ -356,13 +363,13 @@ cmake --build build-cov
 ctest --test-dir build-cov --output-on-failure
 lcov --capture --directory build-cov --output-file coverage.info --rc lcov_branch_coverage=1
 lcov --extract coverage.info '*/src/*' --output-file coverage.info --rc lcov_branch_coverage=1
-./build-cov/dcp_coverage_check coverage.info --line 80 --branch 70
+./build-cov/covcheck coverage.info --line 80 --branch 70
 genhtml coverage.info --output-directory coverage-html
 ```
 
 CI uploads the HTML report. The initial floor is 80% line and 70% branch coverage for library
 sources; the floor is ratcheted upward as the surface grows and CI fails if coverage regresses.
-The coverage checker is the C tool `tools/coverage_check.c`; project tooling does not depend on
+The coverage checker is the C tool `tools/covcheck.c`; project tooling does not depend on
 Python so the repository can bootstrap itself with a C compiler and CMake.
 Coverage is a regression guard, not a reason to add meaningless tests.
 

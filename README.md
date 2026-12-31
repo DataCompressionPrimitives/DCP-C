@@ -90,7 +90,7 @@ cmake --build consumer-build
 ```
 
 The `make` build also supports `make install PREFIX=/your/prefix`; see
-[examples/consumer/README.md](examples/consumer/README.md) for Windows and DOS linking details.
+[examples/consumer/README.md](https://github.com/DataCompressionPrimitives/DCP-C/blob/main/examples/consumer/README.md) for Windows and DOS linking details.
 
 ## Release archives
 

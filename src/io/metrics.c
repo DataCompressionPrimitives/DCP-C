@@ -1,6 +1,6 @@
 #include "dcp/io/metrics.h"
 
-#include "../internal/bit_io_internal.h"
+#include "../internal/bitio.h"
 
 DCP_Status DCP_BitInputGetMetrics(const DCP_BitInput *input, DCP_BitStreamMetrics *metrics)
 {
