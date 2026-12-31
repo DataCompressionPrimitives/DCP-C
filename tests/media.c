@@ -863,6 +863,7 @@ static void testLatentResidualCodec(void)
     DCP_DestroyBitInput(input);
     DCP_DestroyBitOutput(output);
 
+    DCP_LaplaceLatentEntropyModelDestroy(laplace);
     CHECK(DCP_LaplaceLatentEntropyModelCreate(&laplace, 64, 2.0, DCP_NULL) == DCP_OK);
     directResiduals[0] = -5;
     directResiduals[1] = 0;

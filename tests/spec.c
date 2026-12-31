@@ -80,7 +80,7 @@ static void testTimeSeriesCodec(void)
     DCP_BitInput *input;
     DCP_Status status;
     dcpU64 specialBits[12];
-    dcpI64 dummy;
+    dcpI64 dummy = 0;
 
     CHECK(DCP_TimeSeriesDeltaOfDelta(values, 9, encoded) == DCP_OK);
     for (index = 0; index < 9; index++)

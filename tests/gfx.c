@@ -480,6 +480,7 @@ static void testGaussianSplat(void)
                                   &mismatch[0]) == DCP_OK);
     CHECK(DCP_GaussianSplatHarmonicCount(mismatch[0]) == 0);
     CHECK(DCP_GaussianSplatGetSphericalHarmonics(mismatch[0], DCP_NULL, 0) == DCP_OK);
+    CHECK(DCP_GaussianSplatDestroy(mismatch[0]) == DCP_OK);
 
     CHECK(DCP_GaussianSplatSortByMorton(sortedInput, 4, sorted, DCP_NULL) == DCP_OK);
     CHECK(sorted[0] == splats[1]);
@@ -983,7 +984,7 @@ static void testMipAndXor(void)
     dcpU8 xorOutput[4];
     dcpU8 parentAlias[5];
     dcpU8 baseAlias[4];
-    dcpU8 dummy;
+    dcpU8 dummy = 0;
     dcpU32 value;
     dcpSize index;
 

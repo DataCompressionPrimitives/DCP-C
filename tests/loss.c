@@ -1672,16 +1672,16 @@ static void testTensorTrain(void)
           DCP_ERROR_MALFORMED_INPUT);
     DCP_DestroyBitInput(input);
 
+    for (index = 0; index < 3; index++)
+    {
+        DCP_TensorTrainCoreDestroy(&cores[index]);
+    }
     CHECK(DCP_TensorTrainCoreInit(&cores[0], 0, 2, 2, core0Values, DCP_NULL) ==
           DCP_ERROR_INVALID_ARGUMENT);
     CHECK(DCP_TensorTrainCoreInit(&cores[0], 1, 2, 2, DCP_NULL, DCP_NULL) ==
           DCP_ERROR_INVALID_ARGUMENT);
     DCP_TensorTrainCoresDestroy(unpacked, 0);
     DCP_TensorTrainCoreDestroy(DCP_NULL);
-    for (index = 0; index < 3; index++)
-    {
-        DCP_TensorTrainCoreDestroy(&cores[index]);
-    }
 }
 
 static void testTopKSparseDelta(void)
