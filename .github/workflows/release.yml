@@ -27,7 +27,7 @@ jobs:
         run: tar -czf "dcp-${GITHUB_REF_NAME}-docs.tar.gz" -C docs/html .
       - uses: actions/upload-artifact@v4
         with:
-          name: release-docs
+          name: docs-html
           path: docs/html
       - uses: actions/upload-artifact@v4
         with:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: release-docs
+          name: docs-html
           path: docs
       - name: Configure strict C89 build
         run: >-
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: release-docs
+          name: docs-html
           path: docs
       - name: Configure universal build
         run: >-
@@ -138,7 +138,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: release-docs
+          name: docs-html
           path: docs
       - name: Configure
         run: >-
@@ -189,7 +189,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: release-docs
+          name: docs-html
           path: docs
       - uses: open-watcom/setup-watcom@v1
         with:
@@ -219,6 +219,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
+          pattern: release-*
           path: dist
           merge-multiple: true
       - name: Checksums
