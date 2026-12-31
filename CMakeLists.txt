@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.3.0 LANGUAGES C)
+project(DCP-C VERSION 0.4.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -52,6 +52,32 @@ set(DCP_SOURCES
     src/codes/mtf.c
     src/codes/sdelta.c
     src/codes/delta.c
+    src/prim/biguint.c
+    src/prim/bigint.c
+    src/prim/bigdec.c
+    src/prim/decimal.c
+    src/codes/huffman.c
+    src/codes/shanfan.c
+    src/codes/canon.c
+    src/codes/tunstall.c
+    src/codes/bwt.c
+    src/codes/lz.c
+    src/codes/lzw.c
+    src/codes/bpe.c
+    src/cont/vops.c
+    src/cont/array.c
+    src/cont/iarray.c
+    src/cont/sarray.c
+    src/codes/xform.c
+    src/codes/chain.c
+    src/codes/graph.c
+    src/codes/for.c
+    src/codes/bss.c
+    src/codes/alp.c
+    src/codes/fsst.c
+    src/codes/roaring.c
+    src/util/crc.c
+    src/util/sha.c
 )
 
 if(DCP_STRICT_C89)
@@ -131,6 +157,32 @@ if(DCP_BUILD_TESTS)
     target_link_libraries(codetests PRIVATE DCP::dcp)
     dcp_set_warnings(codetests)
     add_test(NAME codetests COMMAND codetests)
+
+    add_executable(bigtests tests/big.c)
+    target_link_libraries(bigtests PRIVATE DCP::dcp)
+    dcp_set_warnings(bigtests)
+    add_test(NAME bigtests COMMAND bigtests)
+
+    add_executable(stattests tests/stat.c)
+    target_link_libraries(stattests PRIVATE DCP::dcp)
+    dcp_set_warnings(stattests)
+    add_test(NAME stattests COMMAND stattests)
+
+    add_executable(dicttests tests/dict.c)
+    target_link_libraries(dicttests PRIVATE DCP::dcp)
+    dcp_set_warnings(dicttests)
+    add_test(NAME dicttests COMMAND dicttests)
+
+    add_executable(conttests tests/cont.c)
+    target_link_libraries(conttests PRIVATE DCP::dcp)
+    dcp_set_warnings(conttests)
+    add_test(NAME conttests COMMAND conttests)
+
+    add_executable(coltests tests/col.c)
+    target_link_libraries(coltests PRIVATE DCP::dcp)
+    dcp_set_warnings(coltests)
+    add_test(NAME coltests COMMAND coltests)
+
 endif()
 
 if(DCP_BUILD_EXAMPLES)

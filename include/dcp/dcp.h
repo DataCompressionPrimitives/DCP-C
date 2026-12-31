@@ -36,11 +36,37 @@
 #include "codes/mtf.h"
 #include "codes/sdelta.h"
 #include "codes/delta.h"
+#include "prim/biguint.h"
+#include "prim/bigint.h"
+#include "prim/bigdec.h"
+#include "prim/decimal.h"
+#include "cont/vops.h"
+#include "cont/array.h"
+#include "cont/iarray.h"
+#include "cont/sarray.h"
+#include "codes/huffman.h"
+#include "codes/shanfan.h"
+#include "codes/canon.h"
+#include "codes/tunstall.h"
+#include "codes/bwt.h"
+#include "codes/lz.h"
+#include "codes/lzw.h"
+#include "codes/bpe.h"
+#include "codes/xform.h"
+#include "codes/chain.h"
+#include "codes/graph.h"
+#include "codes/for.h"
+#include "codes/bss.h"
+#include "codes/alp.h"
+#include "codes/fsst.h"
+#include "codes/roaring.h"
+#include "util/crc.h"
+#include "util/sha.h"
 
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 3
+#define DCP_VERSION_MINOR 4
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.3.0"
+#define DCP_VERSION_STRING "0.4.0"
 
 DCP_BEGIN_EXTERN_C
 

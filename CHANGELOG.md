@@ -2,6 +2,15 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.4.0
+
+- Added big integer/decimal primitives (BigUnsignedInteger, BigInteger, BigDecimal, Decimal).
+- Added Huffman, Canonical Huffman, Shannon-Fano and Tunstall codecs.
+- Added BWT, LZ77, LZW and BPE codecs.
+- Added Array, IndexedArray, SparseArray and transform composition primitives.
+- Added Frame-of-Reference, ByteStreamSplit, ALP, FSST, RoaringBitmap, CRC and SHA-256.
+- Added tests, vectors and native-language consumer smoke coverage.
+
 ## 0.3.0
 
 - Added Run-Length, Move-to-Front, Stream Delta and Delta codecs.

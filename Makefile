@@ -41,7 +41,33 @@ LIB_SOURCES = \
 	src/codes/rle.c \
 	src/codes/mtf.c \
 	src/codes/sdelta.c \
-	src/codes/delta.c
+	src/codes/delta.c \
+	src/prim/biguint.c \
+	src/prim/bigint.c \
+	src/prim/bigdec.c \
+	src/prim/decimal.c \
+	src/codes/huffman.c \
+	src/codes/shanfan.c \
+	src/codes/canon.c \
+	src/codes/tunstall.c \
+	src/codes/bwt.c \
+	src/codes/lz.c \
+	src/codes/lzw.c \
+	src/codes/bpe.c \
+	src/cont/vops.c \
+	src/cont/array.c \
+	src/cont/iarray.c \
+	src/cont/sarray.c \
+	src/codes/xform.c \
+	src/codes/chain.c \
+	src/codes/graph.c \
+	src/codes/for.c \
+	src/codes/bss.c \
+	src/codes/alp.c \
+	src/codes/fsst.c \
+	src/codes/roaring.c \
+	src/util/crc.c \
+	src/util/sha.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 

@@ -314,7 +314,14 @@ jobs:
             src/prim/fib.c src/prim/evenrode.c src/prim/leven.c \
             src/prim/comma.c src/prim/taboo.c src/prim/escape.c \
             src/prim/startstp.c src/prim/boldi.c \
-            src/codes/rle.c src/codes/mtf.c src/codes/sdelta.c src/codes/delta.c
+            src/codes/rle.c src/codes/mtf.c src/codes/sdelta.c src/codes/delta.c \
+            src/prim/biguint.c src/prim/bigint.c src/prim/bigdec.c src/prim/decimal.c \
+            src/codes/huffman.c src/codes/shanfan.c src/codes/canon.c src/codes/tunstall.c \
+            src/codes/bwt.c src/codes/lz.c src/codes/lzw.c src/codes/bpe.c \
+            src/cont/vops.c src/cont/array.c src/cont/iarray.c src/cont/sarray.c \
+            src/codes/xform.c src/codes/chain.c src/codes/graph.c \
+            src/codes/for.c src/codes/bss.c src/codes/alp.c src/codes/fsst.c src/codes/roaring.c \
+            src/util/crc.c src/util/sha.c
           test -f dcptests_dos.exe
 
   dos-djgpp:
@@ -346,6 +353,13 @@ jobs:
             src/prim/comma.c src/prim/taboo.c src/prim/escape.c \
             src/prim/startstp.c src/prim/boldi.c \
             src/codes/rle.c src/codes/mtf.c src/codes/sdelta.c src/codes/delta.c \
+            src/prim/biguint.c src/prim/bigint.c src/prim/bigdec.c src/prim/decimal.c \
+            src/codes/huffman.c src/codes/shanfan.c src/codes/canon.c src/codes/tunstall.c \
+            src/codes/bwt.c src/codes/lz.c src/codes/lzw.c src/codes/bpe.c \
+            src/cont/vops.c src/cont/array.c src/cont/iarray.c src/cont/sarray.c \
+            src/codes/xform.c src/codes/chain.c src/codes/graph.c \
+            src/codes/for.c src/codes/bss.c src/codes/alp.c src/codes/fsst.c src/codes/roaring.c \
+            src/util/crc.c src/util/sha.c \
             -o dcptests_dos.exe
           test -f dcptests_dos.exe
 

@@ -1,5 +1,5 @@
 PROJECT_NAME           = "DCP-C"
-PROJECT_NUMBER         = "0.3.0"
+PROJECT_NUMBER         = "0.4.0"
 PROJECT_BRIEF          = "Data Compression Primitives for C"
 OUTPUT_DIRECTORY       = docs
 INPUT                  = README.md DEVELOP.md IMPLEMENTATIONS.md include

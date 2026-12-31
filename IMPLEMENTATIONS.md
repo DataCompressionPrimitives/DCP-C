@@ -28,19 +28,22 @@ the DCP reference surface and queued for the next porting phases.
 | ExponentialGolomb | Done |
 | Fibonacci / EvenRodeh / Levenstein | Done |
 | Comma / Taboo / Escape / StartStop / BoldiVigna | Done |
-| BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Planned |
+| BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Done |
 
 ## Codecs and containers
 
 | Family | Status |
 |---|---|
 | RLE, MTF, Delta, Stream Delta | Done |
-| Huffman, Canonical Huffman, Shannon-Fano | Planned |
-| BWT, LZ77, LZW, Snappy, Zstandard subset, Brotli-style LZ77 | Planned |
-| Arithmetic, Range, ANS, tANS, Adaptive Huffman, Tunstall | Planned |
+| Huffman, Canonical Huffman, Shannon-Fano, Tunstall | Done |
+| BWT, LZ77, LZW, BPE | Done |
+| Snappy, Zstandard subset, Brotli-style LZ77 | Planned |
+| Arithmetic, Range, ANS, tANS, Adaptive Huffman | Planned |
 | PPM, N-gram, ACB, CABAC, DMC, CTW | Planned |
-| Arrays, tries, symbol tables, MapSerDe, ObjectSerDe, transforms | Planned |
-| Columnar, signal, succinct, specialized, graphics, video, audio, radio, lossy | Planned |
+| Arrays (Array, IndexedArray, SparseArray) and transform composition | Done |
+| Tries, symbol tables, MapSerDe, ObjectSerDe | Planned |
+| Frame-of-Reference, ByteStreamSplit, ALP, FSST, RoaringBitmap, CRC, SHA-256 | Done |
+| Signal, succinct, specialized, graphics, video, audio, radio, lossy | Planned |
 
 ## Tooling
 
