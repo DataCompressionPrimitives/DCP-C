@@ -9,7 +9,6 @@ int main(void)
     DCP_BitOutput *encoded;
     DCP_BitOutput *decoded;
     DCP_BitInput *inputStream;
-    dcpU8 output[sizeof(input)];
 
     if (DCP_CreateByteArrayBitOutput(&encoded, DCP_NULL) != DCP_OK)
     {
