@@ -1,6 +1,6 @@
 #include <cuda_runtime.h>
 #include "dcp/dcp.h"
-#include "dcp/util/bit_util.h"
+#include "dcp/util/bitutil.h"
 
 __global__ void dcpSmokeKernel(unsigned char *output)
 {

@@ -1,6 +1,6 @@
 #include <hip/hip_runtime.h>
 #include "dcp/dcp.h"
-#include "dcp/util/bit_util.h"
+#include "dcp/util/bitutil.h"
 
 __global__ void dcpHipSmokeKernel(unsigned char *output)
 {
