@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/zstd.h
+ * @brief Zstandard-style LZ and entropy coding subset.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_ZSTD_H
 #define DCP_CODES_ZSTD_H
 

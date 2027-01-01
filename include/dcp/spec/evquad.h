@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/evquad.h
+ * @brief Event quadtree representation.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_EVENT_QUADTREE_H
 #define DCP_SPEC_EVENT_QUADTREE_H
 

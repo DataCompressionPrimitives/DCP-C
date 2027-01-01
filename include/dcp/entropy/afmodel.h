@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/entropy/afmodel.h
+ * @brief Adaptive frequency model over a symbol alphabet.
+ * @ingroup dcp_entropy
+ */
+
 #ifndef DCP_ENTROPY_AFMODEL_H
 #define DCP_ENTROPY_AFMODEL_H
 

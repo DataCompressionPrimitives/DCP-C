@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/dmc.h
+ * @brief Dynamic Markov coding engine.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_DMC_H
 #define DCP_CODES_DMC_H
 

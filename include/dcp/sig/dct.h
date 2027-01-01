@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sig/dct.h
+ * @brief Discrete cosine transform and inverse.
+ * @ingroup dcp_sig
+ */
+
 #ifndef DCP_SIG_DCT_H
 #define DCP_SIG_DCT_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Orthonormal DCT-II and inverse DCT-II, one- and two-dimensional.
  * Direct evaluation uses the local double-precision cosine helper.
  * One-dimensional output must not alias input; two-dimensional output

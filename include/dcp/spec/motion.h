@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/motion.h
+ * @brief Motion vector prediction and compensation.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_MOTION_H
 #define DCP_SPEC_MOTION_H
 

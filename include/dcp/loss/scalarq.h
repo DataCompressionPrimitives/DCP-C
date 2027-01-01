@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/scalarq.h
+ * @brief Scalar quantization and bit-stream coding.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_SCALARQ_H
 #define DCP_LOSS_SCALARQ_H
 

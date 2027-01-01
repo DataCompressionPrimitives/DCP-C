@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/token.h
+ * @brief Token arithmetic coding primitives.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_TOKEN_H
 #define DCP_CODES_TOKEN_H
 

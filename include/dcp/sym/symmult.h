@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/symmult.h
+ * @brief Symbol multiset operations.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_SYMMULT_H
 #define DCP_SYM_SYMMULT_H
 

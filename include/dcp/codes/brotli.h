@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/brotli.h
+ * @brief Brotli-style LZ77 and context modelling subset.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_BROTLI_H
 #define DCP_CODES_BROTLI_H
 

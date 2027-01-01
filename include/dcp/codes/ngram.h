@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/ngram.h
+ * @brief N-gram context model codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_NGRAM_H
 #define DCP_CODES_NGRAM_H
 

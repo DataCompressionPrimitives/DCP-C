@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/quad.h
+ * @brief Quadtree block partitioning.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_QUAD_H
 #define DCP_SPEC_QUAD_H
 

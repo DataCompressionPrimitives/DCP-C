@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/range.h
+ * @brief Range coder.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_RANGE_H
 #define DCP_CODES_RANGE_H
 

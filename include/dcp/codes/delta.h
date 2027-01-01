@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/delta.h
+ * @brief Delta and stream-delta coding transforms.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_DELTA_H
 #define DCP_CODES_DELTA_H
 

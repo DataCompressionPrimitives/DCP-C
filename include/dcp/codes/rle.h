@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/rle.h
+ * @brief Run-length encoding codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_RLE_H
 #define DCP_CODES_RLE_H
 

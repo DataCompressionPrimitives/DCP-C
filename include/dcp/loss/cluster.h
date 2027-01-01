@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/cluster.h
+ * @brief Clustering and codebook helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_CLUSTER_H
 #define DCP_LOSS_CLUSTER_H
 

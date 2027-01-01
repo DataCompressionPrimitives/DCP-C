@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/exprng.h
+ * @brief Exponent range coding helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_EXPRNG_H
 #define DCP_LOSS_EXPRNG_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/startstp.h
+ * @brief Start-stop variable-length integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_STARTSTP_H
 #define DCP_PRIM_STARTSTP_H
 

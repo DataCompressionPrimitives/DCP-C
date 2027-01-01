@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/loopfil.h
+ * @brief Video loop filter.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_LOOPFIL_H
 #define DCP_SPEC_LOOPFIL_H
 

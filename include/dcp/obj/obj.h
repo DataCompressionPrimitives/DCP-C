@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/obj/obj.h
+ * @brief Generic object serialization and deserialization (ObjectSerDe).
+ * @ingroup dcp_obj
+ */
+
 #ifndef DCP_OBJ_OBJ_H
 #define DCP_OBJ_OBJ_H
 

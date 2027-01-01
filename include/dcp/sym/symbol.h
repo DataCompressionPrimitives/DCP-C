@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/symbol.h
+ * @brief Symbol value with occurrence counter.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_SYMBOL_H
 #define DCP_SYM_SYMBOL_H
 

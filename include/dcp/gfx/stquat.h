@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/stquat.h
+ * @brief Small-format quaternion packing.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_STQUAT_H
 #define DCP_GFX_STQUAT_H
 
@@ -8,7 +14,7 @@ DCP_BEGIN_EXTERN_C
 
 #define DCP_SMALLEST_THREE_COMPONENT_BITS 10
 
-/*
+/*!
  * Smallest-three quaternion packing: 2 bits for the largest component
  * index plus three 10-bit quantized components (low 32 bits used).
  * Inputs are normalized and sign-canonicalized so the largest component

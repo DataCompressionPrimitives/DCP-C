@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/sdelta.h
+ * @brief Sorted delta transform.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_SDELTA_H
 #define DCP_CODES_SDELTA_H
 

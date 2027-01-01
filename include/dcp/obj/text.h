@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/obj/text.h
+ * @brief Text codec helpers for object values.
+ * @ingroup dcp_obj
+ */
+
 #ifndef DCP_OBJ_TEXT_H
 #define DCP_OBJ_TEXT_H
 

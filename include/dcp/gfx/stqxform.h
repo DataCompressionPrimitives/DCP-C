@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/stqxform.h
+ * @brief Quantized transform packing.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_STQXFORM_H
 #define DCP_GFX_STQXFORM_H
 
@@ -8,7 +14,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Streaming transform from 32-bit float quaternions to smallest-three
  * packed 32-bit values.  Each input quaternion is four big-endian
  * IEEE-754 floats (16 bytes, order x, y, z, w); each packed quaternion is

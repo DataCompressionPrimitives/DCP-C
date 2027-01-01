@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/shprobe.h
+ * @brief Spherical harmonic probe compression.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_SHPROBE_H
 #define DCP_GFX_SHPROBE_H
 
@@ -11,7 +17,7 @@ DCP_BEGIN_EXTERN_C
 
 typedef struct DCP_SphericalHarmonicProbe DCP_SphericalHarmonicProbe;
 
-/*
+/*!
  * Order-2 real spherical-harmonic lightmap probe with 9 immutable
  * coefficients.  Coefficients are copied defensively on creation.
  * Evaluate normalizes the direction internally and uses the same real

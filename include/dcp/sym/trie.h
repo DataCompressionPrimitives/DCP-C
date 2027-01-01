@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/trie.h
+ * @brief Generic symbol trie.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_TRIE_H
 #define DCP_SYM_TRIE_H
 

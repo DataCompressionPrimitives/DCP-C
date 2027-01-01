@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/periodw.h
+ * @brief Periodic weighting helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_PERIODW_H
 #define DCP_LOSS_PERIODW_H
 

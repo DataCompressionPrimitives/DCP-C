@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/ppm.h
+ * @brief Prediction by Partial Matching codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_PPM_H
 #define DCP_CODES_PPM_H
 

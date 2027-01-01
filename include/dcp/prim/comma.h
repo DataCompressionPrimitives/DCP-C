@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/comma.h
+ * @brief Comma-free variable-length integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_COMMA_H
 #define DCP_PRIM_COMMA_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/util/entropy.h
+ * @brief Shannon entropy and symbol information helpers.
+ * @ingroup dcp_util
+ */
+
 #ifndef DCP_UTIL_ENTROPY_H
 #define DCP_UTIL_ENTROPY_H
 

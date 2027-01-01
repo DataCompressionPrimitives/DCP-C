@@ -337,6 +337,8 @@ jobs:
           nvcc --version
           nvcc -std=c++11 -Iinclude tests/cuda.cu build-lib/libdcp.a -o cuda_smoke
           ./cuda_smoke
+          nvcc -std=c++11 -Iinclude tests/cudadev.cu -o cudadev
+          ./cudadev --compile-only
 
   hip:
     name: HIP compile smoke
@@ -357,3 +359,6 @@ jobs:
           hipcc -std=c++11 -Iinclude --offload-arch=gfx942 -c tests/hip.cpp -o hip_smoke.o
           hipcc --offload-arch=gfx942 hip_smoke.o build-lib/libdcp.a -o hip_smoke
           ./hip_smoke
+          hipcc -std=c++11 -Iinclude --offload-arch=gfx942 -c tests/hipdev.cpp -o hipdev.o
+          hipcc --offload-arch=gfx942 hipdev.o -o hipdev
+          ./hipdev --compile-only

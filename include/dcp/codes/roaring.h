@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/roaring.h
+ * @brief Roaring bitmap container.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_ROARING_H
 #define DCP_CODES_ROARING_H
 

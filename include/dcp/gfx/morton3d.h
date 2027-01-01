@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/morton3d.h
+ * @brief 3D Morton code conversion.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_MORTON3D_H
 #define DCP_GFX_MORTON3D_H
 
@@ -10,7 +16,7 @@ DCP_BEGIN_EXTERN_C
 #define DCP_MORTON3D_BITS_PER_COORDINATE 21
 #define DCP_MORTON3D_MAXIMUM_COORDINATE 2097151
 
-/*
+/*!
  * 3D Morton (Z-order) encoding, decoding and stable index sorting for
  * non-negative 21-bit coordinates.  The code uses bits 0..62 and rejects
  * a set sign bit (bit 63), matching the Java reference.

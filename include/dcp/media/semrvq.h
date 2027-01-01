@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/semrvq.h
+ * @brief Semantic audio residual vector quantization.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_SEMRVQ_H
 #define DCP_MEDIA_SEMRVQ_H
 

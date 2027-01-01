@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/entropy/ansfreq.h
+ * @brief ANS frequency table normalization and lookup.
+ * @ingroup dcp_entropy
+ */
+
 #ifndef DCP_ENTROPY_ANSFREQ_H
 #define DCP_ENTROPY_ANSFREQ_H
 

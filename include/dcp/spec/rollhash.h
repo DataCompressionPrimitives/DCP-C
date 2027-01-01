@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/rollhash.h
+ * @brief Rolling hash for chunk boundaries.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_ROLLING_HASH_H
 #define DCP_SPEC_ROLLING_HASH_H
 

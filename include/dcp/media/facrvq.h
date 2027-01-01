@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/facrvq.h
+ * @brief Factorized residual vector quantization.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_FACRVQ_H
 #define DCP_MEDIA_FACRVQ_H
 
@@ -5,7 +11,7 @@
 #include "../status.h"
 #include "../alloc.h"
 
-/*
+/*!
  * Quantization accumulates distances in double and stores residual and
  * reconstruction values as float, matching the Java reference arithmetic.
  * Normalization uses a local sqrt; vector comparisons in tests use 1e-6

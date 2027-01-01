@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/entropy/aritheng.h
+ * @brief Arithmetic coding probability engine.
+ * @ingroup dcp_entropy
+ */
+
 #ifndef DCP_ENTROPY_ARITHENG_H
 #define DCP_ENTROPY_ARITHENG_H
 

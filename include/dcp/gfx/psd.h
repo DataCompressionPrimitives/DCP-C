@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/psd.h
+ * @brief Point splat data helpers.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_PSD_H
 #define DCP_GFX_PSD_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Pose-space deformation matrix blending and point transformation helpers.
  * Matrices are 4x4 row-major arrays of 16 floats.  BlendMatrices requires a
  * non-empty set of matrices/weights of equal count, finite non-negative

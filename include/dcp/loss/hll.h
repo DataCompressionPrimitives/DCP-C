@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/hll.h
+ * @brief HyperLogLog cardinality sketch.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_HLL_H
 #define DCP_LOSS_HLL_H
 

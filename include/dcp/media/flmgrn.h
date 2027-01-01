@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/flmgrn.h
+ * @brief Frame-level media granularity helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_FLMGRN_H
 #define DCP_MEDIA_FLMGRN_H
 

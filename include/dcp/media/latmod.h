@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/latmod.h
+ * @brief Latent modulation model helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_LATMOD_H
 #define DCP_MEDIA_LATMOD_H
 

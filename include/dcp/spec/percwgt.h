@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/percwgt.h
+ * @brief Perceptual weighting.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_PERCEPTUAL_WEIGHTS_H
 #define DCP_SPEC_PERCEPTUAL_WEIGHTS_H
 

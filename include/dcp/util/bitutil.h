@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/util/bitutil.h
+ * @brief Bit masking, counting, rotation and alignment utilities.
+ * @ingroup dcp_util
+ */
+
 #ifndef DCP_UTIL_BIT_UTIL_H
 #define DCP_UTIL_BIT_UTIL_H
 

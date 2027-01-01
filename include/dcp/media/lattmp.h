@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/lattmp.h
+ * @brief Latent temporal model helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_LATTMP_H
 #define DCP_MEDIA_LATTMP_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/ft8ldpc.h
+ * @brief FT8 LDPC encoding and decoding.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_FT8LDPC_H
 #define DCP_MEDIA_FT8LDPC_H
 

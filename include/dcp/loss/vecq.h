@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/vecq.h
+ * @brief Vector quantization helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_VECQ_H
 #define DCP_LOSS_VECQ_H
 

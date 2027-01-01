@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/leven.h
+ * @brief Levenshtein variable-length integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_LEVEN_H
 #define DCP_PRIM_LEVEN_H
 

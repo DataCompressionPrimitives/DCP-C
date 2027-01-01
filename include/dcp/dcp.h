@@ -1,3 +1,94 @@
+/*!
+ * @file dcp/dcp.h
+ * @brief Umbrella public header including all DCP-C families and version macros.
+ * @ingroup dcp_core
+ */
+
+/*!
+ * @defgroup dcp_core Core types, status and allocation
+ * @brief Portable types, status codes and allocator hooks.
+ */
+
+/*!
+ * @defgroup dcp_bit Bit values and buffers
+ * @brief Single-bit values and fixed-width bit buffers.
+ */
+
+/*!
+ * @defgroup dcp_io Bit input, output and metrics
+ * @brief Streaming bit I/O objects, byte arrays, callbacks and counters.
+ */
+
+/*!
+ * @defgroup dcp_util Utility primitives
+ * @brief Bit utilities, ZigZag, entropy, CRC and SHA helpers.
+ */
+
+/*!
+ * @defgroup dcp_entropy Entropy models
+ * @brief Adaptive frequency, ANS frequency and arithmetic coding engines.
+ */
+
+/*!
+ * @defgroup dcp_prim Integer and numeric primitives
+ * @brief Fixed-width, variable-length, big integer and decimal primitives.
+ */
+
+/*!
+ * @defgroup dcp_codes Compression codecs
+ * @brief Entropy, dictionary, transform and statistical codecs.
+ */
+
+/*!
+ * @defgroup dcp_cont Container primitives
+ * @brief Arrays, sparse arrays and generic value operations.
+ */
+
+/*!
+ * @defgroup dcp_sym Symbol primitives
+ * @brief Symbols, tables, tries and symbol sequences.
+ */
+
+/*!
+ * @defgroup dcp_obj Object serialization
+ * @brief Map, object and text serialization primitives.
+ */
+
+/*!
+ * @defgroup dcp_sig Signal transforms
+ * @brief FFT, DCT, DWT, MDCT and Hadamard transforms.
+ */
+
+/*!
+ * @defgroup dcp_succ Successor and query structures
+ * @brief Rank/select, wavelet trees and compressed queries.
+ */
+
+/*!
+ * @defgroup dcp_spec Specialized codec primitives
+ * @brief Video, color, chunking and waveform primitives.
+ */
+
+/*!
+ * @defgroup dcp_loss Lossy and sketch primitives
+ * @brief Quantization, sketches, sampling and lossy coding helpers.
+ */
+
+/*!
+ * @defgroup dcp_gfx Graphics primitives
+ * @brief Mesh, splat, texture, geometry and animation primitives.
+ */
+
+/*!
+ * @defgroup dcp_media Media primitives
+ * @brief Audio, radio, latent model and media coding primitives.
+ */
+
+/*!
+ * @defgroup dcp_iter Iterator primitives
+ * @brief Interleaved, Slurm and ZigZag sequence iterators.
+ */
+
 #ifndef DCP_H
 #define DCP_H
 
@@ -165,9 +256,9 @@
 #include "spec/loopfil.h"
 
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 7
+#define DCP_VERSION_MINOR 8
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.7.0"
+#define DCP_VERSION_STRING "0.8.0"
 
 DCP_BEGIN_EXTERN_C
 

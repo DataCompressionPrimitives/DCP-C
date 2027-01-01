@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/elias/omega.h
+ * @brief Elias omega integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_ELIAS_OMEGA_H
 #define DCP_PRIMITIVES_ELIAS_OMEGA_H
 

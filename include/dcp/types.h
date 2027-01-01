@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/types.h
+ * @brief Portable fixed-width integer, boolean, size and C89 compatibility types.
+ * @ingroup dcp_core
+ */
+
 #ifndef DCP_TYPES_H
 #define DCP_TYPES_H
 

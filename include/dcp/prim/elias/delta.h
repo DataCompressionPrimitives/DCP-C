@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/elias/delta.h
+ * @brief Elias delta integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_ELIAS_DELTA_H
 #define DCP_PRIMITIVES_ELIAS_DELTA_H
 

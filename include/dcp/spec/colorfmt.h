@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/colorfmt.h
+ * @brief Color format conversion and packing.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_COLOR_FORMAT_H
 #define DCP_SPEC_COLOR_FORMAT_H
 

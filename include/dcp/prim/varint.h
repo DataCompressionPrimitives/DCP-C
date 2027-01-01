@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/varint.h
+ * @brief Base-128 variable-length integer codecs.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_BASE128_VARINT_H
 #define DCP_PRIMITIVES_BASE128_VARINT_H
 

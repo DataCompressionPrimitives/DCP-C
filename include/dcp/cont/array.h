@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/cont/array.h
+ * @brief Dynamically sized homogeneous array with bit-stream serialization.
+ * @ingroup dcp_cont
+ */
+
 #ifndef DCP_CONT_ARRAY_H
 #define DCP_CONT_ARRAY_H
 

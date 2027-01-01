@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/decimal.h
+ * @brief IEEE-style decimal format conversion and bit coding.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_DECIMAL_H
 #define DCP_PRIM_DECIMAL_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/symiter.h
+ * @brief Symbol iteration helpers.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_SYMITER_H
 #define DCP_SYM_SYMITER_H
 

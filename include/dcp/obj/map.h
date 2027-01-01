@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/obj/map.h
+ * @brief Map serialization and deserialization (MapSerDe).
+ * @ingroup dcp_obj
+ */
+
 #ifndef DCP_OBJ_MAP_H
 #define DCP_OBJ_MAP_H
 

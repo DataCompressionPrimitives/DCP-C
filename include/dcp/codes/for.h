@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/for.h
+ * @brief Frame-of-Reference integer packing.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_FOR_H
 #define DCP_CODES_FOR_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/octxform.h
+ * @brief Octahedral transform helpers.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_OCTXFORM_H
 #define DCP_GFX_OCTXFORM_H
 
@@ -8,7 +14,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Streaming transform from 32-bit float unit normals to packed octahedral
  * coordinates.  Each input normal is three big-endian IEEE-754 floats
  * (12 bytes); each packed normal is a big-endian 32-bit integer (4 bytes).

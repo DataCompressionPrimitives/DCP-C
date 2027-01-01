@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/orthblk.h
+ * @brief Orthogonal block transform helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_ORTHBLK_H
 #define DCP_LOSS_ORTHBLK_H
 

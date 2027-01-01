@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/taboo.h
+ * @brief Taboo variable-length integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_TABOO_H
 #define DCP_PRIM_TABOO_H
 

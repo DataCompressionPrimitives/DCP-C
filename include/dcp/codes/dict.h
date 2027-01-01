@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/dict.h
+ * @brief Shared dictionary representation and helpers.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_DICT_H
 #define DCP_CODES_DICT_H
 

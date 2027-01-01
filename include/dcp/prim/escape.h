@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/escape.h
+ * @brief Escape-coded integer primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_ESCAPE_H
 #define DCP_PRIM_ESCAPE_H
 

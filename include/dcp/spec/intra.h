@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/intra.h
+ * @brief Intra-frame prediction modes.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_INTRA_H
 #define DCP_SPEC_INTRA_H
 

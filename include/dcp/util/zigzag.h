@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/util/zigzag.h
+ * @brief ZigZag signed-to-unsigned integer mappings.
+ * @ingroup dcp_util
+ */
+
 #ifndef DCP_UTIL_ZIGZAG_H
 #define DCP_UTIL_ZIGZAG_H
 

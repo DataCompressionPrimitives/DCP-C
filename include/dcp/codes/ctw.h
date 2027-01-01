@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/ctw.h
+ * @brief Context Tree Weighting codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_CTW_H
 #define DCP_CODES_CTW_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/ft8crc.h
+ * @brief FT8 CRC computation.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_FT8CRC_H
 #define DCP_MEDIA_FT8CRC_H
 

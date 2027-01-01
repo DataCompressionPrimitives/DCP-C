@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/golomb.h
+ * @brief Golomb integer code with configurable divisor.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_GOLOMB_H
 #define DCP_PRIMITIVES_GOLOMB_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/chain.h
+ * @brief Transform chain composition helpers.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_CHAIN_H
 #define DCP_CODES_CHAIN_H
 

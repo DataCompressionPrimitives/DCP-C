@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/cont/iarray.h
+ * @brief Indexed array with positional access and serialization.
+ * @ingroup dcp_cont
+ */
+
 #ifndef DCP_CONT_IARRAY_H
 #define DCP_CONT_IARRAY_H
 

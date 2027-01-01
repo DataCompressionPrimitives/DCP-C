@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/bigdec.h
+ * @brief Arbitrary-precision signed decimal operations.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_BIGDEC_H
 #define DCP_PRIM_BIGDEC_H
 

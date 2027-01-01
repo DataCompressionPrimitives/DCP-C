@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/shanfan.h
+ * @brief Shannon-Fano prefix code codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_SHANFAN_H
 #define DCP_CODES_SHANFAN_H
 

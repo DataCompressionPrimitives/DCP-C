@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/alloc.h
+ * @brief Allocator hook structure and default allocation helpers.
+ * @ingroup dcp_core
+ */
+
 #ifndef DCP_ALLOCATOR_H
 #define DCP_ALLOCATOR_H
 

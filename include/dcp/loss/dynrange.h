@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/dynrange.h
+ * @brief Dynamic range analysis and scaling.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_DYNRANGE_H
 #define DCP_LOSS_DYNRANGE_H
 

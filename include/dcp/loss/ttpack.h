@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/ttpack.h
+ * @brief Tensor-train core packing.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_TTPACK_H
 #define DCP_LOSS_TTPACK_H
 

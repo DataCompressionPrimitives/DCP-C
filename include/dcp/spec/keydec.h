@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/keydec.h
+ * @brief Keyframe decoding helpers.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_KEYFRAME_DECIMATOR_H
 #define DCP_SPEC_KEYFRAME_DECIMATOR_H
 

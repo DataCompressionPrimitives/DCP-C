@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/io/metrics.h
+ * @brief Bit input and output stream read/write counters.
+ * @ingroup dcp_io
+ */
+
 #ifndef DCP_IO_METRICS_H
 #define DCP_IO_METRICS_H
 

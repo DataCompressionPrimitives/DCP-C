@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/exp.h
+ * @brief Exponential Golomb integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_EXPONENTIAL_GOLOMB_H
 #define DCP_PRIMITIVES_EXPONENTIAL_GOLOMB_H
 

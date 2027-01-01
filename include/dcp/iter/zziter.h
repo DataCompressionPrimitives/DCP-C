@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/iter/zziter.h
+ * @brief ZigZag integer sequence iterator.
+ * @ingroup dcp_iter
+ */
+
 #ifndef DCP_ITER_ZIGZAG_ITERATOR_H
 #define DCP_ITER_ZIGZAG_ITERATOR_H
 

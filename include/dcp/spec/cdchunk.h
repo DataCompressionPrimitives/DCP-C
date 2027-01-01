@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/cdchunk.h
+ * @brief Content-defined chunking.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_CONTENT_CHUNKER_H
 #define DCP_SPEC_CONTENT_CHUNKER_H
 

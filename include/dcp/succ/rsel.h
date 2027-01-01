@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/succ/rsel.h
+ * @brief Rank/select compressed bit vector.
+ * @ingroup dcp_succ
+ */
+
 #ifndef DCP_SUCC_RSEL_H
 #define DCP_SUCC_RSEL_H
 
@@ -11,7 +17,7 @@ DCP_BEGIN_EXTERN_C
 
 typedef struct DCP_RankSelectBitVector DCP_RankSelectBitVector;
 
-/*
+/*!
  * Succinct bit vector with rank (number of 1s before a position) and
  * select (position of the k-th 1 or 0, k is 1-based).  bits entries are
  * 0 or 1.  All positions are in [0, length]; select occurrences must be

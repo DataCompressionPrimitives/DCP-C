@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/sinvoc.h
+ * @brief Sinusoidal vocoder frame representation.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_SINVOC_H
 #define DCP_MEDIA_SINVOC_H
 
@@ -7,7 +13,7 @@
 #include "../io/bitin.h"
 #include "../io/bitout.h"
 
-/*
+/*!
  * Local double sin/cos/sqrt/atan2 helpers replace libm. Twiddles are
  * evaluated directly and atan2 uses range reduction plus a Taylor series, so
  * analysis frequencies/amplitudes agree with the reference to about 1e-12

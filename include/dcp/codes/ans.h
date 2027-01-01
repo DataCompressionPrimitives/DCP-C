@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/ans.h
+ * @brief Asymmetric Numeral Systems (ANS) order-0 entropy coder.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_ANS_H
 #define DCP_CODES_ANS_H
 

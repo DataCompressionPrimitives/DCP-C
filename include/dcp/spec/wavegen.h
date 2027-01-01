@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/wavegen.h
+ * @brief Waveform generation primitives.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_WAVE_GENERATOR_H
 #define DCP_SPEC_WAVE_GENERATOR_H
 

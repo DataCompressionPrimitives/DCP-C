@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/xorfnt.h
+ * @brief XOR fountain coding.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_XORFNT_H
 #define DCP_MEDIA_XORFNT_H
 

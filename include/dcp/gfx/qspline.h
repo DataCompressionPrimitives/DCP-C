@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/qspline.h
+ * @brief Quadratic spline helpers.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_QSPLINE_H
 #define DCP_GFX_QSPLINE_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Unit-quaternion spherical linear interpolation in component order
  * (x, y, z, w).  t must be in [0, 1].  Quaternions are normalized and
  * negated into the same hemisphere before interpolation.  The local

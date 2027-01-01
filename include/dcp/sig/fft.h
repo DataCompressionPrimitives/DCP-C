@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sig/fft.h
+ * @brief Radix-2 Cooley-Tukey FFT and inverse.
+ * @ingroup dcp_sig
+ */
+
 #ifndef DCP_SIG_FFT_H
 #define DCP_SIG_FFT_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * In-place radix-2 Cooley-Tukey FFT for power-of-two lengths.
  * Forward uses the negative exponent, inverse uses the positive exponent
  * and normalizes by length.  Twiddles are precomputed with the local

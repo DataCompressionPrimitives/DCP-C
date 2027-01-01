@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/symtab.h
+ * @brief Symbol frequency table.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_SYMTAB_H
 #define DCP_SYM_SYMTAB_H
 

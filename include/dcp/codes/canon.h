@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/canon.h
+ * @brief Canonical Huffman table construction and coding.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_CANON_H
 #define DCP_CODES_CANON_H
 

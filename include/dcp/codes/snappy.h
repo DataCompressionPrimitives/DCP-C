@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/snappy.h
+ * @brief Snappy-compatible LZ codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_SNAPPY_H
 #define DCP_CODES_SNAPPY_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/bwt.h
+ * @brief Burrows-Wheeler transform and inverse.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_BWT_H
 #define DCP_CODES_BWT_H
 

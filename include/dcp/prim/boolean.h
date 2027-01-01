@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/boolean.h
+ * @brief Single-bit boolean primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_BOOLEAN_H
 #define DCP_PRIMITIVES_BOOLEAN_H
 

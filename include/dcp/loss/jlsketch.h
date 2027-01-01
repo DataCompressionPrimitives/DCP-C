@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/jlsketch.h
+ * @brief Johnson-Lindenstrauss random projection sketch.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_JLSKETCH_H
 #define DCP_LOSS_JLSKETCH_H
 

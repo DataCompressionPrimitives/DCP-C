@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/polyq.h
+ * @brief Polynomial quantization helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_POLYQ_H
 #define DCP_LOSS_POLYQ_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/xform.h
+ * @brief Byte and integer transform composition helpers.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_XFORM_H
 #define DCP_CODES_XFORM_H
 

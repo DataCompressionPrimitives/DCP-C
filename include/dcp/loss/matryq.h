@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/matryq.h
+ * @brief Matryoshka nested quantization.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_MATRYQ_H
 #define DCP_LOSS_MATRYQ_H
 

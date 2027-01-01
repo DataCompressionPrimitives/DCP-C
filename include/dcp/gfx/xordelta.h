@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/xordelta.h
+ * @brief XOR delta coding.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_XORDELTA_H
 #define DCP_GFX_XORDELTA_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * XOR rollback-state deltas for fixed-size byte snapshots.  Matching the
  * Java reference, null arrays are rejected even when the length is zero.
  * The output/apply destination may alias either input byte-for-byte.

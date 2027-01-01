@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/cont/sarray.h
+ * @brief Sparse array representation and serialization.
+ * @ingroup dcp_cont
+ */
+
 #ifndef DCP_CONT_SARRAY_H
 #define DCP_CONT_SARRAY_H
 

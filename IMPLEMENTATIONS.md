@@ -16,8 +16,11 @@ the DCP reference surface and queued for the next porting phases.
 | Bit utility helpers | Done | `dcp/util/bitutil.h` |
 | ZigZag 32/64-bit mappings | Done | `dcp/util/zigzag.h` |
 | Bit, BitBuffer, EntropyUtil, AdaptiveFrequencyModel, AnsFrequencyTable, ArithmeticCodingEngine | Done | `dcp/bit/`, `dcp/util/entropy.h`, `dcp/entropy/` |
+| Full Java example suite | Done | `examples/` |
 | Shared fixture corpus | Done | `tests/fixtures/` |
-| Decode-path libFuzzer harness | Done | `fuzz/fuzzdec.c` |
+| Decode-path libFuzzer harness + corpus | Done | `fuzz/fuzzdec.c`, `fuzz/corpus/` |
+| Doxygen public header docs + audit | Done | `docs/AUDIT.md` |
+| CUDA/HIP device test programs | Done | `tests/cudadev.cu`, `tests/hipdev.cpp` |
 
 ## Integer primitives
 

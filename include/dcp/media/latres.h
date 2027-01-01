@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/latres.h
+ * @brief Latent residual coding helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_LATRES_H
 #define DCP_MEDIA_LATRES_H
 
@@ -9,7 +15,7 @@
 #include "latmod.h"
 #include "lathyp.h"
 
-/*
+/*!
  * The arithmetic coder is the same 32-bit range coder used by the reference
  * (carry-free low/high with 32 trailing zero bits). Bitstreams are identical
  * to the reference for identical model weights. Quantization dequantization

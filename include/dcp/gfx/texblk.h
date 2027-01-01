@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/texblk.h
+ * @brief Texture block compression helpers.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_TEXBLK_H
 #define DCP_GFX_TEXBLK_H
 
@@ -16,7 +22,7 @@ typedef enum DCP_TextureBlockFormat
 
 typedef struct DCP_TextureBlock DCP_TextureBlock;
 
-/*
+/*!
  * Intermediate block-texture endpoint/selector representation.  Stores two
  * 16-bit RGB565 endpoints and sixteen 2-bit selectors.  Transcode emits a
  * 9-byte payload: format tag (1=BC7, 2=ASTC, 3=ETC2), big-endian endpoint0,

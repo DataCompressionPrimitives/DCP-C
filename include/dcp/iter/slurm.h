@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/iter/slurm.h
+ * @brief Slurm sequence iterator.
+ * @ingroup dcp_iter
+ */
+
 #ifndef DCP_ITER_SLURM_ITERATOR_H
 #define DCP_ITER_SLURM_ITERATOR_H
 

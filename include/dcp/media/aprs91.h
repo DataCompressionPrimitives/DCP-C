@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/aprs91.h
+ * @brief APRS AX.25 frame encoding helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_APRS91_H
 #define DCP_MEDIA_APRS91_H
 

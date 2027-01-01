@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/bit/bit.h
+ * @brief Single-bit value operations and bit helper functions.
+ * @ingroup dcp_bit
+ */
+
 #ifndef DCP_BIT_BIT_H
 #define DCP_BIT_BIT_H
 

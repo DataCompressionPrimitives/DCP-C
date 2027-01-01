@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/fsst.h
+ * @brief Fast Static Symbol Table string compression.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_FSST_H
 #define DCP_CODES_FSST_H
 

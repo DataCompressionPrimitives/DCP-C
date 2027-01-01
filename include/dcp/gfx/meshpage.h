@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/meshpage.h
+ * @brief Mesh page layout and packing.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_MESHPAGE_H
 #define DCP_GFX_MESHPAGE_H
 
@@ -9,7 +15,7 @@ DCP_BEGIN_EXTERN_C
 
 typedef struct DCP_MeshletClusterPage DCP_MeshletClusterPage;
 
-/*
+/*!
  * Immutable fixed-capacity meshlet page using high-water-mark local vertex
  * indices and parallelogram-predicted vertex positions.  Global vertex
  * indices are localized in first-seen order; local index values never

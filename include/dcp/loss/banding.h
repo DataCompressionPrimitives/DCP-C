@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/banding.h
+ * @brief Banding artifact metric.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_BANDING_H
 #define DCP_LOSS_BANDING_H
 

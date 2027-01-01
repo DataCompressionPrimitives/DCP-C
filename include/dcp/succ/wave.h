@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/succ/wave.h
+ * @brief Wavelet tree over non-negative 32-bit integers.
+ * @ingroup dcp_succ
+ */
+
 #ifndef DCP_SUCC_WAVE_H
 #define DCP_SUCC_WAVE_H
 
@@ -11,7 +17,7 @@ DCP_BEGIN_EXTERN_C
 
 typedef struct DCP_WaveletTree DCP_WaveletTree;
 
-/*
+/*!
  * Wavelet tree over non-negative 32-bit integers with access, rank,
  * range-count and quantile queries.  An empty input is valid (size 0,
  * maxValue 0, no root).

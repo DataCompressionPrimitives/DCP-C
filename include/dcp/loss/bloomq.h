@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/bloomq.h
+ * @brief Bloom filter sketch quantization helper.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_BLOOMQ_H
 #define DCP_LOSS_BLOOMQ_H
 

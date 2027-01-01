@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/rice.h
+ * @brief Rice integer code primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_RICE_H
 #define DCP_PRIMITIVES_RICE_H
 

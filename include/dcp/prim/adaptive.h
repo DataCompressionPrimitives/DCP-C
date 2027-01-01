@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/adaptive.h
+ * @brief Adaptive Rice parameter selection primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_ADAPTIVE_RICE_H
 #define DCP_PRIMITIVES_ADAPTIVE_RICE_H
 

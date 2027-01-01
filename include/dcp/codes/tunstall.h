@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/tunstall.h
+ * @brief Tunstall dictionary codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_TUNSTALL_H
 #define DCP_CODES_TUNSTALL_H
 

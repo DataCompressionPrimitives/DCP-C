@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/bshape.h
+ * @brief Blendshape mask validation and enforcement.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_BSHAPE_H
 #define DCP_GFX_BSHAPE_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Mutual-exclusion validation and enforcement for 32-bit blendshape masks.
  * Valid masks and indices are non-negative with index in [0, 30] (bit 31 is
  * reserved).  Groups are arrays of index lists: exclusiveGroups[g] has

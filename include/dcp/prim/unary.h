@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/unary.h
+ * @brief Unary integer code primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_UNARY_INTEGER_H
 #define DCP_PRIMITIVES_UNARY_INTEGER_H
 

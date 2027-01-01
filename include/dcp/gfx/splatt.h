@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/splatt.h
+ * @brief Gaussian splat primitive representation.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_SPLATAT_H
 #define DCP_GFX_SPLATAT_H
 
@@ -10,7 +16,7 @@ DCP_BEGIN_EXTERN_C
 
 typedef struct DCP_SplatAttributeAtlas DCP_SplatAttributeAtlas;
 
-/*
+/*!
  * Immutable 2D splat attribute atlas with per-channel wavelet transforms.
  * width, height and channels must be positive; planes holds channels
  * pointers, each with width * height floats in row-major order.  Planes are

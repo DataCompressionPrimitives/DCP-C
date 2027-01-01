@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sig/mdct.h
+ * @brief Modified discrete cosine transform.
+ * @ingroup dcp_sig
+ */
+
 #ifndef DCP_SIG_MDCT_H
 #define DCP_SIG_MDCT_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Modified Discrete Cosine Transform for lapped audio frames.
  * A frame has frameLength (2N) samples and produces N coefficients;
  * the inverse maps N coefficients back to 2N samples.  The direct forms

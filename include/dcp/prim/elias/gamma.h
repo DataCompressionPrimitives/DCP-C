@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/elias/gamma.h
+ * @brief Elias gamma integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_ELIAS_GAMMA_H
 #define DCP_PRIMITIVES_ELIAS_GAMMA_H
 

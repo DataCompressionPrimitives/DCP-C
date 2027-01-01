@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/groupq.h
+ * @brief Group-wise quantization.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_GROUPQ_H
 #define DCP_LOSS_GROUPQ_H
 

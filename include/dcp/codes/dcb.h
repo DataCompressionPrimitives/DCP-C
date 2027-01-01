@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/dcb.h
+ * @brief Shared dictionary block codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_DCB_H
 #define DCP_CODES_DCB_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/strie.h
+ * @brief String trie over byte strings.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_STRIE_H
 #define DCP_SYM_STRIE_H
 

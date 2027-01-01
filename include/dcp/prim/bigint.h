@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/bigint.h
+ * @brief Arbitrary-precision signed integer operations.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_BIGINT_H
 #define DCP_PRIM_BIGINT_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/ians.h
+ * @brief Interleaved ANS codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_IANS_H
 #define DCP_CODES_IANS_H
 

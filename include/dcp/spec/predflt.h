@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/predflt.h
+ * @brief Prediction filter helpers.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_PREDICTIVE_FILTER_H
 #define DCP_SPEC_PREDICTIVE_FILTER_H
 

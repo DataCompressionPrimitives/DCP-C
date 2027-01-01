@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/io/bitin.h
+ * @brief Pull-based bit input stream abstraction and byte-array input.
+ * @ingroup dcp_io
+ */
+
 #ifndef DCP_IO_BIT_INPUT_H
 #define DCP_IO_BIT_INPUT_H
 

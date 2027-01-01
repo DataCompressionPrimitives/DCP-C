@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/vtexmip.h
+ * @brief Virtual texture mip handling.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_VTEXMIP_H
 #define DCP_GFX_VTEXMIP_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * XOR mip-level deltas for virtual-texture pages.  Matching the Java
  * reference, null arrays are rejected even when the length is zero.
  * The output/apply destination may alias either input byte-for-byte.

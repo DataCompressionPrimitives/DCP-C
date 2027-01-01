@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/regress.h
+ * @brief Linear regression helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_REGRESS_H
 #define DCP_LOSS_REGRESS_H
 

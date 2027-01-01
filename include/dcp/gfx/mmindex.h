@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/mmindex.h
+ * @brief Meshlet and multiresolution index helpers.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_MMINDEX_H
 #define DCP_GFX_MMINDEX_H
 
@@ -9,7 +15,7 @@ DCP_BEGIN_EXTERN_C
 
 typedef struct DCP_MotionMatchingIndex DCP_MotionMatchingIndex;
 
-/*
+/*!
  * Immutable feature index for nearest-neighbour motion-matching queries.
  * Feature rows are copied into one contiguous block; rowCount must be
  * positive, dimensions must be positive, and every value must be finite.

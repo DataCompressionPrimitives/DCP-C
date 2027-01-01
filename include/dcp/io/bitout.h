@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/io/bitout.h
+ * @brief Push-based bit output stream abstraction and byte-array output.
+ * @ingroup dcp_io
+ */
+
 #ifndef DCP_IO_BIT_OUTPUT_H
 #define DCP_IO_BIT_OUTPUT_H
 

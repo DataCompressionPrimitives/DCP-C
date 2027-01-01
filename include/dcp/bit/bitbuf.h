@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/bit/bitbuf.h
+ * @brief Fixed-width bit buffer packing and unpacking helpers.
+ * @ingroup dcp_bit
+ */
+
 #ifndef DCP_BIT_BITBUF_H
 #define DCP_BIT_BITBUF_H
 

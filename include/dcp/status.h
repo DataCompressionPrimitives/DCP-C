@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/status.h
+ * @brief Status code enumeration and human-readable status strings.
+ * @ingroup dcp_core
+ */
+
 #ifndef DCP_STATUS_H
 #define DCP_STATUS_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/gamma.h
+ * @brief Gamma/Golomb integer code variant.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_GAMMA_GOLOMB_H
 #define DCP_PRIMITIVES_GAMMA_GOLOMB_H
 

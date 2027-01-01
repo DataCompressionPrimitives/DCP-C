@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/integer.h
+ * @brief Fixed-width signed integer primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_INTEGER_H
 #define DCP_PRIMITIVES_INTEGER_H
 

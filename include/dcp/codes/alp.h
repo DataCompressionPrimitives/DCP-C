@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/alp.h
+ * @brief Adaptive Lossless floating-Point (ALP) encoder.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_ALP_H
 #define DCP_CODES_ALP_H
 

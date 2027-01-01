@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/iter/interlv.h
+ * @brief Interleaved sequence iterator.
+ * @ingroup dcp_iter
+ */
+
 #ifndef DCP_ITER_INTERLEAVING_ITERATOR_H
 #define DCP_ITER_INTERLEAVING_ITERATOR_H
 

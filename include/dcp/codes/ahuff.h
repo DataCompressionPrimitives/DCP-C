@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/ahuff.h
+ * @brief Adaptive Huffman codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_AHUFF_H
 #define DCP_CODES_AHUFF_H
 

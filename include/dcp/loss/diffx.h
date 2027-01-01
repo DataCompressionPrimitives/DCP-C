@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/diffx.h
+ * @brief Differential coding helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_DIFFX_H
 #define DCP_LOSS_DIFFX_H
 

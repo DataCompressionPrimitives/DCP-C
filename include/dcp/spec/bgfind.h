@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/bgfind.h
+ * @brief Background model discovery helpers for video coding.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_BACKGROUND_FINDER_H
 #define DCP_SPEC_BACKGROUND_FINDER_H
 

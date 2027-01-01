@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sym/symseq.h
+ * @brief Symbol sequence container.
+ * @ingroup dcp_sym
+ */
+
 #ifndef DCP_SYM_SYMSEQ_H
 #define DCP_SYM_SYMSEQ_H
 

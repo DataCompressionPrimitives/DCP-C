@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/fractal.h
+ * @brief Fractal dimension and coding helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_FRACTAL_H
 #define DCP_LOSS_FRACTAL_H
 

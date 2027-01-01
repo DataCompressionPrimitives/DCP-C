@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/io/stream.h
+ * @brief Callback-based streaming bit input and output adapters.
+ * @ingroup dcp_io
+ */
+
 #ifndef DCP_IO_STREAM_H
 #define DCP_IO_STREAM_H
 

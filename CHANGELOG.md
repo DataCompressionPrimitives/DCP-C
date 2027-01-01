@@ -2,6 +2,14 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.8.0
+
+- Ported the full Java example suite to C examples.
+- Expanded fixtures and added fixture-backed tests plus decode-path fuzzing corpora.
+- Added complete Doxygen file/group documentation for all public headers and an API audit.
+- Added CUDA/HIP device test programs and compile-only CI checks.
+- Added example coverage to CMake builds.
+
 ## 0.7.0
 
 - Added Quadtree, IntraPredictor, MotionPredictor and LoopFilter video primitives.

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/fib.h
+ * @brief Fibonacci integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_FIB_H
 #define DCP_PRIM_FIB_H
 

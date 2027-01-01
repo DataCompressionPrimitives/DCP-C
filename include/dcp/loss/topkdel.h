@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/topkdel.h
+ * @brief Top-k deletion sketch helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_TOPKDEL_H
 #define DCP_LOSS_TOPKDEL_H
 

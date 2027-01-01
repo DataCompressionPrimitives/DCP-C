@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/kvdelta.h
+ * @brief Key-value delta coding.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_KVDELTA_H
 #define DCP_LOSS_KVDELTA_H
 

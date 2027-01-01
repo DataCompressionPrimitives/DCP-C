@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/tscodec.h
+ * @brief Time-series codec primitives.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_TIMESERIES_CODEC_H
 #define DCP_SPEC_TIMESERIES_CODEC_H
 

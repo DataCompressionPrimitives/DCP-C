@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/util/sha.h
+ * @brief Incremental SHA-256 hashing API.
+ * @ingroup dcp_util
+ */
+
 #ifndef DCP_UTIL_SHA_H
 #define DCP_UTIL_SHA_H
 

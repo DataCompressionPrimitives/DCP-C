@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/sig/dwt.h
+ * @brief Discrete wavelet transform and inverse.
+ * @ingroup dcp_sig
+ */
+
 #ifndef DCP_SIG_DWT_H
 #define DCP_SIG_DWT_H
 
@@ -6,7 +12,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * One-level lifting wavelet transforms for even-length signals.
  * Forward output is packed as approximation (even) coefficients followed
  * by detail (odd) coefficients; inverse accepts that packed layout.

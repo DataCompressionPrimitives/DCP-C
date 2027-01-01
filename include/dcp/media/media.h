@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/media.h
+ * @brief Umbrella header for all media primitives.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_MEDIA_H
 #define DCP_MEDIA_MEDIA_H
 

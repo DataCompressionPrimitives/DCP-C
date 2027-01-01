@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/dcz.h
+ * @brief Shared dictionary compressed stream codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_DCZ_H
 #define DCP_CODES_DCZ_H
 

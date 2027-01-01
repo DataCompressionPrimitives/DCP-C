@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/lathyp.h
+ * @brief Latent hyperprior model helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_LATHYP_H
 #define DCP_MEDIA_LATHYP_H
 

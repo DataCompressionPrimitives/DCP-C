@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/cont/vops.h
+ * @brief Generic value operation callbacks used by containers.
+ * @ingroup dcp_cont
+ */
+
 #ifndef DCP_CONT_VOPS_H
 #define DCP_CONT_VOPS_H
 

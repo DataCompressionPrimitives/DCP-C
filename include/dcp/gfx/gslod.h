@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/gfx/gslod.h
+ * @brief Gaussian splat LOD clustering.
+ * @ingroup dcp_gfx
+ */
+
 #ifndef DCP_GFX_GSLOD_H
 #define DCP_GFX_GSLOD_H
 
@@ -10,7 +16,7 @@ DCP_BEGIN_EXTERN_C
 typedef struct DCP_GaussianSplat DCP_GaussianSplat;
 typedef struct DCP_SplatCluster DCP_SplatCluster;
 
-/*
+/*!
  * Immutable Gaussian splat subset used for LOD clustering.  Position and
  * scale each have three components; spherical harmonics may have any
  * length (including zero, but the array pointer must be non-null), and all
@@ -29,7 +35,7 @@ DCP_Status DCP_GaussianSplatGetOpacity(const DCP_GaussianSplat *splat, float *op
 DCP_Status DCP_GaussianSplatGetSphericalHarmonics(const DCP_GaussianSplat *splat,
                                                   float *sphericalHarmonics, dcpSize capacity);
 
-/*
+/*!
  * Morton ordering and parent proxy splats.  sortByMorton quantizes the
  * bounding box of positions to 21 bits per axis, stable-sorts by Morton
  * code and returns a caller-provided array of borrowed splat pointers.

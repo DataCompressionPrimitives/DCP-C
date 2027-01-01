@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/arith.h
+ * @brief Binary arithmetic coder.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_ARITH_H
 #define DCP_CODES_ARITH_H
 

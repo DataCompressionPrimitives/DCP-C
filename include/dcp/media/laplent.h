@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/media/laplent.h
+ * @brief Latent entropy model helpers.
+ * @ingroup dcp_media
+ */
+
 #ifndef DCP_MEDIA_LAPLENT_H
 #define DCP_MEDIA_LAPLENT_H
 
@@ -7,7 +13,7 @@
 #include "latmod.h"
 #include "lathyp.h"
 
-/*
+/*!
  * Probabilities use a local range-reduced exp implementation (no libm).
  * Over the non-negative symbol range it agrees with IEEE exp to roughly
  * 1e-14 relative error; tests check probabilities at 1e-9..1e-12 tolerance.

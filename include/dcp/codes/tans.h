@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/tans.h
+ * @brief Table-based ANS (tANS) codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_TANS_H
 #define DCP_CODES_TANS_H
 

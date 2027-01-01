@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/lz.h
+ * @brief LZ77/LZSS-style dictionary codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_LZ_H
 #define DCP_CODES_LZ_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/mtf.h
+ * @brief Move-to-front transform.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_MTF_H
 #define DCP_CODES_MTF_H
 

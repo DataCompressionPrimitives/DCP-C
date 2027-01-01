@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/huffman.h
+ * @brief Static Huffman encoder and decoder.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_HUFFMAN_H
 #define DCP_CODES_HUFFMAN_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/bpe.h
+ * @brief Byte-pair encoding dictionary codec.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_BPE_H
 #define DCP_CODES_BPE_H
 

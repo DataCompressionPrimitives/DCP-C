@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/boldi.h
+ * @brief Boldi-Vigna zeta variable-length integer code.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIM_BOLDI_H
 #define DCP_PRIM_BOLDI_H
 

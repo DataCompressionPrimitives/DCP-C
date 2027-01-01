@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/prim/unsigned.h
+ * @brief Fixed-width unsigned integer primitive.
+ * @ingroup dcp_prim
+ */
+
 #ifndef DCP_PRIMITIVES_UNSIGNED_INTEGER_H
 #define DCP_PRIMITIVES_UNSIGNED_INTEGER_H
 

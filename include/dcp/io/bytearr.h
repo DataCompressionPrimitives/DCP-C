@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/io/bytearr.h
+ * @brief Byte-array bit input and output constructors.
+ * @ingroup dcp_io
+ */
+
 #ifndef DCP_IO_BYTE_ARRAY_H
 #define DCP_IO_BYTE_ARRAY_H
 

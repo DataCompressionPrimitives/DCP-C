@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/shpbin.h
+ * @brief Shape binarization helpers.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_SHAPE_BINNER_H
 #define DCP_SPEC_SHAPE_BINNER_H
 

@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/acb.h
+ * @brief Adaptive context-based encoding primitives.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_ACB_H
 #define DCP_CODES_ACB_H
 

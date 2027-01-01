@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/eigsamp.h
+ * @brief Eigenvalue sampling helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_EIGSAMP_H
 #define DCP_LOSS_EIGSAMP_H
 

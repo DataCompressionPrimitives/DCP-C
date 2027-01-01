@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/loss/dimsamp.h
+ * @brief Dimensionality sampling helpers.
+ * @ingroup dcp_loss
+ */
+
 #ifndef DCP_LOSS_DIMSAMP_H
 #define DCP_LOSS_DIMSAMP_H
 

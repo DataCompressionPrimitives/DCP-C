@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/util/crc.h
+ * @brief Parameterized CRC engine including CRC-32 and FT8 profiles.
+ * @ingroup dcp_util
+ */
+
 #ifndef DCP_UTIL_CRC_H
 #define DCP_UTIL_CRC_H
 

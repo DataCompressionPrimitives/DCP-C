@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/codes/bss.h
+ * @brief Byte Stream Split floating-point transform.
+ * @ingroup dcp_codes
+ */
+
 #ifndef DCP_CODES_BSS_H
 #define DCP_CODES_BSS_H
 

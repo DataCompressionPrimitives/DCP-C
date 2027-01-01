@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/succ/cquery.h
+ * @brief Compressed range and point query helpers.
+ * @ingroup dcp_succ
+ */
+
 #ifndef DCP_SUCC_CQUERY_H
 #define DCP_SUCC_CQUERY_H
 
@@ -9,7 +15,7 @@
 
 DCP_BEGIN_EXTERN_C
 
-/*
+/*!
  * Stateless query helpers over wavelet trees, rank/select bit vectors
  * and roaring bitmaps.  Output arrays are caller-provided; capacities
  * are element counts and the actual element count is always reported

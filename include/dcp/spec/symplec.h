@@ -1,3 +1,9 @@
+/*!
+ * @file dcp/spec/symplec.h
+ * @brief Symplectic linear transform helpers.
+ * @ingroup dcp_spec
+ */
+
 #ifndef DCP_SPEC_SYMPLECTIC_INTEGRATOR_H
 #define DCP_SPEC_SYMPLECTIC_INTEGRATOR_H
 
