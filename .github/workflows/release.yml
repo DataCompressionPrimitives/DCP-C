@@ -48,6 +48,7 @@ jobs:
         run: >-
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           -DDCP_STRICT_C89=ON -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
+          -DCMAKE_INSTALL_PREFIX="$PWD/stage"
       - name: Build and test
         run: |
           cmake --build build --parallel
@@ -55,7 +56,7 @@ jobs:
           ./build/dcpbasic
       - name: Stage and verify -ldcp consumer
         run: |
-          cmake --install build --prefix stage
+          cmake --build build --target install
           test -f stage/lib/libdcp.a
           cc -std=c89 -pedantic-errors -Wall -Wextra -Istage/include \
             examples/consumer/consumer.c -Lstage/lib -ldcp -o consumer
@@ -146,6 +147,7 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
           -DDCP_BUILD_TESTS=ON -DDCP_BUILD_EXAMPLES=ON
+          -DCMAKE_INSTALL_PREFIX="$PWD/stage"
       - name: Build and test
         run: |
           cmake --build build --parallel
@@ -153,7 +155,7 @@ jobs:
           ./build/dcpbasic
       - name: Stage and verify consumer
         run: |
-          cmake --install build --prefix stage
+          cmake --build build --target install
           test -f stage/lib/libdcp.a
           lipo -info stage/lib/libdcp.a
           cc -Istage/include examples/consumer/consumer.c -Lstage/lib -ldcp -o consumer
@@ -200,6 +202,7 @@ jobs:
         run: >-
           cmake -S . -B build -A ${{ matrix.cmake_arch }} -DCMAKE_BUILD_TYPE=Release
           -DDCP_BUILD_TESTS=${{ matrix.run_consumer }} -DDCP_BUILD_EXAMPLES=OFF
+          -DCMAKE_INSTALL_PREFIX="$PWD/stage"
       - name: Build
         run: cmake --build build --config Release --parallel
       - name: Test
@@ -208,7 +211,7 @@ jobs:
       - name: Stage and verify DCP.LIB
         shell: pwsh
         run: |
-          cmake --install build --prefix stage --config Release
+          cmake --build build --target install --config Release
           if (-not (Test-Path stage\lib\DCP.LIB)) {
             Get-ChildItem stage\lib
             throw "DCP.LIB was not installed"

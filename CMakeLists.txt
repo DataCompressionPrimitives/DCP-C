@@ -188,6 +188,12 @@ set(DCP_SOURCES
     src/spec/intra.c
     src/spec/motion.c
     src/spec/loopfil.c
+    src/bit/bit.c
+    src/bit/bitbuf.c
+    src/util/entropy.c
+    src/entropy/afmodel.c
+    src/entropy/ansfreq.c
+    src/entropy/aritheng.c
 )
 
 if(DCP_STRICT_C89)
@@ -344,6 +350,11 @@ if(DCP_BUILD_TESTS)
     dcp_set_warnings(videotests)
     add_test(NAME videotests COMMAND videotests)
 
+    add_executable(coretests tests/core.c)
+    target_link_libraries(coretests PRIVATE DCP::dcp)
+    dcp_set_warnings(coretests)
+    add_test(NAME coretests COMMAND coretests)
+
 
 
 endif()
@@ -364,6 +375,11 @@ if(DCP_ENABLE_FUZZING)
         target_link_libraries(fuzzbit PRIVATE DCP::dcp)
         target_compile_options(fuzzbit PRIVATE -fsanitize=fuzzer,address,undefined)
         target_link_options(fuzzbit PRIVATE -fsanitize=fuzzer,address,undefined)
+
+        add_executable(fuzzdec fuzz/fuzzdec.c)
+        target_link_libraries(fuzzdec PRIVATE DCP::dcp)
+        target_compile_options(fuzzdec PRIVATE -fsanitize=fuzzer,address,undefined)
+        target_link_options(fuzzdec PRIVATE -fsanitize=fuzzer,address,undefined)
     else()
         message(WARNING "DCP_ENABLE_FUZZING requires Clang with libFuzzer")
     endif()

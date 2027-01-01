@@ -177,7 +177,13 @@ LIB_SOURCES = \
 	src/spec/quad.c \
 	src/spec/intra.c \
 	src/spec/motion.c \
-	src/spec/loopfil.c
+	src/spec/loopfil.c \
+	src/bit/bit.c \
+	src/bit/bitbuf.c \
+	src/util/entropy.c \
+	src/entropy/afmodel.c \
+	src/entropy/ansfreq.c \
+	src/entropy/aritheng.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 

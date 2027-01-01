@@ -276,7 +276,7 @@ the abstract stream objects and an explicit hint.
 
 ## Build and test
 
-Requirements for the modern build: CMake 3.16+, a C89 compiler (GCC or Clang for the strict
+Requirements for the modern build: CMake 3.13+, a C89 compiler (GCC or Clang for the strict
 check), and optionally `clang-format`, `clang-tidy`, `lcov`/`gcov`, Doxygen and a CUDA toolkit.
 
 ```bash

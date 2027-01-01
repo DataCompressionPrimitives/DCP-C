@@ -15,6 +15,9 @@ the DCP reference surface and queued for the next porting phases.
 | Bit-stream metrics | Done | `dcp/io/metrics.h` |
 | Bit utility helpers | Done | `dcp/util/bitutil.h` |
 | ZigZag 32/64-bit mappings | Done | `dcp/util/zigzag.h` |
+| Bit, BitBuffer, EntropyUtil, AdaptiveFrequencyModel, AnsFrequencyTable, ArithmeticCodingEngine | Done | `dcp/bit/`, `dcp/util/entropy.h`, `dcp/entropy/` |
+| Shared fixture corpus | Done | `tests/fixtures/` |
+| Decode-path libFuzzer harness | Done | `fuzz/fuzzdec.c` |
 
 ## Integer primitives
 
@@ -59,7 +62,7 @@ the DCP reference surface and queued for the next porting phases.
 | libFuzzer harness | Done |
 | Doxygen and GitHub Pages | Done |
 | CUDA and HIP compile/link smoke tests | Done |
-| Zig @cImport native consumer | Done |
+| Zig cImport native consumer | Done |
 | Swift module-map native consumer | Done |
 | Linux cross-architecture Zig builds | Done |
 | Versioned release archives with docs/examples | Done |

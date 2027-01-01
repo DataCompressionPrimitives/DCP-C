@@ -6,6 +6,8 @@ All notable changes to DCP-C are documented in this file.
 
 - Added Quadtree, IntraPredictor, MotionPredictor and LoopFilter video primitives.
 - Completed the remaining Java reference primitive families with tests and vectors.
+- Added public Bit, BitBuffer, EntropyUtil, AdaptiveFrequencyModel, AnsFrequencyTable and ArithmeticCodingEngine helpers.
+- Populated shared fixture corpus, added decode-path fuzzer and lowered CMake requirement to 3.13.
 
 ## 0.6.0
 

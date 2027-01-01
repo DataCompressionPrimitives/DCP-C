@@ -50,7 +50,7 @@ DCP_DestroyBitOutput(output);
 
 ## Build and test
 
-Requirements: a C89 compiler, CMake 3.16+ for the modern build, and optionally `make`,
+Requirements: a C89 compiler, CMake 3.13+ for the modern build, and optionally `make`,
 `clang-format`, `clang-tidy`, `lcov`/`gcov`, Doxygen, CUDA/HIP and a DOS cross-compiler.
 
 ```bash
@@ -81,9 +81,9 @@ Installed packages use the canonical static archive names:
 Install from source and link the consumer example:
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/your/prefix
 cmake --build build
-cmake --install build --prefix /your/prefix
+cmake --build build --target install
 
 cc -I/your/prefix/include -std=c89 -pedantic -Wall -Wextra \
    examples/consumer/consumer.c -L/your/prefix/lib -ldcp -o consumer

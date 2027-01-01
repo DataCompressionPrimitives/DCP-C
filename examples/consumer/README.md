@@ -8,7 +8,7 @@ The library installs a single canonical static archive per platform:
 
 ## Unix / MinGW make example
 
-After installing the release archive or running `cmake --install build --prefix /your/prefix`:
+After installing the release archive or configuring with `-DCMAKE_INSTALL_PREFIX=/your/prefix` and running `cmake --build build --target install`:
 
 ```bash
 make -C examples/consumer PREFIX=/your/prefix
