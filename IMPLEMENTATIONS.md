@@ -44,8 +44,8 @@ the DCP reference surface and queued for the next porting phases.
 | Tries, symbol tables, MapSerDe, ObjectSerDe, TextCodec | Done |
 | Frame-of-Reference, ByteStreamSplit, ALP, FSST, RoaringBitmap, CRC, SHA-256 | Done |
 | FFT, DCT, DWT, MDCT, Hadamard, rank/select, wavelet tree, compressed queries | Done |
-| Specialized, graphics, audio, radio, lossy, latent/tensor families | Done |
-| Video prediction/filter primitives (Quadtree, IntraPredictor, MotionPredictor, LoopFilter) | Planned |
+| Specialized, graphics, video, audio, radio, lossy, latent/tensor families | Done |
+| Video prediction/filter primitives (Quadtree, IntraPredictor, MotionPredictor, LoopFilter) | Done |
 
 ## Tooling
 

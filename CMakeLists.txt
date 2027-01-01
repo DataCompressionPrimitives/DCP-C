@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.6.0 LANGUAGES C)
+project(DCP-C VERSION 0.7.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -184,6 +184,10 @@ set(DCP_SOURCES
     src/media/semrvq.c
     src/media/sinvoc.c
     src/media/xorfnt.c
+    src/spec/quad.c
+    src/spec/intra.c
+    src/spec/motion.c
+    src/spec/loopfil.c
 )
 
 if(DCP_STRICT_C89)
@@ -334,6 +338,11 @@ if(DCP_BUILD_TESTS)
     target_include_directories(mediatests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     dcp_set_warnings(mediatests)
     add_test(NAME mediatests COMMAND mediatests)
+
+    add_executable(videotests tests/video.c)
+    target_link_libraries(videotests PRIVATE DCP::dcp)
+    dcp_set_warnings(videotests)
+    add_test(NAME videotests COMMAND videotests)
 
 
 

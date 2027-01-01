@@ -153,11 +153,15 @@
 #include "gfx/vtexmip.h"
 #include "gfx/xordelta.h"
 #include "media/media.h"
+#include "spec/quad.h"
+#include "spec/intra.h"
+#include "spec/motion.h"
+#include "spec/loopfil.h"
 
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 6
+#define DCP_VERSION_MINOR 7
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.6.0"
+#define DCP_VERSION_STRING "0.7.0"
 
 DCP_BEGIN_EXTERN_C
 

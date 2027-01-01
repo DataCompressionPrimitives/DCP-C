@@ -2,6 +2,11 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.7.0
+
+- Added Quadtree, IntraPredictor, MotionPredictor and LoopFilter video primitives.
+- Completed the remaining Java reference primitive families with tests and vectors.
+
 ## 0.6.0
 
 - Added PPM, N-gram, ACB, CABAC, DMC, CTW and token arithmetic codecs.

@@ -4,7 +4,7 @@ CC = wcl
 CFLAGS = -bt=dos -ml -zq -w4 -Iinclude -Isrc
 LDFLAGS = -bt=dos -ml -zq
 
-LIB_OBJECTS = alloc.obj acb.obj ahuff.obj alp.obj ans.obj arith.obj bpe.obj brotli.obj bss.obj bwt.obj cabac.obj canon.obj chain.obj ctw.obj dcb.obj dcz.obj delta.obj dict.obj dmc.obj for.obj fsst.obj graph.obj huffman.obj ians.obj lz.obj lzw.obj mtf.obj ngram.obj ppm.obj range.obj rle.obj roaring.obj sdelta.obj shanfan.obj snappy.obj tans.obj token.obj tunstall.obj xform.obj zstd.obj array.obj iarray.obj sarray.obj vops.obj bshape.obj gslod.obj meshpage.obj mmindex.obj morton3d.obj octnorm.obj octxform.obj psd.obj qspline.obj shprobe.obj splatt.obj stquat.obj stqxform.obj texblk.obj vtexmip.obj xordelta.obj bitin.obj bitout.obj bytearr.obj metrics.obj stream.obj interlv.obj slurm.obj zziter.obj banding.obj bloomq.obj cluster.obj diffx.obj dimsamp.obj dynrange.obj eigsamp.obj exprng.obj fractal.obj groupq.obj hll.obj jlsketch.obj kvdelta.obj lossutil.obj matryq.obj orthblk.obj periodw.obj polyq.obj regress.obj scalarq.obj topkdel.obj ttpack.obj vecq.obj aprs91.obj facrvq.obj flmgrn.obj ft8crc.obj ft8ldpc.obj laplent.obj lathyp.obj latmod.obj latres.obj lattmp.obj mathutil.obj semrvq.obj sinvoc.obj xorfnt.obj map.obj obj.obj text.obj adaptive.obj bigdec.obj bigint.obj biguint.obj boldi.obj boolean.obj comma.obj decimal.obj edelta.obj gamma.obj omega.obj escape.obj evenrode.obj exp.obj fib.obj ggolomb.obj golomb.obj integer.obj leven.obj rice.obj startstp.obj taboo.obj unary.obj unsigned.obj varint.obj dcpmath.obj dct.obj dwt.obj fft.obj hadam.obj mdct.obj bgfind.obj cdchunk.obj colorfmt.obj evquad.obj keydec.obj percwgt.obj predflt.obj rollhash.obj shpbin.obj symplec.obj tscodec.obj wavegen.obj status.obj cquery.obj rsel.obj wave.obj strie.obj symbol.obj symiter.obj symmult.obj symseq.obj symtab.obj trie.obj crc.obj intutil.obj sha.obj version.obj
+LIB_OBJECTS = alloc.obj acb.obj ahuff.obj alp.obj ans.obj arith.obj bpe.obj brotli.obj bss.obj bwt.obj cabac.obj canon.obj chain.obj ctw.obj dcb.obj dcz.obj delta.obj dict.obj dmc.obj for.obj fsst.obj graph.obj huffman.obj ians.obj lz.obj lzw.obj mtf.obj ngram.obj ppm.obj range.obj rle.obj roaring.obj sdelta.obj shanfan.obj snappy.obj tans.obj token.obj tunstall.obj xform.obj zstd.obj array.obj iarray.obj sarray.obj vops.obj bshape.obj gslod.obj meshpage.obj mmindex.obj morton3d.obj octnorm.obj octxform.obj psd.obj qspline.obj shprobe.obj splatt.obj stquat.obj stqxform.obj texblk.obj vtexmip.obj xordelta.obj bitin.obj bitout.obj bytearr.obj metrics.obj stream.obj interlv.obj slurm.obj zziter.obj banding.obj bloomq.obj cluster.obj diffx.obj dimsamp.obj dynrange.obj eigsamp.obj exprng.obj fractal.obj groupq.obj hll.obj jlsketch.obj kvdelta.obj lossutil.obj matryq.obj orthblk.obj periodw.obj polyq.obj regress.obj scalarq.obj topkdel.obj ttpack.obj vecq.obj aprs91.obj facrvq.obj flmgrn.obj ft8crc.obj ft8ldpc.obj laplent.obj lathyp.obj latmod.obj latres.obj lattmp.obj mathutil.obj semrvq.obj sinvoc.obj xorfnt.obj map.obj obj.obj text.obj adaptive.obj bigdec.obj bigint.obj biguint.obj boldi.obj boolean.obj comma.obj decimal.obj edelta.obj gamma.obj omega.obj escape.obj evenrode.obj exp.obj fib.obj ggolomb.obj golomb.obj integer.obj leven.obj rice.obj startstp.obj taboo.obj unary.obj unsigned.obj varint.obj dcpmath.obj dct.obj dwt.obj fft.obj hadam.obj mdct.obj bgfind.obj cdchunk.obj colorfmt.obj evquad.obj intra.obj keydec.obj loopfil.obj motion.obj percwgt.obj predflt.obj quad.obj rollhash.obj shpbin.obj symplec.obj tscodec.obj wavegen.obj status.obj cquery.obj rsel.obj wave.obj strie.obj symbol.obj symiter.obj symmult.obj symseq.obj symtab.obj trie.obj crc.obj intutil.obj sha.obj version.obj
 
 all: DCP.LIB
 
@@ -440,13 +440,25 @@ colorfmt.obj: src/spec/colorfmt.c
 evquad.obj: src/spec/evquad.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
+intra.obj: src/spec/intra.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
 keydec.obj: src/spec/keydec.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+loopfil.obj: src/spec/loopfil.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+motion.obj: src/spec/motion.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 percwgt.obj: src/spec/percwgt.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 predflt.obj: src/spec/predflt.c
+	$(CC) $(CFLAGS) -c $< -fo=$@
+
+quad.obj: src/spec/quad.c
 	$(CC) $(CFLAGS) -c $< -fo=$@
 
 rollhash.obj: src/spec/rollhash.c

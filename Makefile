@@ -173,7 +173,11 @@ LIB_SOURCES = \
 	src/media/mathutil.c \
 	src/media/semrvq.c \
 	src/media/sinvoc.c \
-	src/media/xorfnt.c
+	src/media/xorfnt.c \
+	src/spec/quad.c \
+	src/spec/intra.c \
+	src/spec/motion.c \
+	src/spec/loopfil.c
 
 LIB_OBJECTS = $(LIB_SOURCES:src/%.c=$(BUILD_DIR)/%.o)
 

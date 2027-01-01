@@ -139,11 +139,11 @@ without Python.
 
 ## Release archives
 
-Each release archive extracts to a versioned folder such as `dcp-v0.6.0-windows-x64/` with a
+Each release archive extracts to a versioned folder such as `dcp-v0.7.0-windows-x64/` with a
 self-contained layout:
 
 ```text
-dcp-v0.6.0-linux-x86_64/
+dcp-v0.7.0-linux-x86_64/
   include/          public headers
   lib/              libdcp.a (Unix/MinGW) or DCP.LIB (Windows/DOS)
   docs/             generated HTML documentation
@@ -155,7 +155,7 @@ dcp-v0.6.0-linux-x86_64/
   LICENSE.md
 ```
 
-Release archives are named `dcp-v0.6.0-<os>-<arch>` for Linux x86_64, x86, aarch64, arm,
+Release archives are named `dcp-v0.7.0-<os>-<arch>` for Linux x86_64, x86, aarch64, arm,
 ppc64le, riscv32 and riscv64; macOS universal (x86_64 + arm64); Windows x64/x86/arm64; and DOS x86.
 
 ## Documentation
