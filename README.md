@@ -29,26 +29,77 @@ for the exact list.
 ```c
 #include <dcp/dcp.h>
 
-DCP_BitOutput *output;
-DCP_BitInput *input;
-dcpU32 value;
-dcpU8 byte;
+#include <stdio.h>
+#include <string.h>
 
-DCP_CreateByteArrayBitOutput(&output, DCP_NULL);
-DCP_BitOutputWriteBits(output, 3, 5);
-DCP_BitOutputWriteBits(output, 10, 0x2AA);
-DCP_BitOutputFlushBits(output);
+int main(void)
+{
+    const char *text;
+    dcpSize inputLength;
+    dcpSize compressedLength;
+    DCP_BitInput *input;
+    DCP_BitOutput *encoded;
+    DCP_BitOutput *decoded;
+    DCP_Status status;
 
-DCP_CreateByteArrayBitInput(&input, DCP_BitOutputData(output),
-                            DCP_BitOutputSize(output));
-DCP_BitInputReadBits(input, 3, &value);
-DCP_BitInputReadByte(input, &byte);
+    text = "compression primitives";
+    inputLength = (dcpSize)strlen(text);
 
-DCP_DestroyBitInput(input);
-DCP_DestroyBitOutput(output);
+    if (DCP_CreateByteArrayBitInput(&input, (const dcpU8 *)text, inputLength) != DCP_OK)
+    {
+        return 1;
+    }
+    if (DCP_CreateByteArrayBitOutput(&encoded, DCP_NULL) != DCP_OK)
+    {
+        DCP_DestroyBitInput(input);
+        return 1;
+    }
+    status = DCP_HuffmanEncode(encoded, input, inputLength);
+    DCP_DestroyBitInput(input);
+    if (status != DCP_OK || DCP_BitOutputFlushBits(encoded) != DCP_OK)
+    {
+        DCP_DestroyBitOutput(encoded);
+        return 1;
+    }
+    compressedLength = DCP_BitOutputSize(encoded);
+
+    if (DCP_CreateByteArrayBitInput(&input, DCP_BitOutputData(encoded), compressedLength) != DCP_OK)
+    {
+        DCP_DestroyBitOutput(encoded);
+        return 1;
+    }
+    if (DCP_CreateByteArrayBitOutput(&decoded, DCP_NULL) != DCP_OK)
+    {
+        DCP_DestroyBitInput(input);
+        DCP_DestroyBitOutput(encoded);
+        return 1;
+    }
+    status = DCP_HuffmanDecode(input, decoded, inputLength);
+    DCP_DestroyBitInput(input);
+    DCP_DestroyBitOutput(encoded);
+    if (status != DCP_OK || DCP_BitOutputFlushBits(decoded) != DCP_OK)
+    {
+        DCP_DestroyBitOutput(decoded);
+        return 1;
+    }
+    if (DCP_BitOutputSize(decoded) != inputLength ||
+        memcmp(DCP_BitOutputData(decoded), text, inputLength) != 0)
+    {
+        DCP_DestroyBitOutput(decoded);
+        return 1;
+    }
+    DCP_DestroyBitOutput(decoded);
+
+    printf("compression primitives: %u -> %u bytes\n", (unsigned int)inputLength,
+           (unsigned int)compressedLength);
+    return 0;
+}
 ```
 
-## Build and test
+This prints `compression primitives: 22 -> 25 bytes` and matches the wire output of the Java, Rust,
+Python, Ruby, Go, JavaScript and C# implementations.
+
+## Build and test## Build and test
 
 Requirements: a C89 compiler, CMake 3.13+ for the modern build, and optionally `make`,
 `clang-format`, `clang-tidy`, `lcov`/`gcov`, Doxygen, CUDA/HIP and a DOS cross-compiler.

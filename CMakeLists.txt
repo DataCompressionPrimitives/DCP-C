@@ -364,6 +364,10 @@ if(DCP_BUILD_EXAMPLES)
     target_link_libraries(dcpbasic PRIVATE DCP::dcp)
     dcp_set_warnings(dcpbasic)
 
+    add_executable(dcphuffman examples/huffman.c)
+    target_link_libraries(dcphuffman PRIVATE DCP::dcp)
+    dcp_set_warnings(dcphuffman)
+
     add_executable(dcpcodecs examples/codecs.c)
     target_link_libraries(dcpcodecs PRIVATE DCP::dcp)
     dcp_set_warnings(dcpcodecs)
