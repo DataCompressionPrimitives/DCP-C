@@ -4,9 +4,8 @@
 
 DCP_Status DCP_StreamDeltaEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSize inputLength)
 {
-    dcpU64 current;
-    dcpU64 previous;
-    dcpU64 difference;
+    dcpU8 current;
+    dcpU8 previous;
     dcpSize index;
     DCP_Status status;
 
@@ -17,13 +16,12 @@ DCP_Status DCP_StreamDeltaEncode(DCP_BitOutput *output, DCP_BitInput *input, dcp
     previous = 0;
     for (index = 0; index < inputLength; index++)
     {
-        status = DCP_BitInputReadBits64(input, 8, &current);
+        status = DCP_BitInputReadByte(input, &current);
         if (status != DCP_OK)
         {
             return status;
         }
-        difference = (current - previous) & 0xFF;
-        status = DCP_BitOutputWriteBits64(output, 8, difference);
+        status = DCP_BitOutputWriteByte(output, (dcpU8)(current - previous));
         if (status != DCP_OK)
         {
             return status;
@@ -35,8 +33,8 @@ DCP_Status DCP_StreamDeltaEncode(DCP_BitOutput *output, DCP_BitInput *input, dcp
 
 DCP_Status DCP_StreamDeltaDecode(DCP_BitInput *input, DCP_BitOutput *output, dcpSize outputLength)
 {
-    dcpU64 current;
-    dcpU64 previous;
+    dcpU8 current;
+    dcpU8 previous;
     dcpSize index;
     DCP_Status status;
 
@@ -47,13 +45,13 @@ DCP_Status DCP_StreamDeltaDecode(DCP_BitInput *input, DCP_BitOutput *output, dcp
     previous = 0;
     for (index = 0; index < outputLength; index++)
     {
-        status = DCP_BitInputReadBits64(input, 8, &current);
+        status = DCP_BitInputReadByte(input, &current);
         if (status != DCP_OK)
         {
             return status;
         }
-        previous = (previous + current) & 0xFF;
-        status = DCP_BitOutputWriteBits64(output, 8, previous);
+        previous = (dcpU8)(previous + current);
+        status = DCP_BitOutputWriteByte(output, previous);
         if (status != DCP_OK)
         {
             return status;

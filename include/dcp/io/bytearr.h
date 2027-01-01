@@ -13,8 +13,21 @@
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Creates a bit input over a caller-owned byte array.
+ * @param out Receives the created or decoded object on success.
+ * @param data Caller-owned byte array to read from.
+ * @param length Length of the byte array.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_API DCP_Status DCP_CreateByteArrayBitInput(DCP_BitInput **out, const dcpU8 *data,
                                                dcpSize length);
+/**
+ * @brief Creates a growable byte-array bit output.
+ * @param out Receives the new bit output.
+ * @param allocator Allocator to use; NULL selects the default allocator.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_API DCP_Status DCP_CreateByteArrayBitOutput(DCP_BitOutput **out,
                                                 const DCP_Allocator *allocator);
 

@@ -12,10 +12,31 @@
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Converts packed RGB bytes to YCbCr.
+ * @param rgb Input RGB bytes.
+ * @param rgbLength Number of RGB bytes.
+ * @param ycbcr Receives YCbCr bytes.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_API DCP_Status DCP_ColorFormatConvertorRgbToYcbcr(const dcpU8 *rgb, dcpSize rgbLength,
                                                       dcpU8 *ycbcr);
+/**
+ * @brief Converts packed YCbCr bytes to RGB.
+ * @param ycbcr Input YCbCr bytes.
+ * @param ycbcrLength Number of YCbCr bytes.
+ * @param rgb Receives RGB bytes.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_API DCP_Status DCP_ColorFormatConvertorYcbcrToRgb(const dcpU8 *ycbcr, dcpSize ycbcrLength,
                                                       dcpU8 *rgb);
+/**
+ * @brief Converts packed RGB bytes to grayscale.
+ * @param rgb Input RGB bytes.
+ * @param rgbLength Number of RGB bytes.
+ * @param grayscale Receives grayscale bytes.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_API DCP_Status DCP_ColorFormatConvertorRgbToGrayscale(const dcpU8 *rgb, dcpSize rgbLength,
                                                           dcpU8 *grayscale);
 

@@ -21,25 +21,95 @@ DCP_BEGIN_EXTERN_C
  * exactly reversible.  Double-precision forms use the local math helpers
  * (no libm dependency); CDF 9/7 round trips are within about 1e-12.
  */
+/**
+ * @brief Applies one level of the Haar wavelet transform.
+ * @param input Input signal values.
+ * @param output Receives packed approximation and detail coefficients.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformHaarForward(const double *input, double *output,
                                                    dcpSize length);
+/**
+ * @brief Applies the inverse Haar wavelet transform.
+ * @param input Packed wavelet coefficients.
+ * @param output Receives reconstructed values.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformHaarInverse(const double *input, double *output,
                                                    dcpSize length);
+/**
+ * @brief Applies one level of the LeGall 5/3 lifting transform.
+ * @param input Input signal values.
+ * @param output Receives packed coefficients.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformLift53Forward(const double *input, double *output,
                                                      dcpSize length);
+/**
+ * @brief Applies the inverse LeGall 5/3 lifting transform.
+ * @param input Packed wavelet coefficients.
+ * @param output Receives reconstructed values.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformLift53Inverse(const double *input, double *output,
                                                      dcpSize length);
+/**
+ * @brief Applies one level of the CDF 9/7 lifting transform.
+ * @param input Input signal values.
+ * @param output Receives packed coefficients.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformLift97Forward(const double *input, double *output,
                                                      dcpSize length);
+/**
+ * @brief Applies the inverse CDF 9/7 lifting transform.
+ * @param input Packed wavelet coefficients.
+ * @param output Receives reconstructed values.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformLift97Inverse(const double *input, double *output,
                                                      dcpSize length);
 
+/**
+ * @brief Applies the integer Haar wavelet transform.
+ * @param input Input integer signal values.
+ * @param output Receives packed integer coefficients.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformHaarForwardInt(const dcpI32 *input, dcpI32 *output,
                                                       dcpSize length);
+/**
+ * @brief Applies the inverse integer Haar wavelet transform.
+ * @param input Packed integer coefficients.
+ * @param output Receives reconstructed integer values.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformHaarInverseInt(const dcpI32 *input, dcpI32 *output,
                                                       dcpSize length);
+/**
+ * @brief Applies the integer LeGall 5/3 lifting transform.
+ * @param input Input integer signal values.
+ * @param output Receives packed integer coefficients.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformLift53ForwardInt(const dcpI32 *input, dcpI32 *output,
                                                         dcpSize length);
+/**
+ * @brief Applies the inverse integer LeGall 5/3 lifting transform.
+ * @param input Packed integer coefficients.
+ * @param output Receives reconstructed integer values.
+ * @param length Number of values.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_DiscreteWaveletTransformLift53InverseInt(const dcpI32 *input, dcpI32 *output,
                                                         dcpSize length);
 

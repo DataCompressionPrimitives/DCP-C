@@ -2,6 +2,17 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 0.9.0
+
+- Added Morse, Varicode, Smaz and VariableName codecs plus prefix/match/dictionary helpers.
+- Added declaration-level Doxygen documentation across public headers.
+- Expanded Swift and Zig integration checks to Huffman and fixtures.
+- Added CUDA/HIP device test programs and compile-only CI checks.
+- Raised coverage floors to 83% line / 70% branch.
+- Added C fast paths for bit I/O, delta, RLE, MTF and stream codecs.
+- Added shareable MTF helpers, portable device/OpenMP macros and a warp-cooperative CUDA MTF benchmark (about 4 GB/s on the reference GPU).
+- Simplified the Unix and DOS makefiles; verified DOS builds with Open Watcom wmake inference rules and the DOS consumer example.
+
 ## 0.8.0
 
 - Ported the full Java example suite to C examples.

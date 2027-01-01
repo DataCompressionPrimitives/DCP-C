@@ -38,12 +38,8 @@ dcpBool dcpBitInputRefill(DCP_BitInput *input)
     return DCP_TRUE;
 }
 
-DCP_Status DCP_BitInputReadBit(DCP_BitInput *input, dcpU8 *bit)
+static DCP_Status dcpBitInputReadBitFast(DCP_BitInput *input, dcpU8 *bit)
 {
-    if (input == DCP_NULL || bit == DCP_NULL)
-    {
-        return DCP_ERROR_INVALID_ARGUMENT;
-    }
     if (input->mask == 0)
     {
         if (!dcpBitInputRefill(input))
@@ -55,6 +51,15 @@ DCP_Status DCP_BitInputReadBit(DCP_BitInput *input, dcpU8 *bit)
     input->mask >>= 1;
     input->bitsRead++;
     return DCP_OK;
+}
+
+DCP_Status DCP_BitInputReadBit(DCP_BitInput *input, dcpU8 *bit)
+{
+    if (input == DCP_NULL || bit == DCP_NULL)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+    return dcpBitInputReadBitFast(input, bit);
 }
 
 DCP_Status DCP_BitInputReadBits(DCP_BitInput *input, dcpU32 count, dcpU32 *value)
@@ -72,7 +77,7 @@ DCP_Status DCP_BitInputReadBits(DCP_BitInput *input, dcpU32 count, dcpU32 *value
     result = 0;
     for (index = 0; index < count; index++)
     {
-        status = DCP_BitInputReadBit(input, &bit);
+        status = dcpBitInputReadBitFast(input, &bit);
         if (status != DCP_OK)
         {
             return status;
@@ -88,17 +93,41 @@ DCP_Status DCP_BitInputReadBits64(DCP_BitInput *input, dcpU32 count, dcpU64 *val
     dcpU64 result;
     dcpU32 index;
     dcpU8 bit;
+    dcpSize byteCount;
     DCP_Status status;
 
     if (input == DCP_NULL || value == DCP_NULL || count > 64)
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
+    if (count == 0)
+    {
+        *value = 0;
+        return DCP_OK;
+    }
+    if (input->mask == 0 && input->kind == DCP_BIT_INPUT_BYTE_ARRAY && (count & 7U) == 0)
+    {
+        byteCount = (dcpSize)(count >> 3);
+        if (byteCount > input->end - input->position)
+        {
+            return DCP_ERROR_TRUNCATED_INPUT;
+        }
+        result = 0;
+        for (index = 0; index < byteCount; index++)
+        {
+            result = (result << 8) | (dcpU64)input->data[input->position + index];
+        }
+        input->position += byteCount;
+        input->bytesRead += (dcpU64)byteCount;
+        input->bitsRead += (dcpU64)count;
+        *value = result;
+        return DCP_OK;
+    }
 
     result = 0;
     for (index = 0; index < count; index++)
     {
-        status = DCP_BitInputReadBit(input, &bit);
+        status = dcpBitInputReadBitFast(input, &bit);
         if (status != DCP_OK)
         {
             return status;
@@ -137,7 +166,7 @@ DCP_Status DCP_BitInputReadByte(DCP_BitInput *input, dcpU8 *value)
     result = 0;
     for (index = 0; index < 8; index++)
     {
-        status = DCP_BitInputReadBit(input, &bit);
+        status = dcpBitInputReadBitFast(input, &bit);
         if (status != DCP_OK)
         {
             return status;

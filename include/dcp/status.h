@@ -11,6 +11,9 @@
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Status codes returned by DCP-C functions.
+ */
 typedef enum DCP_Status
 {
     DCP_OK = 0,
@@ -24,6 +27,11 @@ typedef enum DCP_Status
     DCP_ERROR_INTERNAL = 8
 } DCP_Status;
 
+/**
+ * @brief Returns a human-readable name for a status code.
+ * @param status Status code to describe.
+ * @return Pointer to a static human-readable status string.
+ */
 DCP_API const char *DCP_StatusString(DCP_Status status);
 
 DCP_END_EXTERN_C

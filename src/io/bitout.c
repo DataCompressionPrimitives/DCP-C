@@ -2,18 +2,22 @@
 
 #include "../internal/bitio.h"
 
-DCP_Status dcpBitOutputAppendByte(DCP_BitOutput *output, dcpU8 value)
+static DCP_Status dcpBitOutputEnsure(DCP_BitOutput *output, dcpSize additional)
 {
     dcpU8 *next;
     dcpSize newCapacity;
     dcpSize index;
     dcpSize required;
 
-    if (output->length == (dcpSize)-1)
+    if (additional == 0)
+    {
+        return DCP_OK;
+    }
+    if (additional > (dcpSize)-1 - output->length)
     {
         return DCP_ERROR_OVERFLOW;
     }
-    required = output->length + 1;
+    required = output->length + additional;
     if (required > output->capacity)
     {
         newCapacity = output->capacity == 0 ? (dcpSize)256 : output->capacity;
@@ -42,20 +46,27 @@ DCP_Status dcpBitOutputAppendByte(DCP_BitOutput *output, dcpU8 value)
         output->buffer = next;
         output->capacity = newCapacity;
     }
+    return DCP_OK;
+}
 
+DCP_Status dcpBitOutputAppendByte(DCP_BitOutput *output, dcpU8 value)
+{
+    DCP_Status status;
+
+    status = dcpBitOutputEnsure(output, 1);
+    if (status != DCP_OK)
+    {
+        return status;
+    }
     output->buffer[output->length] = value;
     output->length++;
     return DCP_OK;
 }
 
-DCP_Status DCP_BitOutputWriteBit(DCP_BitOutput *output, dcpU8 bit)
+static DCP_Status dcpBitOutputWriteBitFast(DCP_BitOutput *output, dcpU8 bit)
 {
     DCP_Status status;
 
-    if (output == DCP_NULL || bit > 1)
-    {
-        return DCP_ERROR_INVALID_ARGUMENT;
-    }
     if (bit != 0)
     {
         output->current = (dcpU8)(output->current | output->mask);
@@ -76,38 +87,58 @@ DCP_Status DCP_BitOutputWriteBit(DCP_BitOutput *output, dcpU8 bit)
     return DCP_OK;
 }
 
+DCP_Status DCP_BitOutputWriteBit(DCP_BitOutput *output, dcpU8 bit)
+{
+    if (output == DCP_NULL || bit > 1)
+    {
+        return DCP_ERROR_INVALID_ARGUMENT;
+    }
+    return dcpBitOutputWriteBitFast(output, bit);
+}
+
 DCP_Status DCP_BitOutputWriteBits(DCP_BitOutput *output, dcpU32 count, dcpU32 value)
 {
-    dcpU32 index;
-    DCP_Status status;
-
     if (output == DCP_NULL || count > 32)
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    for (index = count; index > 0; index--)
-    {
-        status = DCP_BitOutputWriteBit(output, (dcpU8)((value >> (index - 1)) & 1U));
-        if (status != DCP_OK)
-        {
-            return status;
-        }
-    }
-    return DCP_OK;
+    return DCP_BitOutputWriteBits64(output, count, (dcpU64)value);
 }
 
 DCP_Status DCP_BitOutputWriteBits64(DCP_BitOutput *output, dcpU32 count, dcpU64 value)
 {
     dcpU32 index;
+    dcpSize byteCount;
     DCP_Status status;
 
     if (output == DCP_NULL || count > 64)
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
+    if (count == 0)
+    {
+        return DCP_OK;
+    }
+    if (output->mask == 0x80 && (count & 7U) == 0)
+    {
+        byteCount = (dcpSize)(count >> 3);
+        status = dcpBitOutputEnsure(output, byteCount);
+        if (status != DCP_OK)
+        {
+            return status;
+        }
+        for (index = (dcpU32)byteCount; index > 0; index--)
+        {
+            output->buffer[output->length] = (dcpU8)((value >> ((index - 1U) * 8U)) & (dcpU64)0xFF);
+            output->length++;
+        }
+        output->bytesWritten += (dcpU64)byteCount;
+        output->bitsWritten += (dcpU64)count;
+        return DCP_OK;
+    }
     for (index = count; index > 0; index--)
     {
-        status = DCP_BitOutputWriteBit(output, (dcpU8)((value >> (index - 1)) & (dcpU64)1));
+        status = dcpBitOutputWriteBitFast(output, (dcpU8)((value >> (index - 1)) & (dcpU64)1));
         if (status != DCP_OK)
         {
             return status;
@@ -127,18 +158,20 @@ DCP_Status DCP_BitOutputWriteByte(DCP_BitOutput *output, dcpU8 value)
     }
     if (output->mask == 0x80)
     {
-        status = dcpBitOutputAppendByte(output, value);
+        status = dcpBitOutputEnsure(output, 1);
         if (status != DCP_OK)
         {
             return status;
         }
+        output->buffer[output->length] = value;
+        output->length++;
         output->bytesWritten++;
         output->bitsWritten += 8;
         return DCP_OK;
     }
     for (index = 8; index > 0; index--)
     {
-        status = DCP_BitOutputWriteBit(output, (dcpU8)((value >> (index - 1)) & 1U));
+        status = dcpBitOutputWriteBitFast(output, (dcpU8)((value >> (index - 1)) & 1U));
         if (status != DCP_OK)
         {
             return status;
@@ -164,14 +197,16 @@ DCP_Status DCP_BitOutputWriteBytes(DCP_BitOutput *output, const dcpU8 *source, d
 
     if (output->mask == 0x80)
     {
+        status = dcpBitOutputEnsure(output, length);
+        if (status != DCP_OK)
+        {
+            return status;
+        }
         for (index = 0; index < length; index++)
         {
-            status = dcpBitOutputAppendByte(output, source[index]);
-            if (status != DCP_OK)
-            {
-                return status;
-            }
+            output->buffer[output->length + index] = source[index];
         }
+        output->length += length;
         output->bytesWritten += (dcpU64)length;
         output->bitsWritten += (dcpU64)length * 8;
         return DCP_OK;

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DCP-C VERSION 0.8.0 LANGUAGES C)
+project(DCP-C VERSION 0.9.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -116,6 +116,13 @@ set(DCP_SOURCES
     src/codes/ngram.c
     src/codes/ppm.c
     src/codes/token.c
+    src/codes/morse.c
+    src/codes/varicod.c
+    src/codes/smaz.c
+    src/codes/varname.c
+    src/codes/prefix.c
+    src/codes/match.c
+    src/codes/dictsup.c
     src/spec/bgfind.c
     src/spec/cdchunk.c
     src/spec/colorfmt.c
@@ -360,6 +367,11 @@ if(DCP_BUILD_TESTS)
     target_compile_definitions(fixturetests PRIVATE DCP_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
     dcp_set_warnings(fixturetests)
     add_test(NAME fixturetests COMMAND fixturetests)
+
+    add_executable(symcodectests tests/symcodec.c)
+    target_link_libraries(symcodectests PRIVATE DCP::dcp)
+    dcp_set_warnings(symcodectests)
+    add_test(NAME symcodectests COMMAND symcodectests)
 
 
 

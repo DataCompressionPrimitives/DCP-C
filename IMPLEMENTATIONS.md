@@ -43,6 +43,7 @@ the DCP reference surface and queued for the next porting phases.
 | RLE, MTF, Delta, Stream Delta | Done |
 | Huffman, Canonical Huffman, Shannon-Fano, Tunstall | Done |
 | BWT, LZ77, LZW, BPE | Done |
+| Morse, Varicode, Smaz, VariableName, Prefix support, LZ77 match finder, dictionary support | Done |
 | Snappy, Zstandard subset, Brotli-style LZ77, DCB/DCZ shared dictionary | Done |
 | Arithmetic, Range, ANS, interleaved ANS, tANS, Adaptive Huffman | Done |
 | PPM, N-gram, ACB, CABAC, DMC, CTW, token arithmetic | Done |

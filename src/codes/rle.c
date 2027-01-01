@@ -2,11 +2,11 @@
 
 #include "internal/intutil.h"
 
-static DCP_Status dcpRunLengthEmit(DCP_BitOutput *output, dcpU64 symbol, dcpU64 runLength)
+static DCP_Status dcpRunLengthEmit(DCP_BitOutput *output, dcpU8 symbol, dcpU64 runLength)
 {
     DCP_Status status;
 
-    status = DCP_BitOutputWriteBits64(output, 8, symbol);
+    status = DCP_BitOutputWriteByte(output, symbol);
     if (status != DCP_OK)
     {
         return status;
@@ -16,8 +16,8 @@ static DCP_Status dcpRunLengthEmit(DCP_BitOutput *output, dcpU64 symbol, dcpU64 
 
 DCP_Status DCP_RunLengthEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSize inputLength)
 {
-    dcpU64 currentSymbol;
-    dcpU64 nextSymbol;
+    dcpU8 currentSymbol;
+    dcpU8 nextSymbol;
     dcpU64 runLength;
     dcpSize remaining;
     DCP_Status status;
@@ -30,7 +30,7 @@ DCP_Status DCP_RunLengthEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSi
     {
         return DCP_OK;
     }
-    status = DCP_BitInputReadBits64(input, 8, &currentSymbol);
+    status = DCP_BitInputReadByte(input, &currentSymbol);
     if (status != DCP_OK)
     {
         return status;
@@ -39,7 +39,7 @@ DCP_Status DCP_RunLengthEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSi
     remaining = inputLength - 1;
     while (remaining > 0)
     {
-        status = DCP_BitInputReadBits64(input, 8, &nextSymbol);
+        status = DCP_BitInputReadByte(input, &nextSymbol);
         if (status != DCP_OK)
         {
             return status;
@@ -65,9 +65,12 @@ DCP_Status DCP_RunLengthEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSi
 
 DCP_Status DCP_RunLengthDecode(DCP_BitInput *input, DCP_BitOutput *output, dcpSize outputLength)
 {
-    dcpU64 symbol;
+    dcpU8 symbol;
+    dcpU8 chunk[256];
     dcpU64 runLength;
-    dcpU64 index;
+    dcpU64 remaining;
+    dcpSize chunkLength;
+    dcpSize index;
     dcpSize produced;
     DCP_Status status;
 
@@ -78,7 +81,7 @@ DCP_Status DCP_RunLengthDecode(DCP_BitInput *input, DCP_BitOutput *output, dcpSi
     produced = 0;
     while (produced < outputLength)
     {
-        status = DCP_BitInputReadBits64(input, 8, &symbol);
+        status = DCP_BitInputReadByte(input, &symbol);
         if (status != DCP_OK)
         {
             return status;
@@ -96,13 +99,20 @@ DCP_Status DCP_RunLengthDecode(DCP_BitInput *input, DCP_BitOutput *output, dcpSi
         {
             return DCP_ERROR_MALFORMED_INPUT;
         }
-        for (index = 0; index < runLength; index++)
+        for (index = 0; index < 256U; index++)
         {
-            status = DCP_BitOutputWriteBits64(output, 8, symbol);
+            chunk[index] = symbol;
+        }
+        remaining = runLength;
+        while (remaining > 0)
+        {
+            chunkLength = remaining > 256U ? 256U : (dcpSize)remaining;
+            status = DCP_BitOutputWriteBytes(output, chunk, chunkLength);
             if (status != DCP_OK)
             {
                 return status;
             }
+            remaining -= (dcpU64)chunkLength;
         }
         produced += (dcpSize)runLength;
     }

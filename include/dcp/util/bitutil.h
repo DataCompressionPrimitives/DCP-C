@@ -11,6 +11,10 @@
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Returns a low-bit mask with the given number of one bits.
+ * @param bitCount Number of low one bits in the mask.
+ */
 DCP_HOST_DEVICE DCP_INLINE dcpU8 DCP_BitUtilMask(dcpU32 bitCount)
 {
     if (bitCount == 0)
@@ -24,6 +28,10 @@ DCP_HOST_DEVICE DCP_INLINE dcpU8 DCP_BitUtilMask(dcpU32 bitCount)
     return (dcpU8)((1U << bitCount) - 1U);
 }
 
+/**
+ * @brief Reverses the bit order of an 8-bit value.
+ * @param value Byte whose bits are reversed.
+ */
 DCP_HOST_DEVICE DCP_INLINE dcpU32 DCP_BitUtilReverse8(dcpU8 value)
 {
     dcpU32 result;

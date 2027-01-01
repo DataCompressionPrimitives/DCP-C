@@ -20,8 +20,24 @@ DCP_BEGIN_EXTERN_C
  * (12 bytes); each packed normal is a big-endian 32-bit integer (4 bytes).
  * count is the number of normals; bitsPerComponent must be 2..15.
  */
+/**
+ * @brief Streams float normals into packed octahedral normals.
+ * @param output Destination bit output.
+ * @param input Source bit input.
+ * @param count Number of normals to transform.
+ * @param bitsPerComponent Bits per quantized component.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_OctahedralNormalTransformForward(DCP_BitOutput *output, DCP_BitInput *input,
                                                 dcpU64 count, dcpU32 bitsPerComponent);
+/**
+ * @brief Streams packed octahedral normals into float normals.
+ * @param output Destination bit output.
+ * @param input Source bit input.
+ * @param count Number of normals to transform.
+ * @param bitsPerComponent Bits per quantized component.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_OctahedralNormalTransformInverse(DCP_BitOutput *output, DCP_BitInput *input,
                                                 dcpU64 count, dcpU32 bitsPerComponent);
 

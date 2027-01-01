@@ -20,8 +20,22 @@ DCP_BEGIN_EXTERN_C
  * IEEE-754 floats (16 bytes, order x, y, z, w); each packed quaternion is
  * one big-endian 32-bit integer (4 bytes).  count is the quaternion count.
  */
+/**
+ * @brief Streams float quaternions into packed smallest-three values.
+ * @param output Destination bit output.
+ * @param input Source bit input.
+ * @param count Number of quaternions to transform.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_SmallestThreeQuaternionTransformForward(DCP_BitOutput *output, DCP_BitInput *input,
                                                        dcpU64 count);
+/**
+ * @brief Streams packed smallest-three values into float quaternions.
+ * @param output Destination bit output.
+ * @param input Source bit input.
+ * @param count Number of quaternions to transform.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_SmallestThreeQuaternionTransformInverse(DCP_BitOutput *output, DCP_BitInput *input,
                                                        dcpU64 count);
 

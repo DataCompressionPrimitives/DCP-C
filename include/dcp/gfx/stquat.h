@@ -12,6 +12,9 @@
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Number of bits per stored smallest-three quaternion component.
+ */
 #define DCP_SMALLEST_THREE_COMPONENT_BITS 10
 
 /*!
@@ -21,7 +24,22 @@ DCP_BEGIN_EXTERN_C
  * is non-negative; the omitted component is reconstructed as
  * sqrt(max(0, 1 - sum of squares)).  This mirrors the Java reference.
  */
+/**
+ * @brief Packs a quaternion using the smallest-three encoding.
+ * @param x Quaternion x component.
+ * @param y Quaternion y component.
+ * @param z Quaternion z component.
+ * @param w Quaternion w component.
+ * @param packed Receives the packed value.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_SmallestThreeQuaternionPack(float x, float y, float z, float w, dcpU32 *packed);
+/**
+ * @brief Unpacks a smallest-three encoded quaternion.
+ * @param packed Packed smallest-three value.
+ * @param quaternion Receives the four components in x, y, z, w order.
+ * @return DCP_OK on success, or a DCP_Status error code.
+ */
 DCP_Status DCP_SmallestThreeQuaternionUnpack(dcpU32 packed, float quaternion[4]);
 
 DCP_END_EXTERN_C

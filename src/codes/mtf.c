@@ -1,49 +1,12 @@
 #include "dcp/codes/mtf.h"
 
-#include "internal/intutil.h"
-
-static void dcpMoveToFrontInitialize(dcpU8 *list)
-{
-    dcpU32 index;
-
-    for (index = 0; index < 256; index++)
-    {
-        list[index] = (dcpU8)index;
-    }
-}
-
-static dcpU32 dcpMoveToFrontFind(const dcpU8 *list, dcpU8 symbol)
-{
-    dcpU32 index;
-
-    for (index = 0; index < 256; index++)
-    {
-        if (list[index] == symbol)
-        {
-            return index;
-        }
-    }
-    return 0;
-}
-
-static void dcpMoveToFrontApply(dcpU8 *list, dcpU32 position)
-{
-    dcpU8 symbol;
-    dcpU32 index;
-
-    symbol = list[position];
-    for (index = position; index > 0; index--)
-    {
-        list[index] = list[index - 1];
-    }
-    list[0] = symbol;
-}
+#include "dcp/util/mtfutil.h"
 
 DCP_Status DCP_MoveToFrontEncode(DCP_BitOutput *output, DCP_BitInput *input, dcpSize inputLength)
 {
     dcpU8 list[256];
-    dcpU64 symbol;
-    dcpU32 position;
+    dcpU8 positions[256];
+    dcpU8 symbol;
     dcpSize index;
     DCP_Status status;
 
@@ -51,21 +14,19 @@ DCP_Status DCP_MoveToFrontEncode(DCP_BitOutput *output, DCP_BitInput *input, dcp
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    dcpMoveToFrontInitialize(list);
+    DCP_MtfReset(list, positions);
     for (index = 0; index < inputLength; index++)
     {
-        status = DCP_BitInputReadBits64(input, 8, &symbol);
+        status = DCP_BitInputReadByte(input, &symbol);
         if (status != DCP_OK)
         {
             return status;
         }
-        position = dcpMoveToFrontFind(list, (dcpU8)symbol);
-        status = DCP_BitOutputWriteBits64(output, 8, (dcpU64)position);
+        status = DCP_BitOutputWriteByte(output, DCP_MtfEncodeSymbol(list, positions, symbol));
         if (status != DCP_OK)
         {
             return status;
         }
-        dcpMoveToFrontApply(list, position);
     }
     return DCP_OK;
 }
@@ -73,7 +34,7 @@ DCP_Status DCP_MoveToFrontEncode(DCP_BitOutput *output, DCP_BitInput *input, dcp
 DCP_Status DCP_MoveToFrontDecode(DCP_BitInput *input, DCP_BitOutput *output, dcpSize outputLength)
 {
     dcpU8 list[256];
-    dcpU64 position;
+    dcpU8 position;
     dcpSize index;
     DCP_Status status;
 
@@ -81,20 +42,19 @@ DCP_Status DCP_MoveToFrontDecode(DCP_BitInput *input, DCP_BitOutput *output, dcp
     {
         return DCP_ERROR_INVALID_ARGUMENT;
     }
-    dcpMoveToFrontInitialize(list);
+    DCP_MtfReset(list, DCP_NULL);
     for (index = 0; index < outputLength; index++)
     {
-        status = DCP_BitInputReadBits64(input, 8, &position);
+        status = DCP_BitInputReadByte(input, &position);
         if (status != DCP_OK)
         {
             return status;
         }
-        status = DCP_BitOutputWriteBits64(output, 8, (dcpU64)list[position]);
+        status = DCP_BitOutputWriteByte(output, DCP_MtfDecodeSymbol(list, position));
         if (status != DCP_OK)
         {
             return status;
         }
-        dcpMoveToFrontApply(list, (dcpU32)position);
     }
     return DCP_OK;
 }

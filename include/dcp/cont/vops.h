@@ -14,6 +14,9 @@
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Callbacks for reading, writing, copying and comparing stored values.
+ */
 typedef struct DCP_ValueOps
 {
     void *userData;

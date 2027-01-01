@@ -154,6 +154,7 @@
 #include "util/crc.h"
 #include "util/sha.h"
 #include "util/entropy.h"
+#include "util/mtfutil.h"
 #include "bit/bit.h"
 #include "bit/bitbuf.h"
 #include "entropy/afmodel.h"
@@ -195,6 +196,13 @@
 #include "codes/cabac.h"
 #include "codes/dmc.h"
 #include "codes/ctw.h"
+#include "codes/morse.h"
+#include "codes/varicod.h"
+#include "codes/smaz.h"
+#include "codes/varname.h"
+#include "codes/prefix.h"
+#include "codes/match.h"
+#include "codes/dictsup.h"
 #include "codes/token.h"
 #include "spec/bgfind.h"
 #include "spec/cdchunk.h"
@@ -255,13 +263,29 @@
 #include "spec/motion.h"
 #include "spec/loopfil.h"
 
+/**
+ * @brief Major version number.
+ */
 #define DCP_VERSION_MAJOR 0
-#define DCP_VERSION_MINOR 8
+/**
+ * @brief Minor version number.
+ */
+#define DCP_VERSION_MINOR 9
+/**
+ * @brief Patch version number.
+ */
 #define DCP_VERSION_PATCH 0
-#define DCP_VERSION_STRING "0.8.0"
+/**
+ * @brief Version string constant.
+ */
+#define DCP_VERSION_STRING "0.9.0"
 
 DCP_BEGIN_EXTERN_C
 
+/**
+ * @brief Returns the DCP-C version string.
+ * @return Pointer to the static version string.
+ */
 DCP_API const char *DCP_VersionString(void);
 
 DCP_END_EXTERN_C
