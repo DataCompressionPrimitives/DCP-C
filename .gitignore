@@ -15,6 +15,7 @@ stage*/
 consumer-build/
 examples/consumer/consumer
 examples/consumer/consumer.exe
+examples/zig/dcp.zig
 *.zip
 dist/
 dcp-v*/

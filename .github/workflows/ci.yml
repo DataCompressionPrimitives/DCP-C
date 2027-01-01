@@ -236,7 +236,7 @@ jobs:
           ./build/fuzzdec -max_total_time=10 -runs=10000
 
   zig:
-    name: Zig native consumer
+    name: Zig 0.14 @cImport consumer
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -254,6 +254,28 @@ jobs:
         run: |
           zig build-exe examples/zig/main.zig -I"$PWD/stage/include" -L"$PWD/stage/lib" -ldcp -lc -O ReleaseSafe -femit-bin=dcp-zig
           ./dcp-zig
+
+  zig-translate-c:
+    name: Zig 0.17 translate-c consumer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Zig 0.17.1
+        run: |
+          curl -L -o zig.tar.xz https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
+          tar -xJf zig.tar.xz
+          echo "$PWD/zig-x86_64-linux-0.17.1" >> "$GITHUB_PATH"
+      - name: Build and install DCP-C
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/stage"
+          cmake --build build --parallel
+          cmake --build build --target install
+      - name: Translate header and run Zig consumer
+        run: |
+          zig translate-c -I"$PWD/stage/include" "$PWD/stage/include/dcp/dcp.h" > examples/zig/dcp.zig
+          zig build-exe examples/zig/main_translate.zig -L"$PWD/stage/lib" -ldcp -lc -O ReleaseSafe -femit-bin=dcp-zig-translate
+          ./dcp-zig-translate
+          rm -f examples/zig/dcp.zig
 
   swift:
     name: Swift native consumer

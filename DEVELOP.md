@@ -400,8 +400,9 @@ oversized counts and allocations before allocating, and must never read past the
 The repository keeps developer tooling minimal and C-first:
 
 - `tools/covcheck.c` parses lcov data and enforces line/branch coverage floors without Python.
-- `examples/zig/main.zig` uses Zig `@cImport` and links `libdcp.a`; CI installs Zig, builds, links and
-  runs it.
+- `examples/zig/checks.zig` holds the shared Zig integration checks; `examples/zig/main.zig` uses Zig
+  0.14 `@cImport`, while `examples/zig/main_translate.zig` imports the `zig translate-c` output for
+  Zig 0.17+. CI runs both the pinned 0.14.1 consumer and the 0.17.1 translate-c consumer.
 - `examples/swift/{main.swift,shim.h,module.modulemap}` exposes `dcp/dcp.h` as a Swift module linked
   against `libdcp.a`; macOS CI builds and runs it.
 - `tests/cuda.cu` and `tests/hip.cpp` call the C API from host code and link `libdcp.a`; CI builds
@@ -444,7 +445,7 @@ All documentation updates happen in the same commit as the code change.
 - 32-bit DOS DJGPP cross-compile
 - CUDA `nvcc` host/device compile and link smoke in the NVIDIA CUDA devel image
 - HIP `hipcc` host/device compile and link smoke in the ROCm devel image
-- Zig `@cImport` native consumer linked against `libdcp.a`
+- Zig 0.14 `@cImport` and Zig 0.17 `translate-c` native consumers linked against `libdcp.a`
 - Swift module-map native consumer linked against `libdcp.a`
 
 `.github/workflows/release.yml` is tag-driven (`v*.*.*`):

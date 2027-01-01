@@ -2,6 +2,13 @@
 
 All notable changes to DCP-C are documented in this file.
 
+## 1.0.0
+
+- Stable 1.0 release of the complete C89 library, public API and multi-platform packages.
+- Added Zig 0.17 `translate-c` consumer CI alongside the Zig 0.14 `@cImport` consumer.
+- Documented both Zig integration paths and added Swift consumer verification on Windows.
+- Verified the full build, tests, installed consumers and DOS, Linux, macOS and Windows packages.
+
 ## 0.9.0
 
 - Added Morse, Varicode, Smaz and VariableName codecs plus prefix/match/dictionary helpers.

@@ -1,4 +1,4 @@
-# Data Compression Primitives (DCP) for C
+﻿# Data Compression Primitives (DCP) for C
 
 [![CI](https://github.com/DataCompressionPrimitives/DCP-C/actions/workflows/ci.yml/badge.svg)](https://github.com/DataCompressionPrimitives/DCP-C/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://datacompressionprimitives.github.io/DCP-C/license.html)
@@ -99,7 +99,7 @@ int main(void)
 This prints `compression primitives: 22 -> 25 bytes` and matches the wire output of the Java, Rust,
 Python, Ruby, Go, JavaScript and C# implementations.
 
-## Build and test## Build and test
+## Build and test
 
 Requirements: a C89 compiler, CMake 3.13+ for the modern build, and optionally `make`,
 `clang-format`, `clang-tidy`, `lcov`/`gcov`, Doxygen, CUDA/HIP and a DOS cross-compiler.
@@ -159,8 +159,12 @@ The installed C library can be called from other languages without wrappers. Smo
 against `libdcp.a` while Zig and Swift import the public `dcp/dcp.h` facade.
 
 ```bash
-# Zig
+# Zig 0.14 (@cImport)
 zig build-exe examples/zig/main.zig -I/your/prefix/include -L/your/prefix/lib -ldcp -lc
+
+# Zig 0.17+ (translate-c)
+zig translate-c -I/your/prefix/include /your/prefix/include/dcp/dcp.h > examples/zig/dcp.zig
+zig build-exe examples/zig/main_translate.zig -L/your/prefix/lib -ldcp -lc
 
 # Swift (macOS)
 swiftc -I examples/swift -I /your/prefix/include -L /your/prefix/lib -ldcp \
@@ -190,11 +194,11 @@ without Python.
 
 ## Release archives
 
-Each release archive extracts to a versioned folder such as `dcp-v0.9.0-windows-x64/` with a
+Each release archive extracts to a versioned folder such as `dcp-v1.0.0-windows-x64/` with a
 self-contained layout:
 
 ```text
-dcp-v0.9.0-linux-x86_64/
+dcp-v1.0.0-linux-x86_64/
   include/          public headers
   lib/              libdcp.a (Unix/MinGW) or DCP.LIB (Windows/DOS)
   docs/             generated HTML documentation
@@ -206,7 +210,7 @@ dcp-v0.9.0-linux-x86_64/
   LICENSE.md
 ```
 
-Release archives are named `dcp-v0.9.0-<os>-<arch>` for Linux x86_64, x86, aarch64, arm,
+Release archives are named `dcp-v1.0.0-<os>-<arch>` for Linux x86_64, x86, aarch64, arm,
 ppc64le, riscv32 and riscv64; macOS universal (x86_64 + arm64); Windows x64/x86/arm64; and DOS x86.
 
 ## Documentation
@@ -221,3 +225,4 @@ ppc64le, riscv32 and riscv64; macOS universal (x86_64 + arm64); Windows x64/x86/
 ## License
 
 MIT; see the [MIT license](https://datacompressionprimitives.github.io/DCP-C/license.html).
+

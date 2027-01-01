@@ -266,11 +266,11 @@
 /**
  * @brief Major version number.
  */
-#define DCP_VERSION_MAJOR 0
+#define DCP_VERSION_MAJOR 1
 /**
  * @brief Minor version number.
  */
-#define DCP_VERSION_MINOR 9
+#define DCP_VERSION_MINOR 0
 /**
  * @brief Patch version number.
  */
@@ -278,7 +278,7 @@
 /**
  * @brief Version string constant.
  */
-#define DCP_VERSION_STRING "0.9.0"
+#define DCP_VERSION_STRING "1.0.0"
 
 DCP_BEGIN_EXTERN_C
 

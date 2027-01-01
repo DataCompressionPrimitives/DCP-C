@@ -78,7 +78,7 @@ static void testStatusAndVersion(void)
     CHECK(strcmp(DCP_StatusString(DCP_ERROR_INTERNAL), "internal error") == 0);
     CHECK(strcmp(DCP_StatusString((DCP_Status)999), "unknown status") == 0);
     CHECK(strcmp(DCP_VersionString(), DCP_VERSION_STRING) == 0);
-    CHECK(strcmp(DCP_VERSION_STRING, "0.9.0") == 0);
+    CHECK(strcmp(DCP_VERSION_STRING, "1.0.0") == 0);
 }
 
 static void testBitUtil(void)
@@ -318,3 +318,4 @@ int main(void)
     printf("all tests passed\n");
     return 0;
 }
+
